@@ -5474,9 +5474,34 @@ for(var t=0; t <1.; t+=taf**.5)
     var mcdf=(((1.-leaf)/trunc)*trunc)/gr
   //  console.log(tAScaled + "tAScaledStart")
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                  tolerance = Math.sqrt(2)//Number.MIN_VALUE;//(1024-26)/10000
+             tolerance=(tolerance/tolerance)*tolerance   
+              tolerance=(tolerance*tolerance)/tolerance   
+
+             //    tolerance=(tolerance/trunc)*trunc 
+                 
+                  //     tolerance=(tolerance*trunc)/trunc   
+  
+
 
                  var toleranceTOL = tolerance;
+
 
   // for(var l=0.; l<3.; l+=1.)
 {
@@ -5500,7 +5525,16 @@ if(isFinite(tolerance)){
 
         }
     }   
-        tolerance=(tolerance/tolerance)*tolerance   
+
+                 
+                tolerance=(tolerance*tolerance)/tolerance   
+
+tolerance=(tolerance/tolerance)*tolerance   
+               //  tolerance=(tolerance/trunc)*trunc 
+
+              //         tolerance=(tolerance*trunc)/trunc   
+
+      //  tolerance=(tolerance/trunc)*trunc   
 
 }
 
