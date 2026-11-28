@@ -5258,6 +5258,7 @@ window.newStartTime = performance.now();
         if (totalAMP > 0 && isFinite(totalAMP)
             && totalAMP <= .69// when I get loud it seems to freeze
         ) {
+
             let proportion = frameRationFull / bufferSize;
             let tAScaled = 0.;//totalAMPmodified*proportion;
             // totalAMP=.25
@@ -5470,33 +5471,63 @@ for(var t=0; t <1.; t+=taf**.5)
         if(takingToLong())break;
         tAScaled=1./(tAScaled*tAScaled-taf)
     }
-var toleranceTOL = tolerance;
     var mcdf=(((1.-leaf)/trunc)*trunc)/gr
+  //  console.log(tAScaled + "tAScaledStart")
 
-    for(var l=0.; l<3.; l+=totalAMPmodified){
+                 tolerance = Math.sqrt(2)//Number.MIN_VALUE;//(1024-26)/10000
+
+                 var toleranceTOL = tolerance;
+
+  // for(var l=0.; l<3.; l+=1.)
+{
+       tolerance=Math.log(tolerance*(tolerance*tolerance))/Math.log(uniforms.baseN.value)
+if(isFinite(tolerance)){
+  if(tAScaled<toleranceTOL/1.5)
+  {
+      //   while(tolerance<toleranceTOL/1.5)
+
+            tolerance*=mcdf;
+                     toleranceTOL=tolerance
+
+    }
+        else (tolerance>toleranceTOL*1.5)
+        {
+   //  while (tolerance>toleranceTOL*1.5)
+
+          tolerance/=mcdf;
+          toleranceTOL=tolerance
+
+
+        }
+    }   
+        tolerance=(tolerance/tolerance)*tolerance   
+
+}
+
+        
+    //for(var l=0.; l<3.; l+=totalAMPmodified)
+    {
 
     tAScaled*=(Math.log(3.)*logStabilizationConstant)*Math.PI
     tAScaled-=(wingsOfRighteousness-4.25)/10
-        tolerance=Math.log(tolerance*(tolerance*tolerance))/Math.log(uniforms.baseN.value)
-    tAScaled-=(grPermanent-leafPermanent+root2-4.25)
-            tolerance +=24./Number.MAX_VALUE;
+    
+
+        tAScaled-=(grPermanent-leafPermanent+root2-4.25)
+            tAScaled +=24./Number.MAX_VALUE;
     tAScaled*=(Math.log(3.)*logStabilizationConstant)*Math.PI
-  if(tolerance<toleranceTOL/1.5)
-        {
-            tolerance*=2;
-      //         toleranceTOL=tolerance
-        }
-        else if(tolerance>toleranceTOL*1.5)
-        {
-          tolerance*=.5;
-      //               toleranceTOL=tolerance
+                tAScaled*=1.-(((1./(leafPermanent))/trunc)*trunc)
+      
+//tAScaled=(tAScaled*tAScaled)/tAScaled
+     //  toleranceTOL=tolerance
 
-
-        }
-       // tolerance*=1.-1./(leafPermanent)
       // tolerance/=2.;
         
 }
+
+
+ //   console.log(tAScaled + "tAScaledStart")
+
+console.log(tolerance+ " WHAT!")
 tAScaled/=(((((((((root2/root2)*root2)/grPermanent)/trunc)*leafPermanent))*grPermanent)*trunc)/leafPermanent);
    // tAScaled=Math.abs(tAScaled)
 //tAScaled-=Math.log(3)/100
