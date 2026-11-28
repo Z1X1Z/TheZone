@@ -5491,12 +5491,15 @@ for(var t=0; t <1.; t+=taf**.5)
 
 
                  tolerance = Math.sqrt(2)//Number.MIN_VALUE;//(1024-26)/10000
-             tolerance=(tolerance/tolerance)*tolerance   
-              tolerance=(tolerance*tolerance)/tolerance   
+                           tolerance=(tolerance*trunc)/trunc   
+                             tolerance=(tolerance/trunc)*trunc 
 
-             //    tolerance=(tolerance/trunc)*trunc 
+                 tolerance=(tolerance/tolerance)*tolerance
+                           tolerance=(tolerance*tolerance)/tolerance   
+
+   
+
                  
-                  //     tolerance=(tolerance*trunc)/trunc   
   
 
 
@@ -5526,13 +5529,13 @@ if(isFinite(tolerance)){
         }
     }   
 
-                 
-                tolerance=(tolerance*tolerance)/tolerance   
+                           tolerance=(tolerance*tolerance)/tolerance   
+                 tolerance=(tolerance/tolerance)*tolerance
+                             tolerance=(tolerance/trunc)*trunc 
 
-tolerance=(tolerance/tolerance)*tolerance   
-               //  tolerance=(tolerance/trunc)*trunc 
+      tolerance=(tolerance*trunc)/trunc   
 
-              //         tolerance=(tolerance*trunc)/trunc   
+   
 
       //  tolerance=(tolerance/trunc)*trunc   
 
