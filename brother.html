@@ -3857,7 +3857,7 @@ bool spokeloverON=zoomB/lfc<2./3.;//could be 1.5, could be 2/3, one is a comprom
 
 
 hyperCore*=4./3./(1./l3+(1.-1./l3)/1.75);//engage overstable core if dancing log terms based on logStabilizationConstant may or may not be accurate
-  if(zoomB<tinsel_limit||(    SEVEYEStartAdj<lfc&&lfc<81.))  hyperCore+=.5/-log(zoomB/lfc//*coresIn
+  if(tinsel_limit>=zoomB||(    SEVEYEStartAdj<lfc&&lfc<81.))  hyperCore+=.5/-log(zoomB/lfc//*coresIn
   );//right for keeping central outer clover same size
   
 float howToBoost = wingsOfRighteousness;
@@ -4286,7 +4286,7 @@ else if(!isinf(spokeloverCoreShiftDown))
  }
 
 dstnce=length(s);
-   if(lfcOverzoomB>1.5*l3){//engage continualization
+   if(zoomCored<=tinsel_limit*.25){//engage continualization
        float continuumCore=(continuumCounter+hyperCoreBoosted)*correction;
 
        float cc2 =continuumCore;
