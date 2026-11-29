@@ -262,7 +262,7 @@ let finalPointIndex = 0;
 
     spirray0[0] = spirray0[1];
     spirray1[0] = spirray1[1];//remove line from center
-       if(biggestSize>2) 
+       if(biggestSize>3) 
             for (var m = 0; m < bufferPortion; m++) 
         {
                   spirray0[m] = 0
