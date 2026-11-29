@@ -212,7 +212,7 @@ function makeSpirograph() {
     len = 0;
 
     let adjAdjusted = pitch / 2 ** 14;
-
+let finalPointIndex = 0;
     let lps = 0;
     for (var m = 0; m < bufferPortion; m++) {
         phase += adjAdjusted;//spira_pitch;
@@ -238,7 +238,7 @@ function makeSpirograph() {
 
         let outside =( (1. + dilation**3.)/3)**3.*3;
         let inside = ((1. - dilation**3.)/3)**3.*3;
-        var size = (outside + inputData[m] * inside)/maxSamp/1.5;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
+        var size = (outside + inputData[m] * inside)/(maxSamp)/2.;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
         
         /*         
         let outside =( (1. + dilation**2.) / 2.)**2./3.*1.5;
@@ -250,11 +250,12 @@ function makeSpirograph() {
         if (phase > Math.PI * 2) {
             lps++;
             phase = phase % (pi * 2);
+            finalPointIndex = m
         }
         if (lps > 12)//only allow lps number of circuits
         {
-            spirray0[m] = .5
-            spirray1[m] = .5
+            spirray0[m] = spirray0[finalPointIndex]
+            spirray1[m] = spirray0[finalPointIndex]
         }
     }
 
