@@ -4967,8 +4967,11 @@ float xenOctaveFactor =4.;
                                  vec2 move = d.yx*volume;
                                  vec2 moveDynamic=vec2(0.);
                                  float angleOfClover = 0.;
-                                 if(dynamicDance) moveDynamic = (move/4.+t)/2.*smush;
-                                 else  moveDynamic = move/4.*smush;
+                                 if(dynamicDance) moveDynamic = (move/4.+t)/2.;
+                                 else  moveDynamic = move/4.;
+                                 if(length(moveDynamic)>1.)moveDynamic/=length(moveDynamic);
+                                 else  moveDynamic *= smush;
+
                                  vec3 backgroundFace = vec3(0.);
                                  vec4 FullTOL = tol(background, vec2(0.));
                                     zoomer=FullTOL.xyz;
@@ -4997,7 +5000,6 @@ float circumscription=FullTOL.w;
                        vec2 morphDance = vec2(0.);
                        if(cloverArms) morphDance = vec2(-sin(-angleOfClover),1.-cos(-angleOfClover));
                        else morphDance=moveDynamic;
-                       
                        vec4 bodyWithArms = bodyPlayer(characterOnTrailP,morphDance);
                        clothes=robe(characterOnTrailP,morphDance);
                                      

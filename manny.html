@@ -8485,8 +8485,13 @@ vec2 dance = vec2(0.);
                                  vec2 move = d.yx*volume;
                                  vec2 moveDynamic=vec2(0.);
                                  float angleOfClover = 0.;
-                                 if(dynamicDance) moveDynamic = (move/4.+t)/2.*smush;
-                                 else  moveDynamic = move/4.*smush;
+                                 if(dynamicDance) moveDynamic = (move/4.+t)/2.;
+                                 else  moveDynamic = move/4.;
+
+                                 if(length(moveDynamic)>1.)moveDynamic/=length(moveDynamic);
+                                 else  moveDynamic *= smush;
+
+
                                  vec3 backgroundFace = vec3(0.);
                                  float circumscription = 0.;
          if(colorCombo<=10){
