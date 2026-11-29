@@ -229,7 +229,7 @@ function makeSpirograph() {
         let inside = (1. - dilation)/2.;
         var size = (outside + inputData[m] * inside);// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
 */
-        let outside =( (1. + dilation**2.)/3.)**2.;
+        let outside =( (1. + dilation**2.)/3.)**2.*1.5;
         let inside = ((1. - dilation**2.))**2./3.;
         var size = (outside + inputData[m] * inside)*2.;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
 /*
