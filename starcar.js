@@ -214,6 +214,7 @@ function makeSpirograph() {
     let adjAdjusted = pitch / 2 ** 14;
 let finalPointIndex = 0;
     let lps = 0;
+    let biggestSize = 0.;
     for (var m = 0; m < bufferPortion; m++) {
         phase += adjAdjusted;//spira_pitch;
         let dilation = inputData[m] / maxSamp / 2.;
@@ -239,7 +240,7 @@ let finalPointIndex = 0;
         let outside =( (1. + dilation**3.)/3)**3.*3;
         let inside = ((1. - dilation**3.)/3)**3.*3;
         var size = (outside + inputData[m] * inside)/(maxSamp)/2.;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
-        
+        if(biggestSize<size)biggestSize=size
         /*         
         let outside =( (1. + dilation**2.) / 2.)**2./3.*1.5;
         let inside = ((1. - dilation) )**1.5/ 8.;
@@ -261,6 +262,15 @@ let finalPointIndex = 0;
 
     spirray0[0] = spirray0[1];
     spirray1[0] = spirray1[1];//remove line from center
+       if(biggestSize>2) 
+            for (var m = 0; m < bufferPortion; m++) 
+        {
+                  spirray0[m] = 0
+                   spirray1[m] = 0
+}
+
+
+
 
     //                                 spirray0[bufferPortion-1]=spirray0[bufferPortion-2];
     //                                spirray1[bufferPortion-1]=spirray1[bufferPortion-2];
