@@ -247,7 +247,7 @@ let finalPointIndex = 0;
     */
         spirray0[m] = -Math.sin(-phase) * size;
         spirray1[m] = -Math.cos(-phase) * size;
-        if (phase > Math.PI * 2) {
+        if (phase > Math.PI * 2&&finalPointIndex!=0.) {
             lps++;
             phase = phase % (pi * 2);
             finalPointIndex = m
