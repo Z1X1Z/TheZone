@@ -238,8 +238,9 @@ function makeSpirograph() {
 
         let outside =( (1. + dilation**3.)/3)**3.*3;
         let inside = ((1. - dilation**3.)/3)**3.*3;
-        var size = (outside + inputData[m] * inside)/maxSamp;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
-/*
+        var size = (outside + inputData[m] * inside)/maxSamp/1.5;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
+        
+        /*         
         let outside =( (1. + dilation**2.) / 2.)**2./3.*1.5;
         let inside = ((1. - dilation) )**1.5/ 8.;
         var size = (outside + inputData[m] * inside)*2.;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
@@ -252,8 +253,8 @@ function makeSpirograph() {
         }
         if (lps > 12)//only allow lps number of circuits
         {
-            spirray0[m] = 0
-            spirray1[m] = 0
+            spirray0[m] = .5
+            spirray1[m] = .5
         }
     }
 
