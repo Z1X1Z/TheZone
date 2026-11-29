@@ -3348,10 +3348,14 @@ float lfcAdj = lfc;
 
 sevMargin*=SEVEYEStart/2.;
 sevMargin/=8./SEVEYEPush;
-
-
-
 float lengthP = length(p);
+
+    
+      float tinsel_limit = .125;
+     if(SEVEYEStartAdj>lengthP)tinsel_limit/=lfc;
+     else tinsel_limit*=(lfc-SEVEYEStartAdj);
+     
+     if(blitz)tinsel_limit/=16.;
 
  float reframe =   1.;
  float reFrameSign = 0.;
@@ -3426,10 +3430,6 @@ const float crs = 60.;//this is the mandelclover and original inheritance colorm
 bool pollen = true;
 
 float upperOuterLimit = pow(2.,61.);
-    
-      float tinsel_limit = .125;
-     if(lengthP<SEVEYEStartAdj)tinsel_limit/=lfc;
-     else tinsel_limit*=(lfc-SEVEYEStartAdj);
 
                    if(lengthP>(upperOuterLimit-sevMargin*2.)/l3&&lengthP>upperOuterLimit)
 
@@ -3537,7 +3537,7 @@ float thisCoreIS = 1.;
 float daisifier = 0.;
 
 //angle=mod(abs(angle)+2.*PI,PI/4.);
-if(((blitz&&
+if(((blitz&&zoom<tinsel_limit&&
 SEVEYEStartAdj/2.<=lengthP*2.&&SEVEYEStartAdj<=lfc&&//changes if x<y or y>x
 abs(pABSOLUTE.y/2.)<=27./logStabilizationConstant&&
 abs(pABSOLUTE.x/2.)<=27.

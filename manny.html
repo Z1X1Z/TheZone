@@ -4552,6 +4552,7 @@ if(clvrVariant4!=0.&&seventhOUTside)
       float tinsel_limit = .125;
      if(lengthP<SEVEYEStartAdj)tinsel_limit*=lfc;
      else tinsel_limit*=(lfc-SEVEYEStartAdj);
+     if(blitz)tinsel_limit/=16.;
 
 
 sevMargin*=SEVEYEStart/2.;
@@ -4920,6 +4921,7 @@ abs(pABSOLUTE.x/2.)<=27.
 
 )
 */
+zoom>tinsel_limit&&
 abs(pABSOLUTE.y)<27./logStabilizationConstant&&
 abs(pABSOLUTE.x)<27.
 &&abs(constellationCoord.y)<27./logStabilizationConstant
