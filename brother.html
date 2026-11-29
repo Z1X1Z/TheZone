@@ -3351,11 +3351,14 @@ sevMargin/=8./SEVEYEPush;
 float lengthP = length(p);
 
     
-      float tinsel_limit = (sqrt(zoom)-zoom*zoom)*lfc*1.5;
+      float tinsel_limit = (sqrt(zoom)-zoom*zoom)*1.5;
           // if(blitz)tinsel_limit=(tinsel_limit-zoom*zoom);
 
-     if(SEVEYEStartAdj>lengthP)tinsel_limit/=lfc;
-     else tinsel_limit*=(lfc);
+     //if(SEVEYEStartAdj>lengthP)tinsel_limit/=lfc;
+    // else tinsel_limit*=(lfc);
+     
+     if(lengthP<SEVEYEStartAdj)tinsel_limit*=lfc/zoom;
+   //  else tinsel_limit*=(lfc);
      
  //   if(zoom<tinsel_limit)p*=0.;
  float reframe =   1.;
