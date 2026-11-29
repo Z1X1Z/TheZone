@@ -6221,7 +6221,11 @@ tolerance-=1.443441
 //tolerance-=1.440001000441
 //tolerance=uniforms.baseN.value*(tolerance*uniforms.baseN.value)
 
-    tolerance  =  -tolerance
+   // tolerance  =  1./Number.MAX_VALUE+(-tolerance+Number.MIN_VALUE)
+  //tolerance  =  -Number.MIN_VALUE-(tolerance-1./Number.MAX_VALUE)
+  // tolerance  =  Number.MIN_VALUE-tolerance+1./Number.MAX_VALUE//winner of the top three!
+  // tolerance  =  Number.MIN_VALUE-tolerance+1./Number.MAX_VALUE//winner of the top three!
+   tolerance  = ((-tolerance)+1./Number.MAX_VALUE)+Number.MIN_VALUE
 
     //tolerance*=-1
 
