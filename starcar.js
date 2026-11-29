@@ -830,8 +830,8 @@ function move() {
     if  ( uniforms.blitz.value)
     {
 
-    d_x /= window.reframe;
-    d_y /= window.reframe;
+  //  d_x *= window.reframe;
+   // d_y *= window.reframe;
 
     }
     if (!isFinite(d_x)) d_x = 0;

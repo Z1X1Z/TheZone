@@ -4549,10 +4549,10 @@ if(clvrVariant4!=0.&&seventhOUTside)
     lfcAdj*=.75;
 }
 
-      float tinsel_limit = (sqrt(zoom)-zoom*zoom)*lfc*1.5;
+      float tinsel_limit = (sqrt(zoom)-zoom*zoom);
 
-     if(SEVEYEStartAdj>lengthP)tinsel_limit/=lfc;
-     else tinsel_limit*=(lfc);
+    // if(SEVEYEStartAdj>lengthP)tinsel_limit/=lfc;
+   if(SEVEYEStartAdj<lengthP) tinsel_limit*=(lfc);
      
 
 
