@@ -3456,18 +3456,7 @@ if(lengthP>interSection)
     pollen=false;
   if(!wheel)  hyperCore-=log2;
   else hyperCore+=log2/2.;
-
                                                 hyperCore+=log2;
-
-
-                          if(blitz) {
-                    if(mod(thisCoreIS,2.)==0.)
-                          hyperCore-=log2*9.;
-                    if(mod(thisCoreIS,2.)==1.)
-                          hyperCore-=log2*8.;//jubileye
-                    }
-
-                    
 
 lengthP*=interSection*2.;
 p*=interSection*2.;
@@ -3485,6 +3474,14 @@ float thisCoreIS = 1.;
                         }
 
                         
+                          if(blitz) {
+                    if(mod(thisCoreIS,2.)==0.)
+                          hyperCore-=log2*9.;
+                    if(mod(thisCoreIS,2.)==1.)
+                          hyperCore-=log2*8.;//jubileye
+                    }
+
+                    
 
                                              // hyperCore-=log2*8.;
 
