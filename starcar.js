@@ -218,8 +218,8 @@ function makeSpirograph() {
         phase += adjAdjusted;//spira_pitch;
         let dilation = inputData[m] / maxSamp / 2.;
 
-        let outside = (1 + dilation) / 2.;
-        let inside = (1. - dilation) / 8.;
+        let outside = (1.25 + dilation) / 2.;
+        let inside = (1. - dilation) / 4.;
         var size = outside + inputData[m] * inside;// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
         spirray0[m] = -Math.sin(-phase) * size;
         spirray1[m] = -Math.cos(-phase) * size;
