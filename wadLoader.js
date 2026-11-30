@@ -25,10 +25,25 @@ let instrumentGuitar = "triangle"
 function stallTillWad(){
     if(typeof(Wad)=="function"&&userHasGestured&&(streamy!=null||touchOnlyMode)){
         
-        if(streamy!=null)
+       if(streamy!=null)
             
         {
 
+        //  Wad.audioContext.disconnect(analyser);
+   // Wad.audioContext.disconnect();
+       
+        Wad.audioContext.close();
+             Wad.audioContext = null;
+try{
+Wad.audioContext=new AudioContext({     
+renderSizeHint:"27"
+})
+}
+catch{
+
+Wad.audioContext=new AudioContext({})
+
+}
               audioX = Wad.audioContext;
               usingWadContext = true
 
