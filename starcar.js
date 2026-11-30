@@ -1489,7 +1489,7 @@ fibgetScene= new THREE.Scene();
             //vertexColors: true,
             color: 0xffffff,
             // opacity: .5,
-            linewidth: 1.44,//ignored by some WebGLRenderer
+            linewidth: 1.84,//ignored by some WebGLRenderer
             linecap: 'round', //ignored by WebGLRenderer
             linejoin: 'round' //ignored by WebGLRenderer
         });
