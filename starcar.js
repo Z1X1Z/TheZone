@@ -240,7 +240,7 @@ let finalPointIndex = 0;
         let outside =( (1. + dilation**3.)/3)**3.*3;
         let inside = ((1. - dilation**3.)/3)**3.*3;
         var size = ((outside + inputData[m] * inside)/(maxSamp));// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
-        var size = ((size**3-size**2+size)**2)
+        var size = ((size**3-size**2+size)**1.5)
         if(biggestSize<size)biggestSize=size
         /*         
         let outside =( (1. + dilation**2.) / 2.)**2./3.*1.5;
@@ -263,7 +263,7 @@ let finalPointIndex = 0;
 
     spirray0[0] = spirray0[1];
     spirray1[0] = spirray1[1];//remove line from center
-       if(biggestSize>3) 
+       if(biggestSize>4) 
             for (var m = 0; m < bufferPortion; m++) 
         {
                   spirray0[m] = 0
