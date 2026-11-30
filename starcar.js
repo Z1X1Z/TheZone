@@ -13,9 +13,40 @@ else {
     console.log("load old Threejs for offline")
     document.getElementById("threeJSscript").src = "three.js";
 }
+const container = document.getElementById('container');
+
+var timeSinceLastLetter=0.;
+var letterIndex = 0.;
+var inheritanceFromEastToWest="Dan,Asher,Naphtali,Manasseh,Ephraim,Reuben,Judah,"+//starts at F (E?) flat goes counter clockwise Ezekial 48:1
+"Benjamin,Simeon,Issachar,Zebulun,Gad,"
 
 
+var tribes = "Reuben,Judah,Levi,"+//N
+"Joseph,Benjamin,Dan,"+//E
+"Simeon,Issachar,Zebulun,"+//S
+"Gad,Asher,Naphtali,"//W
 
+var apostles = 
+"Matthew,Thomas,Alphaeson,"+//N
+"Zimelote,Jude,Majustti&Paul,"+//E 
+"Peter,Andrew,James,"+//S
+"John, Philip,Bartholomew,"//W
+//Luke 6:14-16
+
+var wordPile = "";//inheritanceFromEastToWest
+var letterPosition= Array(wordPile.length).fill([0,0]);
+console.log(wordPile)
+var GateNames = []
+for (var iii=0.; iii<wordPile.length;iii++)
+    {
+        GateNames[iii]=document.createElement("div")
+document.getElementById("container").append(GateNames[iii])
+GateNames[iii].innerHTML=wordPile[iii]
+GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+String(mf*40)+"px;")
+
+
+    }
+console.log(mf)
 function stallTillTHREELoaded() {//this is a lurker. it waits for the three.js loader to resolve to a loaded library, then initializes the game.
     if (!runningHash && typeof THREE == "object" && document.visibilityState == "visible"
     ) {
@@ -94,7 +125,6 @@ function disposeArray() {
     this.array = null;
 
 }
-const container = document.getElementById('container');
 
 
 var zoomOutEngage = false;
@@ -872,7 +902,7 @@ function move() {
     if (!isFinite(d_x)) d_x = 0;
     if (!isFinite(d_y)) d_y = 0;
 
-    if (on && totalAMP > .000001) {
+if (on && totalAMP > .000001) {
 
 
         if (uniforms.spinner.value) {
@@ -971,6 +1001,31 @@ wrapMovementBoost=2.-Math.log(3);
             else
              wrapMovementBoost = 1;
 
+    timeSinceLastLetter+=interpolation;
+      if(GateNames.length!=0. )
+      {
+   if(timeSinceLastLetter>7.5)
+    {
+    timeSinceLastLetter=0
+    letterIndex++
+letterIndex=letterIndex%GateNames.length    
+     letterPosition[letterIndex]=null
+    letterPosition[letterIndex]=new Array(2).fill(0)
+     GateNames[letterIndex].style.display="block"
+    }
+
+    for (var ii=0.; ii<wordPile.length;ii++)
+    {
+        letterPosition[ii][0]+= d_x*interpolation*8
+        letterPosition[ii][1]+= d_y*interpolation*8
+            //   GateNames[ii].style.transform = "origin(50% 50%)"
+            let fs = GateNames[ii].style.fontSize
+            fs=fs.slice(0,fs.length-2);
+        GateNames[ii].style.transform = 
+"translate("+String(( letterPosition[ii][0]+innerWidth/2.+innerWidth*2-fs/2.)%innerWidth)+"px,"
++String(( -letterPosition[ii][1]+innerHeight/2.+innerHeight*2-fs/2.)%innerHeight)+"px) "
+    }
+    }
 
     const bx = coordX + d_xS * MR * zoom * wrapMovementBoost;
     const by = coordY + d_yS * MR * zoom * wrapMovementBoost;
@@ -1016,8 +1071,8 @@ wrapMovementBoost=2.-Math.log(3);
 
         f++;//this is the primary drive chain for the trail. it should be a global
         if (f >= trailDepth) f = 0;
+            radius = interpolation * MR * 4. / window.pixelShaderSize;
 
-        radius = interpolation * MR * 4. / window.pixelShaderSize;
         xAdjusted = d_x * radius;
         yAdjusted = d_y * radius;
         let decrement;
@@ -6265,7 +6320,7 @@ tolerance-=1.443441
 //tolerance=-tolerance;
 
 
-tolerance=-Number.MIN_VALUE-tolerance;
+tolerance=-tolerance-1./Number.MAX_VALUE;
 
                 tolerance  =(-Number.MIN_VALUE+((tolerance)+1./Number.MAX_VALUE))   
      tolerance  =(Number.MIN_VALUE+((tolerance)-1./Number.MAX_VALUE))
