@@ -263,14 +263,14 @@ let finalPointIndex = 0;
 
     spirray0[0] = spirray0[1];
     spirray1[0] = spirray1[1];//remove line from center
-       if(0==1&&biggestSize>4) 
+     /*  if(biggestSize>4.) 
             for (var m = 0; m < bufferPortion; m++) 
         {
                   spirray0[m] = 0
                    spirray1[m] = 0
 }
 
-
+*/
 
 
     //                                 spirray0[bufferPortion-1]=spirray0[bufferPortion-2];
@@ -3258,7 +3258,7 @@ if(window.staff)build_staff();
         if (isFinite(minSamp)) uniforms.minSamp.value = minSamp;
 
 
-        if (spirographMODE != 0 && pitch != lastPitch && on) makeSpirograph();
+        if (spirographMODE != 0 && pitch != lastPitch && on&&pitch<6000) makeSpirograph();
 
 
         if (computeFPS && fpsSET > 1) {
