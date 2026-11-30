@@ -42,7 +42,7 @@ for (var iii=0.; iii<wordPile.length;iii++)
         GateNames[iii]=document.createElement("div")
 document.getElementById("container").append(GateNames[iii])
 GateNames[iii].innerHTML=wordPile[iii]
-GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+String(mf*40)+"px;")
+GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+String(Math.min(window.innerHeight,window.innerWidth)/10)+"px;")
 
 
     }
