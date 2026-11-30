@@ -6261,9 +6261,10 @@ tolerance-=1.443441
   //tolerance  =  -Number.MIN_VALUE-(tolerance-1./Number.MAX_VALUE)
   // tolerance  =  Number.MIN_VALUE-tolerance+1./Number.MAX_VALUE//winner of the top three!
   // tolerance  =  Number.MIN_VALUE-tolerance+1./Number.MAX_VALUE//winner of the top three!
-tolerance=-tolerance;
+//tolerance=-tolerance;
 
 
+tolerance=-Number.MIN_VALUE-tolerance;
 
                 tolerance  =(-Number.MIN_VALUE+((tolerance)+1./Number.MAX_VALUE))   
      tolerance  =(Number.MIN_VALUE+((tolerance)-1./Number.MAX_VALUE))
