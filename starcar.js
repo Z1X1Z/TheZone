@@ -64,9 +64,9 @@ b();
 }//setTimeout waits for 10ms then runs stallTillTHREELoaded()
 var occasionToResize = 0;
 const dotSize = starshipSize;
-                    let starWitnessSize = 53. / 64. * ((1. - l3) / 2. + 1.)
+                    var starWitnessSize = 53. / 64. * ((1. - l3) / 2. + 1.)
 
-let coringValue = 1. / -leaf / gr;
+var coringValue = 1. / -leaf / gr;
 window.pointerZoom = false;
 window.zoomCageSize = window.pixelShaderSize / 4.;//radius of zoom bounding
 
@@ -74,10 +74,10 @@ window.uniformsLoaded = false;
 
 //if (navigator.maxTouchPoints <1) rez = window.devicePixelRatio;//redefine resolution for desktop
 
-let colorSound;
-let colorSoundPURE;
-let loopsRun = 0;
-
+var colorSound;
+var colorSoundPURE;
+var loopsRun = 0;
+var drawSpirograph;
 //vvvvbelow line partly from https://code-boxx.com/detect-mobile-device-javascript/
 
 
@@ -705,19 +705,19 @@ function spin(f, angle) {    //https://en.wikipedia.org/wiki/Rotation_matrix
     return f;
 }
 
-let aboveThreshold;
-let xAdjusted, yAdjusted;
-let pushBackCounter = 0;
-let flatline = 1.;
+var aboveThreshold;
+var xAdjusted, yAdjusted;
+var pushBackCounter = 0;
+var flatline = 1.;
 const lightingScaleTrail = 72;//note range for color scheme
 const lightingScaleStar = lightingScaleTrail * 2. * 2.;//convert 12 to 24 and expand by factor of 2 for a divide between the octaves of the voice (trail) and the hearing (star)
-let note = 0., lastNote = 0.;
-let BlackOrWhiteTrail = .5;//also for star
-let BlackOrWhiteNOTE = .5
-let starMajorMinor = .5;
+var note = 0., lastNote = 0.;
+var BlackOrWhiteTrail = .5;//also for star
+var BlackOrWhiteNOTE = .5
+var starMajorMinor = .5;
 var cloverPerimeter = 0.;
 
-let radius = 0.;
+var radius = 0.;
 function move() {
     if (!isFinite(coordX) ) coordX = 0.;
     if (!isFinite(coordY) ) coordY = 0.;
@@ -3257,8 +3257,8 @@ if(window.staff)build_staff();
         for (var t = 0; t < bufferPortion; t++) if (inputData[t] < maxSamp) minSamp = inputData[t];
         if (isFinite(minSamp)) uniforms.minSamp.value = minSamp;
 
-
-        if (spirographMODE != 0 && pitch != lastPitch && on&&pitch<6000) makeSpirograph();
+            drawSpirograph=(on && spirographMODE != 0 && pitch != lastPitch && pitch<6000)
+        if (drawSpirograph) makeSpirograph();
 
 
         if (computeFPS && fpsSET > 1) {
@@ -3358,7 +3358,7 @@ if(window.staff)build_staff();
             //scene.add(line)
             let depthSpirograph = -.98;
 
-            if (on && spirographMODE != 0 && pitch != lastPitch && (uniforms.movieTime.value == -1 || uniforms.movieTime.value > 5.)) for (let r = 0.; r < bufferPortion; r += 1) {//spirray size supports upto r <buffersize*2
+            if (drawSpirograph&&(uniforms.movieTime.value == -1 || uniforms.movieTime.value > 5.)) for (let r = 0.; r < bufferPortion; r += 1) {//spirray size supports upto r <buffersize*2
                 const txlast = tx;
                 const tylast = ty;
                 tx = spirray0[r];
