@@ -5581,13 +5581,13 @@ if(isFinite(tolerance)){
     //for(var l=0.; l<3.; l+=totalAMPmodified)
     {
 
-    tAScaled*=(Math.log(3.)*logStabilizationConstant)*Math.PI
+    tAScaled*=(Math.log(3.)*logStabilizationConstant)*freshPI
     tAScaled-=(wingsOfRighteousness-4.25)/10
     
 
         tAScaled-=(grPermanent-leafPermanent+root2-4.25)
             tAScaled +=24./Number.MAX_VALUE;
-    tAScaled*=(Math.log(3.)*logStabilizationConstant)*Math.PI
+    tAScaled*=(Math.log(3.)*logStabilizationConstant)*freshPI
                 tAScaled*=1.-(((1./(leafPermanent))/trunc)*trunc)
       
 //tAScaled=(tAScaled*tAScaled)/tAScaled
