@@ -376,7 +376,6 @@ window.settingsSet = false
 
 
 
-
                  window.computeFPS=false;
 
 
@@ -1122,7 +1121,7 @@ uniforms.feedTheLamb.value=!uniforms.feedTheLamb.value;
                      {
                         uniforms.blitz.value=!uniforms.blitz.value;
 if(!   uniforms.blitz.value)window.reframe=1.;
-else window.reframe =1./root2;//root2;
+else window.reframe =Math.sqrt(2.)/2;//root2;
 
 
                     }
