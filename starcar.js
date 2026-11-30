@@ -210,7 +210,6 @@ function makeSpirograph() {
     phase = phase % (pi * 2);
     phase2 = phase2 % (pi * 2);
     len = 0;
-
     let adjAdjusted = pitch / 2 ** 14;
 let finalPointIndex = 0;
     let lps = 0;
@@ -254,7 +253,7 @@ let finalPointIndex = 0;
             phase = phase % (pi * 2);
             finalPointIndex = m
         }
-        if (lps > 12)//only allow lps number of circuits
+        if (lps > 5)//only allow lps number of circuits
         {
             spirray0[m] = spirray0[finalPointIndex]
             spirray1[m] = spirray0[finalPointIndex]
@@ -3121,6 +3120,7 @@ if(zoom<.5)
         //     for(var n=0;n<inputData.length;n++)inputData[n]-=babyBuffer[n]/255.*2-1.  ;//look for close to zero amplitude!
 
         analyser.getByteFrequencyData(dataArray);
+
         if (window.playMovie) {
             for (var n = 0; n < dataArray.length; n++)dataArray[n] = dataArray[n] / 2.;//quieter
             for (var n = 0; n < inputData.length; n++)inputData[n] = inputData[n] / 2.;//quieter
