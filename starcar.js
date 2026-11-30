@@ -33,7 +33,7 @@ var apostles =
 "John, Philip,Bartholomew,"//W
 //Luke 6:14-16
 
-var wordPile = "";//inheritanceFromEastToWest
+var wordPile = inheritanceFromEastToWest//"";//
 var letterPosition= Array(wordPile.length).fill([0,0]);
 console.log(wordPile)
 var GateNames = []
@@ -6320,7 +6320,8 @@ tolerance-=1.443441
 //tolerance=-tolerance;
 
 
-tolerance=-tolerance-1./Number.MAX_VALUE;
+tolerance=-tolerance
+tolerance=tolerance-1./Number.MAX_VALUE;
 
                 tolerance  =(-Number.MIN_VALUE+((tolerance)+1./Number.MAX_VALUE))   
      tolerance  =(Number.MIN_VALUE+((tolerance)-1./Number.MAX_VALUE))
@@ -6328,6 +6329,7 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
     tolerance  = (-1./Number.MAX_VALUE+((tolerance)+Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
+//tolerance=tolerance-(tolerance*2-tolerance)
     //tolerance*=-1
 
 console.log(tolerance)
