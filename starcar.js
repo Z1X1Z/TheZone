@@ -3257,7 +3257,8 @@ if(window.staff)build_staff();
         for (var t = 0; t < bufferPortion; t++) if (inputData[t] < maxSamp) minSamp = inputData[t];
         if (isFinite(minSamp)) uniforms.minSamp.value = minSamp;
 
-            drawSpirograph=(on && spirographMODE != 0 && pitch != lastPitch && pitch<6000)
+            drawSpirograph=(on && spirographMODE != 0 && pitch != lastPitch //&& pitch<6000
+                )
         if (drawSpirograph) makeSpirograph();
 
 
