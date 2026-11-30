@@ -33,7 +33,7 @@ var apostles =
 "John, Philip,Bartholomew,"//W
 //Luke 6:14-16
 
-var wordPile = inheritanceFromEastToWest//"";//
+var wordPile = "";//inheritanceFromEastToWest//
 var letterPosition= Array(wordPile.length).fill([0,0]);
 console.log(wordPile)
 var GateNames = []
@@ -1002,7 +1002,7 @@ wrapMovementBoost=2.-Math.log(3);
              wrapMovementBoost = 1;
 
     timeSinceLastLetter+=interpolation;
-      if(GateNames.length!=0. )
+      if(GateNames.length!=0. &&on)
       {
    if(timeSinceLastLetter>7.5)
     {
