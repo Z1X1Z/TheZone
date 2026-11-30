@@ -238,9 +238,9 @@ let finalPointIndex = 0;
 */
 
         let outside =( (1. + dilation**3.)/3)**3.*3;
-        let inside = ((1. - dilation**3.)/3)**3.*3;
-        var size = ((outside + inputData[m] * inside)*(maxSamp)*2.);// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
-        var size = ((size**3-size**2+size))
+        let inside = ((1. - dilation**3.)/3)**3.;
+        var size = ((outside + inputData[m] * inside)*(maxSamp)*3*3);// inputData[m]/maxSamp;//.75+inputData[m]/4./maxSamp;
+         size = ((size**3-size**2+size))
                 if(biggestSize<size)biggestSize=size
         /*         
         let outside =( (1. + dilation**2.) / 2.)**2./3.*1.5;
