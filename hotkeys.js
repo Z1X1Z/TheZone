@@ -50,6 +50,53 @@ let ZR = Math.E**(Math.log(.5)/zoomFrames);
                   let mf = (Math.max(window.innerHeight,window.innerWidth)/Math.min(window.innerHeight,window.innerWidth));//advantage of translation over zoom (right?)
 let MR = mf/zoomFrames;
 const secondsToEdge=window.pixelShaderSize/4./pixelShaderToStarshipRATIO;
+
+
+
+
+
+var inheritanceFromEastToWest="Dan,Asher,Naphtali,Manasseh,Ephraim,Reuben,Judah,"+//starts at F (E?) flat goes counter clockwise Ezekial 48:1
+"Benjamin,Simeon,Issachar,Zebulun,Gad,"
+
+var tribes = "Reuben,Judah,Levi,"+//N
+"Joseph,Benjamin,Dan,"+//E
+"Simeon,Issachar,Zebulun,"+//S
+"Gad,Asher,Naphtali,"//W
+
+var apostles = 
+"Matthew,Thomas,Alphaeson,"+//N
+"Zimelote,Jude,Majustti&Paul,"+//E 
+"Peter,Andrew,James,"+//S
+"John, Philip,Bartholomew,"//W
+//Luke 6:14-16
+
+
+
+window.wordPile=""
+window.GateNames=""
+
+window.letterPosition= Array(wordPile.length).fill([0,0]);
+window.numberOfLetters = wordPile.length
+function openBOOK(wpl=144){
+    if(wpl<144)wpl=144
+    GateNames=Array(wpl)
+    for (var iii=0.; iii<wpl;//wordPile.length;
+    iii++)
+    {
+        GateNames[iii]=document.createElement("div")
+document.getElementById("container").append(GateNames[iii])
+GateNames[iii].innerHTML=wordPile[iii]
+GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+String(Math.min(window.innerHeight,window.innerWidth)/10)+"px;")
+    }
+}
+
+
+
+
+
+
+
+
 async function loadAudioFile() {
                                     arrayBufferAudioIn = await window.fileInput.arrayBuffer();
                                     audioBufferFromFile = await audioX.decodeAudioData(arrayBufferAudioIn);
@@ -384,6 +431,9 @@ const starSHIPVOLUMEdefaultLowVolume = 1./4096;//used in starshipmod
 const wingsOfRighteousness2 =(-Number(".2508742365242187487777776975555422424429370377"//+".25087423652421"+"874869"
     )+(grPermanent-leafPermanent-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149709993583141322266592750559275579995050123421188800011002200444158132480000000126621881244215009878888284))*2;
 function resetAll(){
+    window.eloquence=100
+    window.instrument1="square"
+    window.instrument2="sawtooth"
     window.reframe=1.
     window.pebbles=true;
 window.staff=true;
@@ -607,7 +657,9 @@ window.zoomBoost = 1.;
                                          window.number = "no number";
                                          window.stringofnumber = "no number";
                                      //  if(window.settingsSet) 
-                                     
+                                window.wordPile=""
+                                window.GateNames=""
+
                                          readHash()
                                     swapSettingsForJubileyes()
 
@@ -618,7 +670,10 @@ window.zoomBoost = 1.;
                                           for(var p = 0; p<n.length;p++)n[p].checked  = false;
                                          
                                          window.settingsSet = true
-                                         
+
+window.letterPosition= Array(wordPile.length).fill([0,0]);
+window.numberOfLetters = wordPile.length
+                                         if(wordPile.length==0)openBOOK()
 }
 resetAll();
 
@@ -793,8 +848,9 @@ uniforms["upCoreCycler"].value=c;
 //to prevent dividing by zero may be set to small value
                     return 1;
                    }
-                   
+                   let stringString=""
                                        if(number!="no number") {
+                                        stringString = String(number)
                                         stringofnumber = String(number).split(",")
                                         if(stringofnumber.length>1)
                                         {
@@ -1116,6 +1172,30 @@ uniforms.feedTheLamb.value=!uniforms.feedTheLamb.value;
 
                     }
 
+                     else if(key == "Z" && event.altKey)
+                     {
+                        
+                        if(isFinite(number))
+                        {
+                                                    window.eloquence = number;
+
+                            if(number==1)
+                        window.wordPile=apostles
+                    else if (number==2)
+                            window.wordPile=tribes
+                    window.GateNames=Array(wordPile.length)
+                             openBOOK()
+
+                }
+                   else{   window.eloquence = -1;
+
+                        window.wordPile=String(stringString)
+                        console.log(wordPile)
+                        window.eloquence = -1;
+                             window.GateNames=Array(wordPile.length)
+                             openBOOK(window.wordPile.length)
+                   }
+                    }
 
                      else if(key == "E" && event.altKey)
                      {

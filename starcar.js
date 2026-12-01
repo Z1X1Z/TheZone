@@ -20,32 +20,8 @@ var timeSinceLastLetter=0.;
 var letterIndex = 0.;
 
 
-var inheritanceFromEastToWest="Dan,Asher,Naphtali,Manasseh,Ephraim,Reuben,Judah,"+//starts at F (E?) flat goes counter clockwise Ezekial 48:1
-"Benjamin,Simeon,Issachar,Zebulun,Gad,"
 
-var tribes = "Reuben,Judah,Levi,"+//N
-"Joseph,Benjamin,Dan,"+//E
-"Simeon,Issachar,Zebulun,"+//S
-"Gad,Asher,Naphtali,"//W
-
-var apostles = 
-"Matthew,Thomas,Alphaeson,"+//N
-"Zimelote,Jude,Majustti&Paul,"+//E 
-"Peter,Andrew,James,"+//S
-"John, Philip,Bartholomew,"//W
-//Luke 6:14-16
-
-var wordPile = "";//inheritanceFromEastToWest//
-var letterPosition= Array(wordPile.length).fill([0,0]);
-var GateNames = []
-for (var iii=0.; iii<wordPile.length;iii++)
-    {
-        GateNames[iii]=document.createElement("div")
-document.getElementById("container").append(GateNames[iii])
-GateNames[iii].innerHTML=wordPile[iii]
-GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+String(Math.min(window.innerHeight,window.innerWidth)/10)+"px;")
-    }
-console.log(mf)
+//var wordPile = "";//inheritanceFromEastToWest//
 function stallTillTHREELoaded() {//this is a lurker. it waits for the three.js loader to resolve to a loaded library, then initializes the game.
     if (!runningHash && typeof THREE == "object" && document.visibilityState == "visible"
    ) {
@@ -1000,13 +976,14 @@ wrapMovementBoost=2.-Math.log(3);
              wrapMovementBoost = 1;
 
     timeSinceLastLetter+=interpolation;
-      if(GateNames.length!=0. &&on)
+      if(GateNames.length!=0. &&on&&window.eloquence!=100)
       {
+        
    if(timeSinceLastLetter>7.5)
     {
     timeSinceLastLetter=0
     letterIndex++
-letterIndex=letterIndex%GateNames.length    
+letterIndex=letterIndex%wordPile.length    
      letterPosition[letterIndex]=null
     letterPosition[letterIndex]=new Array(2).fill(0)
      GateNames[letterIndex].style.display="block"
@@ -2048,8 +2025,8 @@ uniforms.smush.value = minimumDimension/maximumDimension*smushFactor;
     //menuBoxes declared in manny.html
     let numberOfColumns = Math.round(widthPX / heightPX * 4.)
     for (var box = 0.; box < menuBoxes.length; box++)menuBoxes[box].style.columnCount = numberOfColumns;
-    rezBox.style.columnCount = 1;//this is a bit repetitious
-    scoreBox.style.columnCount = 2;//this is a bit repetitious
+    rezBox.style.columnCount = 2;//this is a bit repetitious
+    scoreBox.style.columnCount = 4;//this is a bit repetitious
     let numberInputElements = document.getElementsByClassName("num")
     for (var n = 0; n < numberInputElements.length; n++)
         numberInputElements[n].style.width = widthPX / (numberOfColumns + 1.) + "px";
