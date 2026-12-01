@@ -584,7 +584,7 @@ function startSound(e){
                   
         let cascadeSwitch1;
         let cascadeSwitch2;
-        let hush2 = 1./Number.MAX_VALUE-Number.MIN_VALUE
+        let hush2 = -1./Number.MAX_VALUE+Number.MIN_VALUE
         if(window.grabStar&&flip==1)
         {
             cascadeSwitch1 =volume*(1.-bump)
