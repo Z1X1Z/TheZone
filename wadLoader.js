@@ -16,7 +16,7 @@ var gainNode = audioX.createGain();
 
 oscillator.connect(gainNode);
 gainNode.connect(audioX.destination);
-gainNode.gain.setValueAtTime(-window.touchVolume,audioX.currentTime)
+gainNode.gain.setValueAtTime(-16.,audioX.currentTime)
 
 oscillator.start()
 
@@ -584,15 +584,16 @@ function startSound(e){
                   
         let cascadeSwitch1;
         let cascadeSwitch2;
+        let hush2 = 1./Number.MAX_VALUE-Number.MIN_VALUE
         if(window.grabStar&&flip==1)
         {
-             cascadeSwitch2=1*volume
-             cascadeSwitch1=0.00000000000001
+            cascadeSwitch1 =volume*(1.-bump)
+            cascadeSwitch2 =bump
         }
         else
         {
-             cascadeSwitch2=0.00000000000001
-             cascadeSwitch1=1*volume
+             cascadeSwitch2=hush2
+             cascadeSwitch1=volume*(1.-hush2)
         }
         
         let octaveDistance = 0.
@@ -626,7 +627,7 @@ function startSound(e){
                     sound2.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
                      sound2.gan.gain.setValueAtTime(cascadeSwitch2*(1.-octaveDistance%1),audioX.currentTime);
                     sound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
-                        sound2.gan.gain.setValueAtTime(cascadeSwitch1*(1.-octaveDistance%1),audioX.currentTime);
+                        sound.gan.gain.setValueAtTime(cascadeSwitch1*(1.-octaveDistance%1),audioX.currentTime);
                     if(window.radialOctaveBoost)
                     {
                         zound2.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
