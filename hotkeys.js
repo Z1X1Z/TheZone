@@ -589,11 +589,11 @@ window.zoomBoost = 1.;
                    }
                 
                 for(var o=0;o<window.osmdOscillators;o++)
-                {singAlong[o].stop();
-                    singAlong2[o].stop();
+                {singAlong[o].gan.gain.setValueAtTime(0., audioX.currentTime);
+                    singAlong2[o].gan.gain.setValueAtTime(0., audioX.currentTime);
                 }
-                quietestSound.stop()
-                quietestSound2.stop()
+                quietestSound.gan.gain.setValueAtTime(0., audioX.currentTime);
+                quietestSound2.gan.gain.setValueAtTime(0., audioX.currentTime);
 
     }
                                          window.DAWSonicTouchArray=[];
@@ -1121,7 +1121,7 @@ uniforms.feedTheLamb.value=!uniforms.feedTheLamb.value;
                      {
                         uniforms.blitz.value=!uniforms.blitz.value;
 if(!   uniforms.blitz.value)window.reframe=1.;
-else window.reframe =Math.sqrt(2.)/2.;//root2;
+else window.reframe =1./Math.sqrt(2.);//root2;
 
 
                     }

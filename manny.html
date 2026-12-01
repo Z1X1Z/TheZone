@@ -265,7 +265,7 @@ let maxLetterDepth=-1;
         if (window.useCDN)cdnOSMD="https://cdn.jsdelivr.net/gh/Z1X1Z/zonex_jsdelivr@8/opensheetmusicdisplayMODIFIED.min.js";
         loadScript("osmdJS",cdnOSMD,"opensheetmusicdisplayMODIFIED.min.js")
         </script>
-        
+        <!--
         <script id="wadJSscript"></script>
         <script>
         var cdnSwitchWAD="wad.min.js";
@@ -278,7 +278,7 @@ let maxLetterDepth=-1;
         //if(!location.hash.includes(".f")) //needs to be vetted
         wrapperLurker();
         </script>
-
+-->
         <!-- removing this script may fix android no load bug, but I'm testing z ordering in css        -->
 
         <div id="background_wrap">
@@ -1992,7 +1992,6 @@ resizeMessage()
           </script>
 
       </div></div></div>
-    <script src="wadLoader.js"> </script>
     <div>
     <div id="textWindow" class="onBottom" style="z-index:3;font-size:14;"></div>
 
@@ -9878,6 +9877,8 @@ gl_FragColor=vec4(layeredOUT.xyz,1.);//vec4(movie(characterP),1.);//
   <canvas id="videoCanvas2" style="display:none"> </canvas>
 
 
+
+<script src="wadLoader.js"></script>
 <script src="loadMicrophone.js"></script>
 <script src="hotkeys.js" ></script>
 <script src="starcar.js"></script>

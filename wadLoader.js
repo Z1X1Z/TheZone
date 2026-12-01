@@ -1,21 +1,13 @@
 
-var audioX={sampleRate:44100};
-var  source={};
-var analyser={};
-var streamy=null;
 
-var insideSound = null
-var soniX = {}
-var soniX2 = {}
+if(localStorage.getItem('fullScreen')=='full screen')window.maximizeScreen = true
+else window.maximizeScreen = false;
+localStorage.setItem('fullScreen','nope')
 
-                if(localStorage.getItem('fullScreen')=='full screen')window.maximizeScreen = true
-                else window.maximizeScreen = false;
-                  localStorage.setItem('fullScreen','nope')
-                  
-                  function genOsc(instrument)
+function genOsc(instrument)
 
 
-                  {
+{
 
 var oscillator = new OscillatorNode(audioX, { type: instrument, frequency: 0 });
 //oscillator.connect(audioX.destination);
@@ -24,35 +16,15 @@ var gainNode = audioX.createGain();
 
 oscillator.connect(gainNode);
 gainNode.connect(audioX.destination);
-
-//oscillator.frequency.setValueAtTime(1000, audioX.currentTime); 
 gainNode.gain.setValueAtTime(1.,audioX.currentTime)
-
-
-//gainNode.gain.setValueAtTime(0.01,audioX.currentTime)
-
-
-
 
 oscillator.start()
 
-
-
-
-
-           let  combob={osc:oscillator,gan:gainNode}
+let  combo={osc:oscillator,gan:gainNode}
     
 
-return combob
+return combo;
 }
-function genOscOFFF(instrument)
-{
-   let z = genOscBYPASS(instrument)
-  // z.osc.frequency.setValueAtTime(1000,audioX.currentTime);
-   return z
-}
-function genOscOFF(instrument){}
-
                   
 const maxTouchSoundCount = 24;
 window.osmdOscillators = 15;
@@ -63,54 +35,8 @@ let touchNumber=new Map();
 let instrument1 = "square"
 let instrument2 = "triangle"
 let instrumentGuitar = "triangle"
-
-function stallTillWad(){
-    if(typeof(Wad)=="function"&&userHasGestured&&(streamy!=null||touchOnlyMode)){
-        
-       if(streamy!=null)
             
-        {
 
-     //     Wad.audioContext.disconnect(analyser);
-    Wad.audioContext.close();
-    Wad.audioContext    =null
-   //   let wab =  Wad.audioContext;
-      
-try{
-insideSound=new AudioContext({     
-renderSizeHint:"27"
-})
- // Wad.audioContext=insideSound;
- // wab.close();
-   //          wab = null;
-}
-catch{
-insideSound=new AudioContext({})
-
-}
-Wad.audioContext=insideSound
-              audioX = insideSound;
-              usingWadContext = true
-
-              console.log("WAD_audioContext")
-                alreadyLoaded=true
-
-            analyser = audioX.createAnalyser();
-            source = audioX.createMediaStreamSource( streamy );
-          analyser.fftSize = fftSize;
-                 source.connect(analyser);
-
-                                        micOn = true;
-                                        /*
-soniX = genOsc("sawtooth")
-soniX2 = genOsc("sawtooth")
-*/
-        }
-
-
-              initialize();} 
-    else  setTimeout(stallTillWad,100);}
-stallTillWad()//lurker
 
 let hyperdriveTUNA = {
 Overdrive:{
@@ -283,10 +209,8 @@ for(var ff=0;ff<SonicTouchArray.length;ff++)SonicTouchArray[ff]=Object.assign({}
 
 function stopSounds(SonicTouchObjectN)
 {
-    console.log(SonicTouchObjectN)
     if(SonicTouchObjectN.sound !=null)
     {
-        console.log('sadlkfjwoqenvdslkhowq')
         SonicTouchObjectN.sound.gan.gain.setValueAtTime(0., audioX.currentTime);
         SonicTouchObjectN.sound2.gan.gain.setValueAtTime(0., audioX.currentTime);
         SonicTouchObjectN.zound.gan.gain.setValueAtTime(0., audioX.currentTime);
@@ -426,13 +350,20 @@ function refreshOldInstrument(b){
 const feedbackPitchsound=Array(5); //updated in starshipMod
 let wadLOADED=false;
 function initialize(){
-    
+    if(touchOnlyMode)        audioX=new AudioContext()
+
    // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
         bootSounds()
     attachListeners();
     wadLOADED=true;
 }
-
+           function waitLittleChild(){
+if(window.micOn||window.touchOnlyMode)
+           initialize();
+        else
+           setTimeout(waitLittleChild,100)
+    }
+waitLittleChild()
 function length(x,y){
 return Math.sqrt(x**2+y**2)
 }

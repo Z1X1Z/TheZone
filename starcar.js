@@ -5185,26 +5185,21 @@ if(window.fibgetti) {
     //  renderer.forceContextLoss ()
     //  renderer.forceContextRestore ( )
       
-
 }
 document.addEventListener("visibilityChange", () => {
     if (document.hidden) {
-
         if (!window.touchOnlyMode) audioX.suspend();
-        if (typeof Wad == "function") Wad.audioContext.suspend();
         if (typeof wakeLock == "object") wakeLock.release();
-console.log("waiting")
-renderer.setAnimationLoop(null)
+
+                        console.log("waiting")
+                        renderer.setAnimationLoop(null)
     }
     else {
         //requestWakeLock();
         if (INITIALIZED) resizeMessage()
         if (!window.touchOnlyMode) audioX.resume();
-        if (typeof Wad == "function") Wad.audioContext.resume()
             stop=false
-
-b();
-
+    b();
     }
 }
 )
@@ -5634,7 +5629,7 @@ if(isFinite(tolerance)){
 }
 
         
-    //for(var l=0.; l<3.; l+=totalAMPmodified)
+  for(var l=0.; l<27.; l+=1.)//totalAMPmodified)
     {
 
     tAScaled*=(Math.log(3.)*logStabilizationConstant)*freshPI
@@ -5655,8 +5650,8 @@ if(isFinite(tolerance)){
 
 
  //   console.log(tAScaled + "tAScaledStart")
+//console.log(tolerance+ " WHAT!")
 
-console.log(tolerance+ " WHAT!")
 tAScaled/=(((((((((root2/root2)*root2)/grPermanent)/trunc)*leafPermanent))*grPermanent)*trunc)/leafPermanent);
    // tAScaled=Math.abs(tAScaled)
 //tAScaled-=Math.log(3)/100
