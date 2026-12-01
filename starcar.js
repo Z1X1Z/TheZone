@@ -2110,8 +2110,8 @@ function infinicore() {
 
 
     }
-
-    if (uniforms.seventhEYE.value == 3. && zoom < 1 / 2. ** 4.5 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0) {
+//shallow depths
+    if (("brother" in window &&zoom < 1 / 2. ** 16 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0)||(!("brother" in window)&&uniforms.seventhEYE.value == 3. && zoom < 1 / 2. ** 4.5 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0)) {
         zoom *= 2.;
         coordX *= 2.;
         coordY *= 2.;
