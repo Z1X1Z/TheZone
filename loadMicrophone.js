@@ -56,7 +56,8 @@ function shutdown(){
     audioX.close();
     audioX=null
     micOn = false;
-    renderer.setAnimationLoop(null)
+    touchOnlyMode = false;
+     renderer.setAnimationLoop(null)
 
 
 }

@@ -48,7 +48,7 @@ GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+S
 console.log(mf)
 function stallTillTHREELoaded() {//this is a lurker. it waits for the three.js loader to resolve to a loaded library, then initializes the game.
     if (!runningHash && typeof THREE == "object" && document.visibilityState == "visible"
-   &&(micOn||touchOnlyMode) ) {
+   ) {
         if (window.isTouch) {
             window.touchOnlyMode = true;
         }
@@ -66,14 +66,12 @@ stallTillTHREELoaded();
 
 function waitForMic() {//this is a lurker. it waits for the three.js loader to resolve to a loaded library, then initializes the game.
     if (document.visibilityState == "visible"
-        && (window.micOn || window.isTouch)) {
+        && (window.micOn || window.touchOnlyMode)) {
         document.getElementById("load message").innerHTML = "";
 
         document.getElementById("background_wrap").style = "height: 0px; width: 0px;"
         //"background-image: none;";//turn off splash!
         document.body.style = "background-color:black";
-        //if(started)
-
 
 renderer.setAnimationLoop(null)     
     started = true;
@@ -88,7 +86,8 @@ b();
              }
                   occasionToResize++
             */
-        setTimeout(waitForMic, 10);
+           
+        setTimeout(waitForMic, 100);
     }
 
 }//setTimeout waits for 10ms then runs stallTillTHREELoaded()
@@ -1788,7 +1787,7 @@ fibgetScene= new THREE.Scene();
         renderer.compile(  feedbackSceneFlip, camera );
     */
        
-    animate();
+  //  animate();
 
     scene.background = null;//to make logo visible again if blank background
 
@@ -1807,7 +1806,6 @@ fibgetScene= new THREE.Scene();
         }
     renderer.clear();
     document.getElementById("load message").innerHTML = "Loaded, press to open!";
-
 
     waitForMic()
 
