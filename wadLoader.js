@@ -9,7 +9,7 @@ function genOsc(instrument)
 
 {
 
-var oscillator = new OscillatorNode(audioX, { type: instrument, frequency: 0 });
+let oscillator = new OscillatorNode(audioX, { type: instrument, frequency: 0 });
 //oscillator.connect(audioX.destination);
 
 var gainNode = audioX.createGain();
@@ -25,7 +25,12 @@ let  combo={osc:oscillator,gan:gainNode}
 
 return combo;
 }
-                  
+          function remOsc(s)
+          {   s.gan.disconnect(audioX.destination)
+                
+            s.osc.disconnect(s.gan);
+          }
+        
 const maxTouchSoundCount = 24;
 window.osmdOscillators = 15;
 let pressIndex=new Map();
@@ -226,6 +231,7 @@ function stopSounds(SonicTouchObjectN)
 function loadDAW(SonicTouchObjectO)
 {
     //stopSounds(SonicTouchObjectO)
+    
     SonicTouchObjectO.sound = genOsc(instrument1);//, tuna   : hyperdriveTUNA});
 
     SonicTouchObjectO.sound2 =genOsc(instrument1);//, tuna   : hyperdriveTUNA});
@@ -248,7 +254,41 @@ function loadDAW(SonicTouchObjectO)
                //timeout helps with volume optimization
     return SonicTouchObjectO;
 }
+
+function remDAW(SonicTouchObjectO)
+{
+    //stopSounds(SonicTouchObjectO)
     
+    remOsc(SonicTouchObjectO.sound)
+    remOsc(SonicTouchObjectO.sound2 )
+    remOsc(SonicTouchObjectO.zound)
+    remOsc(SonicTouchObjectO.zound2 )
+    
+   remOsc( SonicTouchObjectO.xound)
+    remOsc(SonicTouchObjectO.xound2)
+    
+     remOsc(SonicTouchObjectO.tound)
+     remOsc(SonicTouchObjectO.tound2   )
+    /*
+    playSounds(SonicTouchObjectO.sound2,SonicTouchObjectO.sound,SonicTouchObjectO.zound2,SonicTouchObjectO.zound,
+               SonicTouchObjectO.DAWfrequency,SonicTouchObjectO.dawAMPLITUDE*window.touchVolume/3.,SonicTouchObjectO.dawAMPLITUDE)//amplitude actually takes effect for some reason, probably something to do with optimization, seems to be /3 when it "should" be /2
+    
+    playSounds(SonicTouchObjectO.xound2,SonicTouchObjectO.xound,SonicTouchObjectO.tound2,SonicTouchObjectO.tound,
+               SonicTouchObjectO.DAWfrequency,SonicTouchObjectO.dawAMPLITUDE*window.touchVolume/3.,SonicTouchObjectO.dawAMPLITUDE)
+   */ 
+               //timeout helps with volume optimization
+    return SonicTouchObjectO;
+}
+    
+    
+function remGUITAR(SonicTouchObjectO)
+{
+    //stopSounds(SonicTouchObjectO)
+    
+    remOsc(SonicTouchObjectO.sound)
+    remOsc(SonicTouchObjectO.sound2 )
+    return SonicTouchObjectO;
+}
     
     
     function stopGuitar(SonicTouchObjectN)
@@ -281,7 +321,7 @@ function bootSounds()
     feedbackPitchsound[4] = 
                 genOsc(instrument2)
 
-    for(var o=0;o<4;o++){
+    for(let o=0;o<4;o++){
         
         if(typeof feedbackPitchsound[o] =="object")
         {
@@ -293,7 +333,7 @@ function bootSounds()
         
     }
        
-        for(var o=0;o<osmdOscillators;o++){
+        for(let o=0;o<osmdOscillators;o++){
             if(typeof singAlong[o] =="object")
             {
                 singAlong[o].gan.gain.setValueAtTime(0., audioX.currentTime);
@@ -315,21 +355,24 @@ function bootSounds()
 
 
     
-    for(var o=0;o<maxTouchSoundCount;o++)
-    {SonicTouchArray[o]=loadDAW(SonicTouchArray[o]);
+    for(let o=0;o<maxTouchSoundCount;o++)
+    {SonicTouchArray[o]={}
+        SonicTouchArray[o]=loadDAW(SonicTouchArray[o]);
 
        //stopSounds(SonicTouchArray[o]);
     }
     
     
-    for(var o=0;o<maxTouchSoundCount;o++)
-    {SonicTouchGuitarArray[o]=loadGuitar(SonicTouchGuitarArray[o]);
+    for(let o=0;o<maxTouchSoundCount;o++)
+    {SonicTouchGuitarArray[o]={}
+        SonicTouchGuitarArray[o]=loadGuitar(SonicTouchGuitarArray[o]);
      //  stopGuitar(SonicTouchGuitarArray[o]);
     }
     
         
-    for(var o=0;o<DAWSonicTouchArray.length;o++){
-        DAWSonicTouchArray[o]=loadDAW(DAWSonicTouchArray[o])
+    for(let o=0;o<DAWSonicTouchArray.length;o++){
+        DAWSonicTouchArray[o]={}
+         DAWSonicTouchArray[o]=loadDAW(DAWSonicTouchArray[o])
         DAWSonicTouchArray[o]=refreshNoteDAW(DAWSonicTouchArray[o])
         setTimeout(()=>{DAWSonicTouchArray[o]=refreshNoteDAW(DAWSonicTouchArray[o])},10)
     }
@@ -350,7 +393,7 @@ function refreshOldInstrument(b){
 const feedbackPitchsound=Array(5); //updated in starshipMod
 let wadLOADED=false;
 function initialize(){
-    if(touchOnlyMode&&  audioX!=null)        audioX=new AudioContext()
+    if(touchOnlyMode&&audioX==null) audioX=new AudioContext()
 
    // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
         bootSounds()
@@ -361,7 +404,7 @@ function initialize(){
 if(window.micOn||window.touchOnlyMode)
            initialize();
         else
-           setTimeout(waitLittleChild,100)
+           setTimeout(waitLittleChild,10)
     }
 waitLittleChild()
 function length(x,y){
@@ -454,7 +497,7 @@ function startSound(e){
                  bfi=loadDAW(DAWSonicTouchArray[DAWnodeIndexForTouchBestFitIndex[id]])
                               //       bfi.dawStartTime=Date.now()
                  
-               refreshOldInstrument(DAWnodeIndexForTouchBestFitIndex[id]);//may be better called in batches, but here we're going for individually
+          //     refreshOldInstrument(DAWnodeIndexForTouchBestFitIndex[id]);//may be better called in batches, but here we're going for individually
 
         
         setDAWdependantSize()
@@ -1157,3 +1200,32 @@ numberOfTouches++
             }
             bfi=null;
         }
+
+function toRemove(){
+
+    for(let o=0;o<maxTouchSoundCount;o++)
+    {remDAW(SonicTouchArray[o]);
+    }
+
+    
+    for(let o=0;o<maxTouchSoundCount;o++)
+    {remGUITAR(SonicTouchGuitarArray[o]);
+    }
+    
+    for(let o=0;o<DAWSonicTouchArray.length;o++){
+       remDAW( DAWSonicTouchArray[o])
+    }
+remOsc(feedbackPitchsound[4])
+    for(let o=0;o<4;o++)
+        
+      remOsc(  feedbackPitchsound[o])
+
+        for(let o=0;o<osmdOscillators;o++){
+         
+           remOsc( singAlong[o] )
+           remOsc( singAlong2[o])
+        }
+   remOsc( quietestSound )
+   remOsc( quietestSound2 )
+    
+}

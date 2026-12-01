@@ -50,6 +50,7 @@ var micProcessing3 = false;//noiseSuppression
        
 function shutdown(){
 
+  toRemove();
             source.disconnect(analyser);
     source.disconnect();
     audioX.close();
