@@ -49,7 +49,7 @@ GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+S
 console.log(mf)
 function stallTillTHREELoaded() {//this is a lurker. it waits for the three.js loader to resolve to a loaded library, then initializes the game.
     if (!runningHash && typeof THREE == "object" && document.visibilityState == "visible"
-    ) {
+   &&(micOn||touchOnlyMode) ) {
         if (window.isTouch) {
             window.touchOnlyMode = true;
         }

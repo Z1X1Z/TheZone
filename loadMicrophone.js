@@ -5,7 +5,7 @@ window.touchMode = false;
 
     window.micOn = false;
 
-var audioX={sampleRate:44100};
+var audioX=null;
 var  source={};
 var analyser={};
 
@@ -53,9 +53,9 @@ function shutdown(){
             source.disconnect(analyser);
     source.disconnect();
     audioX.close();
-    renderer.setAnimationLoop(null)
     audioX=null
     micOn = false;
+    renderer.setAnimationLoop(null)
 
 
 }
@@ -73,19 +73,20 @@ window.alreadyLoaded = false;
         })
       .then((stream) => {
         /* use the stream */
-        
+     {
 try{audioX=new AudioContext({renderSizeHint:"27"})}
 catch{audioX=new AudioContext({})}
 
 analyser = audioX.createAnalyser();
 source = audioX.createMediaStreamSource( stream );
+audioX.sampleRate=44100
 analyser.fftSize = fftSize;
 source.connect(analyser);
 
 micOn = true;
 
 window.addEventListener("beforeunload", shutdown, false);
-
+        }
 }
       ).catch((err) => {
         // engage touch only mode
@@ -138,28 +139,6 @@ letTouchThrough=false;
 
 function route(){
        
-        if(alreadyLoaded&&!userHasGestured)
-        {
-       
-      shutdown()
-var yxzuv = null
-     if(typeof(Wad)=="function")
-     {
-         yxzuv= Wad.audioContext
-     }
-      if(!usingWadContext){
-        yxzuv=audioX
-}
-                alreadyLoaded=true;
-          yxzuv = new AudioContext();
-          analyser = yxzuv.createAnalyser();
-          source = yxzuv.createMediaStreamSource( stream );
-          analyser.fftSize = fftSize;
-                    source.connect(analyser);
-                micOn = true;
-
-              }
-            
     if(!micOn&&!window.isTouch&&!userHasGestured){
         startMic();
 
