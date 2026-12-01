@@ -5586,7 +5586,7 @@ tolerance=(tolerance*trunc)/trunc
 }
 
         
-  for(var l=0.; l<27.; l+=1.)//totalAMPmodified)
+  for(var l=0.; l<26.; l+=1.)//totalAMPmodified)
     {
 
     tAScaled*=(Math.log(3.)*logStabilizationConstant)*freshPI
