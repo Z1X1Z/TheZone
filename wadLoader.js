@@ -16,7 +16,7 @@ var gainNode = audioX.createGain();
 
 oscillator.connect(gainNode);
 gainNode.connect(audioX.destination);
-gainNode.gain.setValueAtTime(1.,audioX.currentTime)
+gainNode.gain.setValueAtTime(-window.touchVolume,audioX.currentTime)
 
 oscillator.start()
 
