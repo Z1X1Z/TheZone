@@ -1764,7 +1764,7 @@ fibgetScene= new THREE.Scene();
         renderer.compile(  feedbackSceneFlip, camera );
     */
        
-  //  animate();
+   animate();
 
     scene.background = null;//to make logo visible again if blank background
 
@@ -6281,7 +6281,7 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
     tolerance  = (-1./Number.MAX_VALUE+((tolerance)+Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
-tolerance+=totalAMP
+tolerance+=(totalAMPmodified+totalAMP)*.125
 //tolerance=tolerance-(tolerance*2-tolerance)
     //tolerance*=-1
 

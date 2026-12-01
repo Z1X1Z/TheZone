@@ -6,7 +6,7 @@ window.touchMode = false;
     window.micOn = false;
     const audioAccessRate=27;
 
-var audioX=null;
+var audioX={};
 var  source={};
 var analyser={};
 

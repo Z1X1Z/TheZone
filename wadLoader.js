@@ -393,7 +393,7 @@ function refreshOldInstrument(b){
 const feedbackPitchsound=Array(5); //updated in starshipMod
 let wadLOADED=false;
 function initialize(){
-    if(touchOnlyMode&&audioX==null) audioX=new AudioContext()
+    if(touchOnlyMode&&audioX=={}) audioX=new AudioContext()
 
    // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
         bootSounds()
