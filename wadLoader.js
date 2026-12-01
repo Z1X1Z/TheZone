@@ -4,13 +4,39 @@ var  source={};
 var analyser={};
 var streamy=null;
 
-
-
+var insideSound = null
+var soniX = {}
+var soniX2 = {}
 
                 if(localStorage.getItem('fullScreen')=='full screen')window.maximizeScreen = true
                 else window.maximizeScreen = false;
                   localStorage.setItem('fullScreen','nope')
 
+function genOsc(instrument)
+{
+var gainNode = audioX.createGain();
+gainNode.connect(audioX.destination);
+
+var oscillator = new OscillatorNode(audioX, { type: instrument, frequency: 0 });
+oscillator.connect(audioX.destination);
+oscillator.connect(gainNode);
+
+gainNode.gain.setValueAtTime(1.,audioX.currentTime)
+gainNode.stop=()=>{gainNode.gain.setValueAtTime(0, audioX.currentTime)
+    };
+
+    var combo={osc:oscillator,gan:gainNode}
+    
+combo.osc.start()
+
+return combo
+}
+function genOscOFF(instrument)
+{
+   let z = genOscBYPASS(instrument)
+  // z.osc.frequency.setValueAtTime(1000,audioX.currentTime);
+   return z
+}
                   
 const maxTouchSoundCount = 24;
 window.osmdOscillators = 15;
@@ -29,22 +55,25 @@ function stallTillWad(){
             
         {
 
-        //  Wad.audioContext.disconnect(analyser);
-   // Wad.audioContext.disconnect();
-       
-        Wad.audioContext.close();
-             Wad.audioContext = null;
+     //     Wad.audioContext.disconnect(analyser);
+    Wad.audioContext.close();
+    Wad.audioContext    =null
+   //   let wab =  Wad.audioContext;
+      
 try{
-Wad.audioContext=new AudioContext({     
+insideSound=new AudioContext({     
 renderSizeHint:"27"
 })
+ // Wad.audioContext=insideSound;
+ // wab.close();
+   //          wab = null;
 }
 catch{
-
-Wad.audioContext=new AudioContext({})
+insideSound=new AudioContext({})
 
 }
-              audioX = Wad.audioContext;
+Wad.audioContext=insideSound
+              audioX = insideSound;
               usingWadContext = true
 
               console.log("WAD_audioContext")
@@ -56,10 +85,14 @@ Wad.audioContext=new AudioContext({})
                  source.connect(analyser);
 
                                         micOn = true;
-
+                                        /*
+soniX = genOsc("sawtooth")
+soniX2 = genOsc("sawtooth")
+*/
         }
 
-              
+              genOsc()
+
               initialize();} 
     else  setTimeout(stallTillWad,100);}
 stallTillWad()//lurker
@@ -146,7 +179,6 @@ else    string = (e.clientX/window.innerWidth)*(noteGuitarStyleStretchCOMBO.leng
         
         sGAObject.frequency1 = (2**(sGAObject.note+noteGuitarStyleStretchCOMBO[Math.floor(sGAObject.stringNumber)]/12.-1./12.)*window.ConcertKey);
     sGAObject.frequency2 = (2**(sGAObject.note+noteGuitarStyleStretchCOMBO[Math.floor(sGAObject.stringNumber)+1.]/12.-1./12.)*window.ConcertKey);
-                                                                          console.log("frequency : "+sGAObject.frequency1)
 
         return sGAObject;
        
@@ -164,14 +196,12 @@ else    string = (e.clientX/window.innerWidth)*(noteGuitarStyleStretchCOMBO.leng
        ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
            )
         {
-            sGAObject.sound.play({env:{attack: .0, release:.0,hold:-1},
-            pitch:sGAObject.frequency1,
-                volume:sGAObject.string1});
+            sGAObject.sound.osc.frequency.setValueAtTime(sGAObject.frequency1,audioX.currentTime),
+                          sGAObject.sound.gan.gain.setValueAtTime(sGAObject.string1,audioX.currentTime);
             
             
-            sGAObject.sound2.play({env:{attack: .0, release:.0,hold:-1},
-            pitch:sGAObject.frequency2,
-                volume:sGAObject.string2});
+            sGAObject.sound2.osc.frequency.setValueAtTime(sGAObject.frequency2,audioX.currentTime)
+                 sGAObject.sound2.gan.gain(sGAObject.string2);
         }
     }
     
@@ -180,11 +210,11 @@ else    string = (e.clientX/window.innerWidth)*(noteGuitarStyleStretchCOMBO.leng
         let sGAObject= guitarGRAB(e)
         if(uniforms.constellation.value)followConstellation(screenPressCoordX[id],screenPressCoordY[id])
             if(uniforms.squirgle.value==1)squirglize(screenPressCoordX[id],screenPressCoordY[id])
-        sGAObject.sound.setPitch(sGAObject.frequency1);
-        sGAObject.sound2.setPitch(sGAObject.frequency2);
+        sGAObject.sound.osc.frequency.setValueAtTime(sGAObject.frequency1,audioX.currentTime);
+        sGAObject.sound2.osc.frequency.setValueAtTime(sGAObject.frequency2,audioX.currentTime);
         
-        sGAObject.sound2.setVolume(sGAObject.string1);
-        sGAObject.sound.setVolume(sGAObject.string2);
+        sGAObject.sound2.gan.gain.setValueAtTime(sGAObject.string1,audioX.currentTime);
+        sGAObject.sound.gan.gain.setValueAtTime(sGAObject.string2,audioX.currentTime);
 
     }
     
@@ -240,39 +270,41 @@ function stopSounds(SonicTouchObjectN)
 {
     if(SonicTouchObjectN.sound !=null)
     {
-        SonicTouchObjectN.sound.stop();
-        SonicTouchObjectN.sound2.stop();
-        SonicTouchObjectN.zound.stop();
-        SonicTouchObjectN.zound2.stop();
+        SonicTouchObjectN.sound.gan.stop();
+        SonicTouchObjectN.sound2.gan.stop();
+        SonicTouchObjectN.zound.gan.stop();
+        SonicTouchObjectN.zound2.gan.stop();
         
-        SonicTouchObjectN.xound.stop();
-        SonicTouchObjectN.xound2.stop();
-        SonicTouchObjectN.tound.stop();
-        SonicTouchObjectN.tound2.stop();
+        SonicTouchObjectN.xound.gan.stop();
+        SonicTouchObjectN.xound2.gan.stop();
+        SonicTouchObjectN.tound.gan.stop();
+        SonicTouchObjectN.tound2.gan.stop();
     }
 }
 
 function loadDAW(SonicTouchObjectO)
 {
     stopSounds(SonicTouchObjectO)
-    SonicTouchObjectO.sound =  new Wad({source : instrument1})//, tuna   : hyperdriveTUNA});
-    SonicTouchObjectO.sound2 = new Wad({source : instrument1})//, tuna   : hyperdriveTUNA});
+    SonicTouchObjectO.sound = genOsc(instrument1);//, tuna   : hyperdriveTUNA});
+
+    SonicTouchObjectO.sound2 =genOsc(instrument1);//, tuna   : hyperdriveTUNA});
+                      
+    SonicTouchObjectO.zound = genOsc(instrument1)//, tuna   : hyperdriveTUNA});
+    SonicTouchObjectO.zound2 = genOsc(instrument1)//, tuna   : hyperdriveTUNA});
     
-    SonicTouchObjectO.zound =  new Wad({source : instrument1})//, tuna   : hyperdriveTUNA});
-    SonicTouchObjectO.zound2 = new Wad({source : instrument1})//, tuna   : hyperdriveTUNA});
+    SonicTouchObjectO.xound =      genOsc(instrument2)//, tuna   : hyperdriveTUNA});
+    SonicTouchObjectO.xound2 =     genOsc(instrument2)//, tuna   : hyperdriveTUNA});
     
-    SonicTouchObjectO.xound =  new Wad({source : instrument2})//, tuna   : hyperdriveTUNA});
-    SonicTouchObjectO.xound2 = new Wad({source : instrument2})//, tuna   : hyperdriveTUNA});
-    
-    SonicTouchObjectO.tound =  new Wad({source : instrument2})//, tuna   : hyperdriveTUNA});
-    SonicTouchObjectO.tound2 = new Wad({source : instrument2})//, tuna   : hyperdriveTUNA});
-    
+    SonicTouchObjectO.tound =     genOsc(instrument2)//, tuna   : hyperdriveTUNA});
+    SonicTouchObjectO.tound2 =     genOsc(instrument2)//, tuna   : hyperdriveTUNA});
+    /*
     playSounds(SonicTouchObjectO.sound2,SonicTouchObjectO.sound,SonicTouchObjectO.zound2,SonicTouchObjectO.zound,
                SonicTouchObjectO.DAWfrequency,SonicTouchObjectO.dawAMPLITUDE*window.touchVolume/3.,SonicTouchObjectO.dawAMPLITUDE)//amplitude actually takes effect for some reason, probably something to do with optimization, seems to be /3 when it "should" be /2
     
     playSounds(SonicTouchObjectO.xound2,SonicTouchObjectO.xound,SonicTouchObjectO.tound2,SonicTouchObjectO.tound,
                SonicTouchObjectO.DAWfrequency,SonicTouchObjectO.dawAMPLITUDE*window.touchVolume/3.,SonicTouchObjectO.dawAMPLITUDE)
-    //timeout helps with volume optimization
+   */ 
+               //timeout helps with volume optimization
     return SonicTouchObjectO;
 }
     
@@ -282,16 +314,20 @@ function loadDAW(SonicTouchObjectO)
     {
         if(SonicTouchObjectN.sound !=null)
         {
-            SonicTouchObjectN.sound.stop();
-            SonicTouchObjectN.sound2.stop();
+            SonicTouchObjectN.sound.gan.stop();
+            SonicTouchObjectN.sound2.gan.stop();
         }
     }
     
     function loadGuitar(SonicTouchObjectO)
     {
         stopGuitar(SonicTouchObjectO)
-        SonicTouchObjectO.sound =  new Wad({source : instrumentGuitar})//, tuna   : hyperdriveTUNA});
-        SonicTouchObjectO.sound2 = new Wad({source : instrumentGuitar})//, tuna   : hyperdriveTUNA});
+        SonicTouchObjectO.sound =  
+            genOsc(instrumentGuitar)
+
+        SonicTouchObjectO.sound2 = 
+                    genOsc(instrumentGuitar)
+
         //playsounds
         return SonicTouchObjectO;
     }
@@ -299,40 +335,49 @@ function bootSounds()
 {
     if(typeof feedbackPitchsound[4] =="object")
     {
-        feedbackPitchsound[4].stop();
+        feedbackPitchsound[4].gan.stop();
     }
-    feedbackPitchsound[4] =  new Wad({source : instrument2})
+    feedbackPitchsound[4] = 
+                genOsc(instrument2)
+
     for(var o=0;o<4;o++){
         
         if(typeof feedbackPitchsound[o] =="object")
         {
-            feedbackPitchsound[o].stop();
+            feedbackPitchsound[o].gan.stop();
         }
-        feedbackPitchsound[o] =  new Wad({source : instrument1})//, tuna   : hyperdriveTUNA});
+        feedbackPitchsound[o] = 
+                        genOsc(instrument1)
+ 
         
     }
        
         for(var o=0;o<osmdOscillators;o++){
             if(typeof singAlong[o] =="object")
             {
-                singAlong[o].stop();
-                singAlong2[o].stop();
+                singAlong[o].gan.stop();
+                singAlong2[o].gan.stop();
             }
-            singAlong[o] =  new Wad({source : instrument1})
-            singAlong2[o] =  new Wad({source : instrument2})
+            singAlong[o] =                          genOsc(instrument1)
+
+            singAlong2[o] =                          genOsc(instrument2)
+
         }
     if( quietestSound !=null)
     {
-        quietestSound.stop();
-        quietestSound2.stop();
+        quietestSound.gan.stop();
+        quietestSound2.gan.stop();
     }
     
-    quietestSound =  new Wad({source : instrument1})
-    quietestSound2 =  new Wad({source : instrument2})
+    quietestSound =                         genOsc(instrument1)
+    quietestSound2 =                         genOsc(instrument2)
+
 
     
     for(var o=0;o<maxTouchSoundCount;o++)
     {SonicTouchArray[o]=loadDAW(SonicTouchArray[o]);
+       // SonicTouchArray[o].sound.osc.frequency.setValueAtTime(900,audioX.currentTime)
+
        stopSounds(SonicTouchArray[o]);
     }
     
@@ -366,7 +411,7 @@ const feedbackPitchsound=Array(5); //updated in starshipMod
 let wadLOADED=false;
 function initialize(){
     
-   // feedbackPitchsound.play({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
+   // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
         bootSounds()
     attachListeners();
     wadLOADED=true;
@@ -384,7 +429,6 @@ let pressed = false;
 let touchMagnitude=0.;
 
 function startSound(e){
-    
     let y = e.clientY-heightPX/2.;
     let x = e.clientX- widthPX/2.;
     if(uniforms.constellation.value)grabConstellation(x,y);
@@ -392,7 +436,6 @@ function startSound(e){
     if(window.touchMode)window.pointerZoom=true
         
      id = touchNumber.get(pressIndex.get(e.pointerId));
-    
     screenPressCoordX[id]=x;
     screenPressCoordY[id]=y;
     SonicTouchArray[id].firstMovement=true;
@@ -417,7 +460,6 @@ function startSound(e){
     
     let touchNote=(SonicTouchArray[id].initialAngleSound)/pi/2*12
     let touchNote24=touchNote*2.-twist
-    
     let frequency = Math.pow(2.,(((touchNote)-window.twist/2.)-1.)/12.
                                   )*window.ConcertKey;
                                  SonicTouchArray[id].lastFrequency=frequency;
@@ -428,7 +470,7 @@ function startSound(e){
          SonicTouchArray[id].DAWy=y;
         
     
-        
+
                                  
                                  
                                 bfi=null;
@@ -549,7 +591,7 @@ function startSound(e){
 
                                              
                                              function playSounds(sound2,sound,zound2,zound,frequency,volume,touchMagnitude){
-                    
+                  
         let cascadeSwitch1;
         let cascadeSwitch2;
         if(window.grabStar&&flip==1)
@@ -565,29 +607,45 @@ function startSound(e){
         
         let octaveDistance = 0.
         let octaveShift=0;
+        
         if(window.radialOctaveBoost) {
             octaveDistance = touchMagnitude*9.;
             octaveShift=4.;
            // cascadeSwitch2*=(1.-octaveDistance%1);
            // cascadeSwitch1*=octaveDistance%1;
         }
-                    sound.play({env:{attack: .0, release:.0,hold:-1},
+        /*
+                    playy(soniX,{env:{attack: .0, release:.0,hold:-1},
                         pitch:frequency/2.*2**Math.floor(octaveDistance-octaveShift),
-                        volume:cascadeSwitch2*(1.-octaveDistance%1)});
-                    sound2.play({env:{attack: .0, release:.0,hold:-1},
+                        volume:cascadeSwitch2*(1.-octaveDistance%1)})
+                     playy(soniX2,{env:{attack: .0, release:.0,hold:-1},
                         pitch:frequency*2**Math.floor(octaveDistance-octaveShift),
                         volume:cascadeSwitch1*(1.-octaveDistance%1)});
+*/
+
+
+
+
+
+
+
+/*disble with webaudio nodes
+*/
+     //oscArray[0].osc.frequency.setValueAtTime(frequency)
+
+                    sound.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                     sound.gan.gain.setValueAtTime(cascadeSwitch2*(1.-octaveDistance%1),audioX.currentTime);
+                    sound2.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                        sound2.gan.gain.setValueAtTime(cascadeSwitch1*(1.-octaveDistance%1),audioX.currentTime);
                     if(window.radialOctaveBoost)
                     {
-                        zound2.play({env:{attack: .0, release:.0,hold:-1},
-                        pitch:frequency*2**Math.floor(octaveDistance-octaveShift),
-                            volume:cascadeSwitch2*(octaveDistance%1)});
-                        zound.play({env:{attack: .0, release:.0,hold:-1},
-                        pitch:frequency*2.*2**Math.floor(octaveDistance-octaveShift),
-                            volume:cascadeSwitch1*(octaveDistance%1)});
+                        zound2.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                         zound2.gan.gain.setValueAtTime(cascadeSwitch2*(octaveDistance%1),audioX.currentTime);
+                        zound.osc.frequency.setValueAtTime(frequency*2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                            zound.gan.gain.setValueAtTime(cascadeSwitch1*(octaveDistance%1),audioX.currentTime);
                     }
-                    
-                    
+                            
+                   
                 }
                                          //    let soundTouchComponent= Array(maxTouchSoundCount).fill(0.);
                                
@@ -674,8 +732,7 @@ function followSound(e, SonicTouchArrayK){
                         let    touchNote=   soundTouchComponent/pi/2*12;
                         let frequency = Math.pow(2.,((touchNote-twistFeed/2.)-1.)/12.
                         )*window.ConcertKey;
-                                                     
-                                                     
+
                                                                               let frequencyRatio = frequency/SonicTouchArrayX[id].lastFrequency;
                                                      SonicTouchArrayX[id].lastFrequency=frequency;
                                                                             if(frequencyRatio>1.5||(!SonicTouchArrayX[id].firstMovement&&frequencyRatio<.75))
@@ -833,27 +890,34 @@ function followSound(e, SonicTouchArrayK){
                               }
                             
                               
-                             sound2.setPitch(frequency/2.*2**Math.floor(octaveDistance-octaveShift));
-                             sound.setPitch(frequency*2**Math.floor(octaveDistance-octaveShift));
-                             sound2.setVolume(volumePrime*(1.-octaveDistance%1));
-                             sound.setVolume(volumeTWO*(1.-octaveDistance%1));
+                           /*   soniX2.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                              soniX.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                           
+                           console.log("here")
+                              soniX2.gain.gain.setValueAtTime(volumePrime*(1.-octaveDistance%1),audioX.currentTime)
+                              soniX.gain.gain.setValueAtTime(volumeTWO*(1.-octaveDistance%1),audioX.currentTime)
+                           */
+                              sound2.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                             sound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                             sound2.gan.gain.setValueAtTime(volumePrime*(1.-octaveDistance%1),audioX.currentTime);
+                             sound.gan.gain.setValueAtTime(volumeTWO*(1.-octaveDistance%1),audioX.currentTime);
                                if(window.radialOctaveBoost)
                                {
-                                   zound.setPitch(frequency*2**Math.floor(octaveDistance-octaveShift));
-                                   zound2.setPitch(frequency*2*2**Math.floor(octaveDistance-octaveShift));
-                                   zound.setVolume(volumePrime*(octaveDistance%1));
-                                   zound2.setVolume(volumeTWO*(octaveDistance%1));
+                                   zound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                                   zound2.osc.frequency.setValueAtTime(frequency*2*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                                   zound.gan.gain.setValueAtTime(volumePrime*(octaveDistance%1),audioX.currentTime);
+                                   zound2.gan.gain.setValueAtTime(volumeTWO*(octaveDistance%1),audioX.currentTime);
                                }
-                                   xound2.setPitch(frequency/2.*2**Math.floor(octaveDistance-octaveShift));
-                                   xound.setPitch(frequency*2**Math.floor(octaveDistance-octaveShift));
-                                   xound2.setVolume(volumePrime*(1.-octaveDistance%1));
-                                   xound.setVolume(volumeTWO*(1.-octaveDistance%1));
+                                   xound2.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                                   xound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                                   xound2.gan.gain.setValueAtTime(volumePrime*(1.-octaveDistance%1),audioX.currentTime);
+                                   xound.gan.gain.setValueAtTime(volumeTWO*(1.-octaveDistance%1),audioX.currentTime);
                                if(window.radialOctaveBoost)
                                {
-                                   tound.setPitch(frequency*2**Math.floor(octaveDistance-octaveShift));
-                                   tound2.setPitch(frequency*2*2**Math.floor(octaveDistance-octaveShift));
-                                   tound.setVolume(volumePrime*(octaveDistance%1));
-                                   tound2.setVolume(volumeTWO*(octaveDistance%1));
+                                   tound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                                   tound2.osc.frequency.setValueAtTime(frequency*2*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime);
+                                   tound.gan.gain.setValueAtTime(volumePrime*(octaveDistance%1),audioX.currentTime);
+                                   tound2.gan.gain.setValueAtTime(volumeTWO*(octaveDistance%1),audioX.currentTime);
                                }
                          
                                  
@@ -902,7 +966,8 @@ function followSound(e, SonicTouchArrayK){
 
                                    }
                                }
-                               let twisteR=(SonicTouchArrayZ[id].angleSound-SonicTouchArrayZ[id].initialAngleSound+8*pi)%(2*pi);
+                          let twisteR=(SonicTouchArrayZ[id].angleSound-SonicTouchArrayZ[id].initialAngleSound+8*pi)%(2*pi);
+                            // let twisteR=(angleSound-initialAngleSound+8*pi)%(2*pi);
                                let   lastTwistSign=SonicTouchArrayZ[id].signTwist;
                                SonicTouchArrayZ[id].signTwist =Math.sign(twisteR-pi);
                                if (lastTwistSign!=SonicTouchArrayZ[id].signTwist
@@ -910,6 +975,11 @@ function followSound(e, SonicTouchArrayK){
                                    ) {
                                  //  console.log(true)
                                    SonicTouchArrayZ[id].octavesBoosted+=24*SonicTouchArrayZ[id].signTwist;
+                                /*  var soniXbuffer = SonicTouchArrayZ[id].sound
+                                   SonicTouchArrayZ[id].sound = SonicTouchArrayZ[id].sound2
+                                   SonicTouchArrayZ[id].sound2 =soniXbuffer
+                                   */
+                                   console.log("HERE :"+twisteR)
                                }
                                 return SonicTouchArrayZ
                            }
