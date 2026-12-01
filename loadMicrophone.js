@@ -4,11 +4,11 @@ window.touchMode = false;
     window.isTouch=false;
 
     window.micOn = false;
+    const audioAccessRate=27;
 
 var audioX=null;
 var  source={};
 var analyser={};
-
 
 
 var bufferSize=fftSize;
@@ -76,7 +76,7 @@ window.alreadyLoaded = false;
       .then((stream) => {
         /* use the stream */
    if(!micOn)  {
-try{audioX=new AudioContext({renderSizeHint:"27"})}
+try{audioX=new AudioContext({renderSizeHint:String(audioAccessRate)})}
 catch{audioX=new AudioContext({})}
 
 analyser = audioX.createAnalyser();
@@ -106,12 +106,21 @@ window.addEventListener("beforeunload", shutdown, false);
       });
     }
     let letTouchThrough = "inactive";
-    for(let b=0;b<location.hash.length;b++){
-  if(location.hash[b]=="t")
+    let bc=-1;
+    while(bc<location.hash.length){
+    bc++
+      let startB = bc;
+      if(location.hash[bc]=="(")while(location.hash[bc+1]!=")")
+      {
+        if(bc<location.hash.length)bc++
+      else 
+        {bc=startB; break;}
+      }
+  if(location.hash[bc]=="t")
   {
-            if(location.hash[b-1]==",")
-      {if(b>=2)
-        {if(location.hash[b-2]!=".")
+            if(location.hash[bc-1]==",")
+      {if(bc>=2)
+        {if(location.hash[bc-2]!=".")
         {window.isTouch=false;
 letTouchThrough=false;
         break;}
@@ -120,7 +129,7 @@ letTouchThrough=false;
         }
 
         }
-              else    if(location.hash[b-1]!=".")
+              else    if(location.hash[bc-1]!=".")
   {window.isTouch=true;
                      if(letTouchThrough!=false)     letTouchThrough=true;
   }
