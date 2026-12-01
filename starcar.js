@@ -5557,8 +5557,6 @@ for(var t=0; t <1.; t+=taf**.5)
         if(takingToLong())break;
         tAScaled=1./(tAScaled*tAScaled-taf)
     }
-    var mcdf=(((1.-leaf)/trunc)*trunc)/gr
-  //  console.log(tAScaled + "tAScaledStart")
 
 
 
@@ -5566,36 +5564,26 @@ for(var t=0; t <1.; t+=taf**.5)
 
 
 
+var mcdf=(((1.-leaf)/trunc)*trunc)/gr
+//  console.log(tAScaled + "tAScaledStart")
+
+tolerance = Math.sqrt(2)//Number.MIN_VALUE;//(1024-26)/10000
+tolerance=(tolerance*trunc)/trunc   
+tolerance=(tolerance/trunc)*trunc 
+tolerance=(tolerance/tolerance)*tolerance
+tolerance=(tolerance*tolerance)/tolerance   
 
 
-
-
-
-
-
-
-
-
-                 tolerance = Math.sqrt(2)//Number.MIN_VALUE;//(1024-26)/10000
-                           tolerance=(tolerance*trunc)/trunc   
-                             tolerance=(tolerance/trunc)*trunc 
-
-                 tolerance=(tolerance/tolerance)*tolerance
-                           tolerance=(tolerance*tolerance)/tolerance   
-
-   
-
-                 
-  
-
-
-                 var toleranceTOL = tolerance;
+var toleranceTOL = tolerance;
 
 
   // for(var l=0.; l<3.; l+=1.)
 {
-       tolerance=Math.log(tolerance*(tolerance*tolerance))/Math.log(uniforms.baseN.value)
-if(isFinite(tolerance)){
+    tolerance=tolerance*(((((1.-1./-leaf)/trunc)*trunc)*tolerance)*tolerance);
+   // tolerance=(((1.-1./-leaf)/trunc)*trunc)
+
+       tolerance=Math.log(tolerance)/Math.log(uniforms.baseN.value)
+       if(isFinite(tolerance)){
   if(tAScaled<toleranceTOL/1.5)
   {
       //   while(tolerance<toleranceTOL/1.5)
@@ -5615,15 +5603,10 @@ if(isFinite(tolerance)){
         }
     }   
 
-                           tolerance=(tolerance*tolerance)/tolerance   
-                 tolerance=(tolerance/tolerance)*tolerance
-                             tolerance=(tolerance/trunc)*trunc 
-
-      tolerance=(tolerance*trunc)/trunc   
-
-   
-
-      //  tolerance=(tolerance/trunc)*trunc   
+tolerance=(tolerance*tolerance)/tolerance   
+tolerance=(tolerance/tolerance)*tolerance
+tolerance=(tolerance/trunc)*trunc 
+tolerance=(tolerance*trunc)/trunc   
 
 }
 
