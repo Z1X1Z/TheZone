@@ -11,32 +11,48 @@ var soniX2 = {}
                 if(localStorage.getItem('fullScreen')=='full screen')window.maximizeScreen = true
                 else window.maximizeScreen = false;
                   localStorage.setItem('fullScreen','nope')
+                  
+                  function genOsc(instrument)
 
-function genOsc(instrument)
-{
-var gainNode = audioX.createGain();
-gainNode.connect(audioX.destination);
+
+                  {
 
 var oscillator = new OscillatorNode(audioX, { type: instrument, frequency: 0 });
-oscillator.connect(audioX.destination);
+//oscillator.connect(audioX.destination);
+
+var gainNode = audioX.createGain();
+
 oscillator.connect(gainNode);
+gainNode.connect(audioX.destination);
 
+//oscillator.frequency.setValueAtTime(1000, audioX.currentTime); 
 gainNode.gain.setValueAtTime(1.,audioX.currentTime)
-gainNode.stop=()=>{gainNode.gain.setValueAtTime(0, audioX.currentTime)
-    };
 
-    var combo={osc:oscillator,gan:gainNode}
+
+//gainNode.gain.setValueAtTime(0.01,audioX.currentTime)
+
+
+
+
+oscillator.start()
+
+
+
+
+
+           let  combob={osc:oscillator,gan:gainNode}
     
-combo.osc.start()
 
-return combo
+return combob
 }
-function genOscOFF(instrument)
+function genOscOFFF(instrument)
 {
    let z = genOscBYPASS(instrument)
   // z.osc.frequency.setValueAtTime(1000,audioX.currentTime);
    return z
 }
+function genOscOFF(instrument){}
+
                   
 const maxTouchSoundCount = 24;
 window.osmdOscillators = 15;
@@ -91,7 +107,6 @@ soniX2 = genOsc("sawtooth")
 */
         }
 
-              genOsc()
 
               initialize();} 
     else  setTimeout(stallTillWad,100);}
@@ -268,23 +283,25 @@ for(var ff=0;ff<SonicTouchArray.length;ff++)SonicTouchArray[ff]=Object.assign({}
 
 function stopSounds(SonicTouchObjectN)
 {
+    console.log(SonicTouchObjectN)
     if(SonicTouchObjectN.sound !=null)
     {
-        SonicTouchObjectN.sound.gan.stop();
-        SonicTouchObjectN.sound2.gan.stop();
-        SonicTouchObjectN.zound.gan.stop();
-        SonicTouchObjectN.zound2.gan.stop();
+        console.log('sadlkfjwoqenvdslkhowq')
+        SonicTouchObjectN.sound.gan.gain.setValueAtTime(0., audioX.currentTime);
+        SonicTouchObjectN.sound2.gan.gain.setValueAtTime(0., audioX.currentTime);
+        SonicTouchObjectN.zound.gan.gain.setValueAtTime(0., audioX.currentTime);
+        SonicTouchObjectN.zound2.gan.gain.setValueAtTime(0., audioX.currentTime);
         
-        SonicTouchObjectN.xound.gan.stop();
-        SonicTouchObjectN.xound2.gan.stop();
-        SonicTouchObjectN.tound.gan.stop();
-        SonicTouchObjectN.tound2.gan.stop();
+        SonicTouchObjectN.xound.gan.gain.setValueAtTime(0., audioX.currentTime);
+        SonicTouchObjectN.xound2.gan.gain.setValueAtTime(0., audioX.currentTime);
+        SonicTouchObjectN.tound.gan.gain.setValueAtTime(0., audioX.currentTime);
+        SonicTouchObjectN.tound2.gan.gain.setValueAtTime(0., audioX.currentTime);
     }
 }
 
 function loadDAW(SonicTouchObjectO)
 {
-    stopSounds(SonicTouchObjectO)
+    //stopSounds(SonicTouchObjectO)
     SonicTouchObjectO.sound = genOsc(instrument1);//, tuna   : hyperdriveTUNA});
 
     SonicTouchObjectO.sound2 =genOsc(instrument1);//, tuna   : hyperdriveTUNA});
@@ -314,8 +331,8 @@ function loadDAW(SonicTouchObjectO)
     {
         if(SonicTouchObjectN.sound !=null)
         {
-            SonicTouchObjectN.sound.gan.stop();
-            SonicTouchObjectN.sound2.gan.stop();
+            SonicTouchObjectN.sound.gan.gain.setValueAtTime(0., audioX.currentTime);
+            SonicTouchObjectN.sound2.gan.gain.setValueAtTime(0., audioX.currentTime);
         }
     }
     
@@ -335,7 +352,7 @@ function bootSounds()
 {
     if(typeof feedbackPitchsound[4] =="object")
     {
-        feedbackPitchsound[4].gan.stop();
+        feedbackPitchsound[4].gan.gain.setValueAtTime(0., audioX.currentTime);
     }
     feedbackPitchsound[4] = 
                 genOsc(instrument2)
@@ -344,7 +361,7 @@ function bootSounds()
         
         if(typeof feedbackPitchsound[o] =="object")
         {
-            feedbackPitchsound[o].gan.stop();
+            feedbackPitchsound[o].gan.gain.setValueAtTime(0., audioX.currentTime);
         }
         feedbackPitchsound[o] = 
                         genOsc(instrument1)
@@ -355,8 +372,8 @@ function bootSounds()
         for(var o=0;o<osmdOscillators;o++){
             if(typeof singAlong[o] =="object")
             {
-                singAlong[o].gan.stop();
-                singAlong2[o].gan.stop();
+                singAlong[o].gan.gain.setValueAtTime(0., audioX.currentTime);
+                singAlong2[o].gan.gain.setValueAtTime(0., audioX.currentTime);
             }
             singAlong[o] =                          genOsc(instrument1)
 
@@ -365,8 +382,8 @@ function bootSounds()
         }
     if( quietestSound !=null)
     {
-        quietestSound.gan.stop();
-        quietestSound2.gan.stop();
+        quietestSound.gan.gain.setValueAtTime(0., audioX.currentTime);
+        quietestSound2.gan.gain.setValueAtTime(0., audioX.currentTime);
     }
     
     quietestSound =                         genOsc(instrument1)
@@ -376,15 +393,14 @@ function bootSounds()
     
     for(var o=0;o<maxTouchSoundCount;o++)
     {SonicTouchArray[o]=loadDAW(SonicTouchArray[o]);
-       // SonicTouchArray[o].sound.osc.frequency.setValueAtTime(900,audioX.currentTime)
 
-       stopSounds(SonicTouchArray[o]);
+       //stopSounds(SonicTouchArray[o]);
     }
     
     
     for(var o=0;o<maxTouchSoundCount;o++)
     {SonicTouchGuitarArray[o]=loadGuitar(SonicTouchGuitarArray[o]);
-       stopGuitar(SonicTouchGuitarArray[o]);
+     //  stopGuitar(SonicTouchGuitarArray[o]);
     }
     
         
@@ -577,7 +593,7 @@ function startSound(e){
                                                                    )
            )
         {
-            stopSounds(SonicTouchArray[id])
+           // stopSounds(SonicTouchArray[id])
 
             if(isFinite(volume)&&isFinite(frequency)&&frequency>0){
                 playSounds(SonicTouchArray[id].sound2,SonicTouchArray[id].sound,SonicTouchArray[id].zound2,SonicTouchArray[id].zound,frequency,volume,touchMagnitude)
@@ -633,9 +649,9 @@ function startSound(e){
 */
      //oscArray[0].osc.frequency.setValueAtTime(frequency)
 
-                    sound.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
-                     sound.gan.gain.setValueAtTime(cascadeSwitch2*(1.-octaveDistance%1),audioX.currentTime);
-                    sound2.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                    sound2.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
+                     sound2.gan.gain.setValueAtTime(cascadeSwitch2*(1.-octaveDistance%1),audioX.currentTime);
+                    sound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
                         sound2.gan.gain.setValueAtTime(cascadeSwitch1*(1.-octaveDistance%1),audioX.currentTime);
                     if(window.radialOctaveBoost)
                     {
