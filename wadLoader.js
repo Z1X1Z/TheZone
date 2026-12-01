@@ -452,6 +452,7 @@ function startSound(e){
     let touchNote24=touchNote*2.-twist
     let frequency = Math.pow(2.,(((touchNote)-window.twist/2.)-1.)/12.
                                   )*window.ConcertKey;
+                                  window.lastFREQUENCyWas =window.frequency;
                                  SonicTouchArray[id].lastFrequency=frequency;
          SonicTouchArray[id].dawAMPLITUDE=(touchMagnitude);
          SonicTouchArray[id].dawNOTE=(touchNote24);
@@ -994,13 +995,21 @@ function followSound(e, SonicTouchArrayK){
                                     let    touchNoteSpecified=   soundTouchComponent/pi/2*12;
             SonicTouchObjectD.dawNOTE=touchNoteSpecified*2-twistFeed;
 
-                                      let   frequencySpecified = Math.pow(2.,((touchNoteSpecified-twistFeed/2.)-1.)/12.)*window.ConcertKey;
+                                     window.frequencySpecified = Math.pow(2.,((touchNoteSpecified-twistFeed/2.)-1.)/12.)*window.ConcertKey;
                                                  //                             console.log(frequencySpecified)
+let ch = async ()=>{
+    if(Math.abs((window.lastFREQUENCyWas-window.frequencySpecified)/window.frequencySpecified)>.01){
+                               setSounds(window.lastFREQUENCyWas,soundTouchComponent,   SonicTouchObjectD.initialAngleSound, SonicTouchObjectD.dawAMPLITUDE*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
+                                window.lastFREQUENCyWas +=(window.frequency-window.lastFREQUENCyWas)*interpolation/audioX.sampleRate;
+    }
 
-                               setSounds(frequencySpecified,soundTouchComponent,   SonicTouchObjectD.initialAngleSound, SonicTouchObjectD.dawAMPLITUDE*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
-            return SonicTouchObjectD
+    
+return new Promise(ch())
+}
+ch()
+                               return SonicTouchObjectD
            }
-                                             
+                          window.frequencySpecified=0.;                    
                                              
                                              let cycle=0;
 let c = document.body;//document.getElementById("container")

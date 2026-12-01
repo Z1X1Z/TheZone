@@ -6281,6 +6281,7 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
     tolerance  = (-1./Number.MAX_VALUE+((tolerance)+Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
+tolerance+=totalAMP
 //tolerance=tolerance-(tolerance*2-tolerance)
     //tolerance*=-1
 
