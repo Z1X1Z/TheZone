@@ -1001,10 +1001,13 @@ function followSound(e, SonicTouchArrayK){
 
                                                  let ch = async ()=>{
     if(Math.abs((window.lastFREQUENCyWas-window.frequencySpecified)/window.frequencySpecified)>.01){
-                               setSounds(window.lastFREQUENCyWas,soundTouchComponent,   SonicTouchObjectD.initialAngleSound, SonicTouchObjectD.dawAMPLITUDE*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
-                 let freqDif = (window.frequencySpecified-window.lastFREQUENCyWas)
+                   let freqDif = (window.frequencySpecified-window.lastFREQUENCyWas)
                                window.lastFREQUENCyWas +=Math.sign(freqDif)*Math.abs(freqDif*freqDif-Math.sqrt(Math.abs(freqDif)))/window.frequencySpecified*audioAccessRate
-    }  window.frequencySpecified 
+   
+        setSounds(window.lastFREQUENCyWas,soundTouchComponent,   SonicTouchObjectD.initialAngleSound, SonicTouchObjectD.dawAMPLITUDE*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
+               }
+    else setSounds(window.frequencySpecified,   SonicTouchObjectD.initialAngleSound, SonicTouchObjectD.dawAMPLITUDE*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
+
 
     
 return new Promise(ch())
