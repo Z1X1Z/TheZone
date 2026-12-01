@@ -13,13 +13,15 @@ else {
     console.log("load old Threejs for offline")
     document.getElementById("threeJSscript").src = "three.js";
 }
+
 const container = document.getElementById('container');
 
 var timeSinceLastLetter=0.;
 var letterIndex = 0.;
+
+
 var inheritanceFromEastToWest="Dan,Asher,Naphtali,Manasseh,Ephraim,Reuben,Judah,"+//starts at F (E?) flat goes counter clockwise Ezekial 48:1
 "Benjamin,Simeon,Issachar,Zebulun,Gad,"
-
 
 var tribes = "Reuben,Judah,Levi,"+//N
 "Joseph,Benjamin,Dan,"+//E
@@ -35,7 +37,6 @@ var apostles =
 
 var wordPile = "";//inheritanceFromEastToWest//
 var letterPosition= Array(wordPile.length).fill([0,0]);
-console.log(wordPile)
 var GateNames = []
 for (var iii=0.; iii<wordPile.length;iii++)
     {
@@ -43,8 +44,6 @@ for (var iii=0.; iii<wordPile.length;iii++)
 document.getElementById("container").append(GateNames[iii])
 GateNames[iii].innerHTML=wordPile[iii]
 GateNames[iii].setAttribute("style","display: none;position: fixed;font-size:"+String(Math.min(window.innerHeight,window.innerWidth)/10)+"px;")
-
-
     }
 console.log(mf)
 function stallTillTHREELoaded() {//this is a lurker. it waits for the three.js loader to resolve to a loaded library, then initializes the game.

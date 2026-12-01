@@ -73,7 +73,7 @@ window.alreadyLoaded = false;
         })
       .then((stream) => {
         /* use the stream */
-     {
+   if(!micOn)  {
 try{audioX=new AudioContext({renderSizeHint:"27"})}
 catch{audioX=new AudioContext({})}
 
@@ -87,6 +87,7 @@ micOn = true;
 
 window.addEventListener("beforeunload", shutdown, false);
         }
+        else console.log("already has an audio context")
 }
       ).catch((err) => {
         // engage touch only mode
