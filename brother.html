@@ -3713,7 +3713,7 @@ else if(lfcB>interSection){
 vec2 s=p;
 
 bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.;//(lfc*lfc)/(zoom);//(lfc)/zoom>2.;//
-        if(inOpenEye&&lengthP<1./3.)
+   if( lengthP<1./3.){   if(inOpenEye)
 {
 
  swapped=int(mod(float(swapped) ,4.));
@@ -3725,7 +3725,7 @@ bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.;//(lfc*lfc)/(zoom);//(lfc)/zoom>2.;//
  //   if(seventhEYE==2.)s=vec2(s.y,abs(s.x));//more sign checks may help
    // try signs and swizzle!
 }
-else    hyperCore-=log2*2.;
+else    hyperCore-=log2*2.;}
 
 float c = length(s);
 
