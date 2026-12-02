@@ -587,7 +587,7 @@ function startSound(e){
            )
         {
            // stopSounds(SonicTouchArray[id])
-
+if(SonicTouchArray[id].sound2!=null)
             if(isFinite(volume)&&isFinite(frequency)&&frequency>0){
                 playSounds(SonicTouchArray[id].sound2,SonicTouchArray[id].sound,SonicTouchArray[id].zound2,SonicTouchArray[id].zound,frequency,volume,touchMagnitude)
               playSounds(SonicTouchArray[id].xound2,SonicTouchArray[id].xound,SonicTouchArray[id].tound2,SonicTouchArray[id].tound,frequency,volume,touchMagnitude)

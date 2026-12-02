@@ -626,7 +626,7 @@ window.zoomBoost = 1.;
         renderer.setPixelRatio( rez)
                 onWindowResize();
     }
-    if(wadLOADED)
+    if(!window.notbooted)
     {
                 for(var o=0;o<maxTouchSoundCount;o++){
                     stopSounds(SonicTouchArray[o])
@@ -638,11 +638,17 @@ window.zoomBoost = 1.;
                   //  DAWnodeIndexForTouchBestFitIndex[o]="not set"
                    }
                 
-                for(var o=0;o<window.osmdOscillators;o++)
+                for(var o=0;o<window.osmdOscillators;o++)           
+                     if(typeof singAlong[o] =="object")
+
                 {singAlong[o].gan.gain.setValueAtTime(0., audioX.currentTime);
                     singAlong2[o].gan.gain.setValueAtTime(0., audioX.currentTime);
                 }
+                            if( quietestSound !=null)
+
                 quietestSound.gan.gain.setValueAtTime(0., audioX.currentTime);
+                                            if( quietestSound2 !=null)
+
                 quietestSound2.gan.gain.setValueAtTime(0., audioX.currentTime);
 
     }
