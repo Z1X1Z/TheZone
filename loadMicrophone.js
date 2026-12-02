@@ -160,10 +160,11 @@ letTouchThrough=false;
 
 function route(){
        
-    if(!micOn&&!window.isTouch&&!userHasGestured){
+    if(notbooted&&!micOn&&!window.isTouch&&!userHasGestured){
         startMic();
 
     }
+
           //  document.getElementById( "load message").innerHTML = "";//turn off splash!
 
     userHasGestured=true;
@@ -173,10 +174,20 @@ function route(){
 if(window.isTouch){
     
         document.getElementById( "load message").innerHTML = "Will open when loaded (:";
+        console.log("Touch only mode!")
         window.touchOnlyMode=true;
-        fallbackAUDIO()
-        window.touchMode = true;}
+       // window.micOn=true;
+        window.touchMode = true;
 
+
+    document.body.addEventListener('touchstart', function(e){  fallbackAUDIO();})
+    document.body.addEventListener('mousedown', function(e){fallbackAUDIO();})
+    document.body.addEventListener('keydown', function(e){fallbackAUDIO();})
+
+
+      }
+
+          
 
     document.body.addEventListener('touchstart', function(e){route();})
     document.body.addEventListener('mousedown', function(e){route();})

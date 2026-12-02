@@ -142,7 +142,6 @@ else    string = (e.clientX/window.innerWidth)*(noteGuitarStyleStretchCOMBO.leng
             (window.touchMode&&!window.muteTouchTouchVolume)
        ||(!window.touchMode&&!window.muteVoiceTouchVolume)
        ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
-        
            )
         {
             sGAObject.sound.osc.frequency.setValueAtTime(sGAObject.frequency1,audioX.currentTime),
@@ -399,15 +398,13 @@ function initialize(){
    // if(touchOnlyMode&&audioX!={}) audioX=new AudioContext()
 
    // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
-   if(!window.soundPermanentlyMuted)
-   {
-         bootSounds()
-   }
+      if(!window.soundPermanentlyMuted) bootSounds()
     attachListeners();
     wadLOADED=true;
 }
            function waitLittleChild(){
-if(((window.micOn||window.touchOnlyMode)&&!window.notbooted)||window.soundPermanentlyMuted)
+            console.log( notbooted)
+if(((window.micOn||window.touchOnlyMode)&&!notbooted)||window.soundPermanentlyMuted)
            initialize();
         else
            setTimeout(waitLittleChild,10)
@@ -630,7 +627,11 @@ function startSound(e){
 /*disble with webaudio nodes
 */
      //oscArray[0].osc.frequency.setValueAtTime(frequency)
-
+     if ((window.touchMode&&!window.muteTouchTouchVolume)
+                                                               ||(!window.touchMode&&!window.muteVoiceTouchVolume)
+                                                               ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
+    )
+                                                                {
                     sound2.osc.frequency.setValueAtTime(frequency/2.*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
                      sound2.gan.gain.setValueAtTime(cascadeSwitch2*(1.-octaveDistance%1),audioX.currentTime);
                     sound.osc.frequency.setValueAtTime(frequency*2**Math.floor(octaveDistance-octaveShift),audioX.currentTime)
@@ -643,7 +644,7 @@ function startSound(e){
                             zound.gan.gain.setValueAtTime(cascadeSwitch1*(octaveDistance%1),audioX.currentTime);
                     }
                             
-                   
+                }
                 }
                                          //    let soundTouchComponent= Array(maxTouchSoundCount).fill(0.);
                                
@@ -691,8 +692,10 @@ function followSound(e, SonicTouchArrayK){
                  
 
              }
-
-               if(!window.muteTouchVolume){
+    if( (window.touchMode&&!window.muteTouchTouchVolume)
+                                                               ||(!window.touchMode&&!window.muteVoiceTouchVolume)
+                                                               ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
+                )                {
 
                     let b = soundRoutine(id,x,y, SonicTouchArrayK);
                     if(bfi!=null)DAWSonicTouchArray=b;
@@ -841,7 +844,7 @@ function followSound(e, SonicTouchArrayK){
                                                        ||(window.touchOnlyMode&&!window.muteVoiceTouchVolume)
                                                            )
                                                       )
-                                             {console.log(setSounds)
+                                             {
                                                  setSounds(frequency,soundTouchComponent,SonicTouchArrayX[id].initialAngleSound,SonicTouchArrayX[id].dawAMPLITUDE*window.touchVolume/2.,SonicTouchArrayX[id].dawAMPLITUDE, SonicTouchArrayX[id].sound2,SonicTouchArrayX[id].sound,SonicTouchArrayX[id].zound2,SonicTouchArrayX[id].zound,SonicTouchArrayX[id].xound2,SonicTouchArrayX[id].xound,SonicTouchArrayX[id].tound2,SonicTouchArrayX[id].tound);
                                              }
 
