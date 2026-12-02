@@ -3498,7 +3498,7 @@ if(lengthP>interSection)
     pollen=false;
   if(!wheel)  hyperCore-=log2;
   else hyperCore+=log2/2.;
-                                                hyperCore-=log2*1.5;
+                        //                        hyperCore-=log2*1.5;
 
 lengthP*=interSection*2.;
 p*=interSection*2.;
@@ -3511,7 +3511,7 @@ p/=lengthB*lengthB;
 
       
 hyperCore+=sqrt((lengthB*2.-interSection)/(interSection))-lengthB/interSection/13.; 
-    if(blitz) hyperCore+=log2*7.;
+    if(blitz) hyperCore+=log2*5.5;
     else  hyperCore+=log2;
 
 }
@@ -3714,8 +3714,9 @@ else if(lfcB>interSection){
 }
 
 vec2 s=p;
+float c = length(s);
 
-bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.&&length(s)!=0.&&0.!=length(s)&&lengthP!=0.&&0.!=lengthP&&lengthP*sqrt2!=length(s)/sqrt2;//(lfc*lfc)/(zoom);//(lfc)/zoom>2.;//
+bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.&&length(s)!=0.&&0.!=length(s)&&lengthP!=0.&&0.!=lengthP&&lengthP/(sqrt2*.5)!=length(s)*(2./sqrt2);//(lfc*lfc)/(zoom);//(lfc)/zoom>2.;//
    if( lengthP<1./3.){   if(inOpenEye)
 {
 
@@ -3733,8 +3734,7 @@ else  {
     else hyperCore-=log2*4.;
 }
    }
-float c = length(s);
-
+c = length(s);
 
 
         if(lengthP>(SEVEYEStartAdj-sevMargin)/l3&&lengthP>SEVEYEStartAdj&&lfc>1.5/l3)
@@ -4053,10 +4053,10 @@ hyperCore+=.25;
 else if(lengthP<twoThirds)
 hyperCore+=.5;
 */
-/*
+
  if(lengthP<twoThirds&&lengthP>1./3.)
-hyperCore-=.5;
-*/
+hyperCore-=2.;
+
 if(lengthP<SEVEYEStartAdj)
 {
     if(lengthP<1./3.)
