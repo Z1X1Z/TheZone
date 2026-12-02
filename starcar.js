@@ -6269,7 +6269,7 @@ tolerance=(1.-Math.sqrt(tolerance)/2.)**2+(+Math.pow(Number.MIN_VALUE*(1/3.),2.)
 
 let toll = tolerance
 tolerance =tolerance-( ((toll*toll)/2.)**(Math.sqrt(toll)/.5)-(Math.pow(toll,.5)*2.)**(Math.pow(toll,2.)*.5))
-tolerance-=(-Number.MIN_VALUE*.5+(1.443441000+.5/Number.MAX_VALUE))
+tolerance-=(-Number.MIN_VALUE*2.+(1.443441000+.5/Number.MAX_VALUE))
 tolerance=-tolerance
 tolerance=tolerance-1./Number.MAX_VALUE;
 
