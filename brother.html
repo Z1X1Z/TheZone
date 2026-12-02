@@ -3712,7 +3712,7 @@ else if(lfcB>interSection){
 
 vec2 s=p;
 
-bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.&&length(s)!=0.&&0.!=length(s)&&lengthP!=0.&&lengthP*sqrt2!=length(s)/sqrt2;//(lfc*lfc)/(zoom);//(lfc)/zoom>2.;//
+bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.&&length(s)!=0.&&0.!=length(s)&&lengthP!=0.&&0.!=lengthP&&lengthP*sqrt2!=length(s)/sqrt2;//(lfc*lfc)/(zoom);//(lfc)/zoom>2.;//
    if( lengthP<1./3.){   if(inOpenEye)
 {
 
@@ -4047,6 +4047,9 @@ hyperCore+=.25;
 else if(lengthP<twoThirds)
 hyperCore+=.5;
 */
+ if(lengthP<twoThirds&&lengthP>1./3.)
+hyperCore-=.5;
+
 if(lengthP<SEVEYEStartAdj)
 {
     if(lengthP<1./3.)
