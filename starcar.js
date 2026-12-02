@@ -6281,7 +6281,8 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
     tolerance  = (-1./Number.MAX_VALUE+((tolerance)+Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
-tolerance+=(totalAMPmodified+totalAMP)*.125
+let ampBoost = (Math.sqrt(totalAMPmodified)+Math.pow(totalAMP,2.))
+tolerance+=ampBoost**ampBoost*.125
 //tolerance=tolerance-(tolerance*2-tolerance)
     //tolerance*=-1
 
