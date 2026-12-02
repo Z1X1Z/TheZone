@@ -3731,7 +3731,7 @@ bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.&&length(s)!=0.&&0.!=length(s)&&lengthP!=
 }
 else  {
     if(!blitz)hyperCore-=log2*2.;
-    else hyperCore-=log2*4.;
+    else hyperCore-=log(1./(lfc-zoom))-(1./3.-lfc);
 }
    }
 c = length(s);
