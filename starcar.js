@@ -3311,8 +3311,8 @@ quietestSound2.gan.gain.setValueAtTime(window.touchVolume , audioX.currentTime)
                 finalAverageAmp /= framesLong;
                 zoomOutRatchetThreshold = finalAverageAmp;
                 for (var g = 0.; g < location.hash.length; g++) {
-                    if (location.hash[g] == "o") zoomOutRatchetThreshold *= 1.11111111;
-                    else if (location.hash[g] == "i") zoomOutRatchetThreshold /= 1.11111111
+                    if (location.hash[g] == "o") zoomOutRatchetThreshold *= l3;
+                    else if (location.hash[g] == "i") zoomOutRatchetThreshold /= l3
                 }
                 averageFrameTotalAmp = [];
 
@@ -6269,20 +6269,7 @@ tolerance=(1.-Math.sqrt(tolerance)/2.)**2+(+Math.pow(Number.MIN_VALUE*(1/3.),2.)
 
 let toll = tolerance
 tolerance =tolerance-( ((toll*toll)/2.)**(Math.sqrt(toll)/.5)-(Math.pow(toll,.5)*2.)**(Math.pow(toll,2.)*.5))
-//tolerance-=1.
-tolerance-=-Number.MIN_VALUE+(1.443441000+1./Number.MAX_VALUE)
-//tolerance-=1.443441000+Number.MIN_VALUE-1./Number.MAX_VALUE
-//tolerance-=1.443441000-Number.MIN_VALUE+1./Number.MAX_VALUE
-//tolerance-=1.440001000441
-//tolerance=uniforms.baseN.value*(tolerance*uniforms.baseN.value)
-
-   // tolerance  =  1./Number.MAX_VALUE+(-tolerance+Number.MIN_VALUE)
-  //tolerance  =  -Number.MIN_VALUE-(tolerance-1./Number.MAX_VALUE)
-  // tolerance  =  Number.MIN_VALUE-tolerance+1./Number.MAX_VALUE//winner of the top three!
-  // tolerance  =  Number.MIN_VALUE-tolerance+1./Number.MAX_VALUE//winner of the top three!
-//tolerance=-tolerance;
-
-
+tolerance-=(-Number.MIN_VALUE/2.+(1.443441000+.5/Number.MAX_VALUE))
 tolerance=-tolerance
 tolerance=tolerance-1./Number.MAX_VALUE;
 
@@ -6298,7 +6285,6 @@ tolerance+=ampBoost**ampBoost/4.
     //tolerance*=-1
 
 console.log(tolerance)
-
 
 
 
