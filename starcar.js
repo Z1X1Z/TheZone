@@ -2112,7 +2112,7 @@ function infinicore() {
 
     }
 //shallow depths
-    if (("brother" in window &&zoom < 1 / 2. ** 16 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0)||(!("brother" in window)&&uniforms.seventhEYE.value == 3. && zoom < 1 / 2. ** 4.5 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0)) {
+    if (("brother" in window &&zoom < 1 / 2. ** 14 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0)||(!("brother" in window)&&uniforms.seventhEYE.value == 3. && zoom < 1 / 2. ** 4.5 && fromCenter / zoom < 1.5 && uniforms.colorCombo.value <= 0)) {
         zoom *= 2.;
         coordX *= 2.;
         coordY *= 2.;
@@ -6290,8 +6290,8 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
     tolerance  = (-1./Number.MAX_VALUE+((tolerance)+Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
-let ampBoost = (Math.pow(Math.abs(totalAMP),2.)+Math.sqrt(Math.abs(totalAMPmodified)))
-tolerance+=ampBoost**ampBoost/8.
+let ampBoost = (Math.pow(Math.abs(totalAMP),2.)+Math.sqrt(Math.abs(totalAMPmodified)))/2.
+tolerance+=ampBoost**ampBoost/4.
 //tolerance=tolerance-(tolerance*2-tolerance)
     //tolerance*=-1
 
