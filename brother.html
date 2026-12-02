@@ -3501,6 +3501,7 @@ p=1./(1.-abs(p));
         p/=32.;
         lengthP=length(p);
         hyperCore-=sqrt(lengthP)*4.;
+        hyperCore-=log2*5.;
 //hyperCore+=.1;
 }
 
@@ -3548,9 +3549,11 @@ else{
                     }
                     else   hyperCore-=log2*2.;
 
+
                    // hyperCore+=lengthP;
                     
                 }
+
             }
 
                 
