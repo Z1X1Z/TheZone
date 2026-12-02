@@ -1481,10 +1481,21 @@ seventhEYE?![,.O]</a><br>
                         callKey(new KeyboardEvent('keydown', {'key': key, 'keyCode':key.charCodeAt(0)}));">
                      <label for="Dynamic Dance">Dynamic Dance![X]</label><br>
                      
-                     <input type="checkbox" id="Feedback Voice" name="t"  onclick= "window.FeedbackSound =  !window.FeedbackSound;">
+                     <input type="checkbox" id="Feedback Voice" name="t"  onclick= "
+                     
+                     key  = 'v';
+                        callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'keyCode':key.charCodeAt(0)}));
+                        
+                        ">
                       <label for="Feedback Voice">Feedback Voice!(regulated by System Volume)[,v]</label><br>
                       
-                      <input type="checkbox" id="Quiet Sound" name="t"  onclick= "window.playQuietestSound =  !window.playQuietestSound;">
+                      <input type="checkbox" id="Quiet Sound" name="t"  onclick= "
+                      
+                      
+                        key  = 'v';
+                callKey(new KeyboardEvent('keydown', {'key': key,'altKey':true,'ctrlKey':true, 'keyCode':key.charCodeAt(0)}));
+
+">
                        <label for="Quiet Sound">Quietest Sound![,.v]</label><br>
                       
                      <input type="checkbox" id="Blank background" name="t"  onclick= "
@@ -1931,8 +1942,8 @@ window.noteHit=true;
        if(window.osmdSound==0) for(var o=0;o<osmdOscillators;o++){
             if(typeof singAlong[o] =="object")
             {
-                singAlong[o].stop();
-                singAlong2[o].stop();
+                singAlong[o].gan.gain.setValueAtTime(0 , audioX.currentTime);
+                singAlong2[o].gan.gain.setValueAtTime(0 , audioX.currentTime);
             }
 }
                 

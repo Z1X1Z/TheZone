@@ -650,6 +650,9 @@ window.zoomBoost = 1.;
                                             if( quietestSound2 !=null)
 
                 quietestSound2.gan.gain.setValueAtTime(0., audioX.currentTime);
+                                for(var o=0;o<feedbackPitchsound.length;o++)           
+                feedbackPitchsound[o].gan.gain.setValueAtTime( 0., audioX.currentTime)
+
 
     }
                                          window.DAWSonicTouchArray=[];
@@ -1119,8 +1122,11 @@ source.connect(analyser);
                         }
                         else if((key == "v"||key=="√") && event.altKey&&event.ctrlKey)
                         {
-                            window.playQuietestSound.value=!window.playQuietestSound.value;
-                            
+                            window.playQuietestSound=!window.playQuietestSound;
+                                        if(! window.playQuietestSound)
+                                        {quietestSound.gan.gain.setValueAtTime(0, audioX.currentTime)
+                                        quietestSound2.gan.gain.setValueAtTime(0, audioX.currentTime)
+                                            }
                         }
                         else if((key == "f"||key == "ƒ") && event.altKey&&event.ctrlKey)
 uniforms.feedTheLamb.value=!uniforms.feedTheLamb.value;
@@ -1430,7 +1436,15 @@ else window.reframe =1./Math.sqrt(2.);//root2;
             uniforms.metaCarousel.value=0.;
         }
     }
-    else if(key == "v" && event.ctrlKey) window.FeedbackSound =  !window.FeedbackSound;
+    else if(key == "v" && event.ctrlKey){
+     window.FeedbackSound =  !window.FeedbackSound;
+            
+     if(!window.FeedbackSound)
+     {
+          for(var o=0;o<feedbackPitchsound.length;o++)           
+                feedbackPitchsound[o].gan.gain.setValueAtTime( 0., audioX.currentTime)
+        }
+}
     else if(key == "d" && event.ctrlKey)uniforms.starOnDot.value=(uniforms.starOnDot.value+1)%4;
     else if (key=="p" && event.ctrlKey)spirographMODE = (spirographMODE+1)%3;//color mode 3 seems obsolete
     else if (key=="m" && event.ctrlKey) window.pebbles=!window.pebbles;

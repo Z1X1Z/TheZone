@@ -740,15 +740,16 @@ function move() {
 
 
 
-            feedbackPitchsound[4].play({ env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: pitch, volume: (ampThresh < 1.) ? ampThresh / feedBackReduction * window.touchVolume : window.touchVolume })
+   //         feedbackPitchsound[4].play(  { env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: pitch, volume: (ampThresh < 1.) ? ampThresh / feedBackReduction * window.touchVolume : window.touchVolume })
+ feedbackPitchsound[4].osc.frequency.setValueAtTime(pitch,audioX.currentTime)
+ feedbackPitchsound[4].gan.gain.setValueAtTime((ampThresh < 1.) ? ampThresh / feedBackReduction * window.touchVolume : window.touchVolume, audioX.currentTime)
+            for (var v = 0; v < 4; v++) if(isFinite(loudestFret[v].frequency)){
 
-            for (var v = 0; v < 4; v++) {
-
-                ///  feedbackPitchsound[v].stop();
-                feedbackPitchsound[v].play({
-                    env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: loudestFret[v].frequency, volume://loudestFret[v].volume
-                        1. / feedBackReduction / (4 - v) * window.touchVolume
-                })
+              //  feedbackPitchsound[v].play({
+              //      env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: loudestFret[v].frequency, volume://loudestFret[v].volume
+              //          1. / feedBackReduction / (4 - v) * window.touchVolume})
+               feedbackPitchsound[v].osc.frequency.setValueAtTime( loudestFret[v].frequency,audioX.currentTime)
+feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v) * window.touchVolume, audioX.currentTime)
 
             }
 
@@ -2536,8 +2537,8 @@ function runOSMD() {
         var notesUnderCursor = osmd.cursor.NotesUnderCursor();//the argument 0 hopefully specifies first instrument
 
         for (var i = 0; i < window.osmdOscillators; i++)  for (var o = 0; o < window.osmdOscillators; o++) {
-            singAlong[o].stop();
-            singAlong2[o].stop();
+            singAlong[o].gan.gain.setValueAtTime(0., audioX.currentTime);
+            singAlong2[o].gan.gain.setValueAtTime(0., audioX.currentTime);
         }
         for (var n = 0.; n < notesUnderCursor.length; n++) {
             let noteOfScore = (notesUnderCursor[n].halfTone - 8) % 12;
@@ -2547,17 +2548,20 @@ function runOSMD() {
                 ) * window.ConcertKey;
 
                 if (n < osmdOscillators) {
-                    singAlong[n].play({
+                   /* singAlong[n].play({
                         env: { attack: .1, release: .0, hold: -1 },
                         pitch: frequencyOfNote,
                         volume: window.touchVolume
-                    })
-
+                    })*/
+                      singAlong[n].osc.frequency.setValueAtTime(frequencyOfNote,audioX.currentTime)
+singAlong[n].gan.gain.setValueAtTime(window.touchVolume, audioX.currentTime)
+/*
                     singAlong2[n].play({
                         env: { attack: .1, release: .0, hold: -1 },
                         pitch: frequencyOfNote,
                         volume: window.touchVolume
-                    })
+                    })*/
+ singAlong2[n].gan.gain.setValueAtTime(window.touchVolume, audioX.currentTime)
                 }
             }
         }
@@ -3254,9 +3258,14 @@ if(window.staff)build_staff();
             lowAmpFreq = frequencies[kappa]
             uniforms.lownote.value = kappa * 12. / EldersLeg;
         }
-        if (window.playQuietestSound) {
-            quietestSound.play({ env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: lowAmpFreq, volume: window.touchVolume })
-            quietestSound2.play({ env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: lowAmpFreq, volume: window.touchVolume })
+        if (window.playQuietestSound&&isFinite(lowAmpFreq)) {
+           // quietestSound.play({ env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: lowAmpFreq, volume: window.touchVolume })
+           quietestSound.osc.frequency.setValueAtTime(lowAmpFreq,audioX.currentTime)
+quietestSound.gan.gain.setValueAtTime(window.touchVolume, audioX.currentTime)
+            //quietestSound2.play({ env: { attack: 0., hold: interpolation / 60. * 2, release: FPS / 60. }, pitch: lowAmpFreq, volume: window.touchVolume })
+        quietestSound2.osc.frequency.setValueAtTime(lowAmpFreq,audioX.currentTime)
+        
+quietestSound2.gan.gain.setValueAtTime(window.touchVolume , audioX.currentTime)
         }
         //uniforms.lownote.value=lowNote;
         let coreShift = 0;
