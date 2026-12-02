@@ -2027,15 +2027,15 @@ else{
         if(uniforms.eden.value!=4)uniforms.eden.value=(uniforms.eden.value+1)%3;
         else uniforms.eden.value=1;}
     else if (key=="}"){if(uniforms.eden.value==4)uniforms.eden.value=0;else uniforms.eden.value=4;}
-    else if (key=="]"){zoomRate*=1.11111111;}
-    else if (key=="["){zoomRate/=1.11111111;}
+    else if (key=="]"){zoomRate*=l3;}
+    else if (key=="["){zoomRate/=l3;}
     else if (//event.keyCode==190||
              event.key==">") uniforms[ "metronome" ].value *= 1.1; //keycode for <
     else if ((//event.keyCode==188||
               event.key=="<")&&uniforms[ "metronome" ].value>1.) uniforms[ "metronome" ].value /= 1.1; //keycode for >
     
-    else if (key=="i") zoomOutRatchetThreshold/= 1.12121;
-    else if (key=="o") zoomOutRatchetThreshold*= 1.12121;
+    else if (key=="i") zoomOutRatchetThreshold/= l3;
+    else if (key=="o") zoomOutRatchetThreshold*= l3;
     else if (key=="O") window.starClover=!window.starClover;
     
     else if (key=="p"){
@@ -2153,9 +2153,9 @@ else
       else if (key=="R")   uniforms[ "remediatedColors" ].value=!uniforms[ "remediatedColors" ].value  ;
 
 
-      else if (key=="="){window.movementRate *=1.11111111;  uniforms.rate.value*=1.11111111;}
+      else if (key=="="){window.movementRate *=l3;  uniforms.rate.value*=l3;}
 
-      else if (key=="-"){window.movementRate /=1.11111111; uniforms.rate.value/=1.11111111;}
+      else if (key=="-"){window.movementRate /=l3; uniforms.rate.value/=l3;}
 
           else if (key=="e")uniforms.gameOn.value=!uniforms.gameOn.value;
           else if (key=="E")uniforms.MannyONtrail.value=uniforms.MannyONtrail.value=(1+uniforms.MannyONtrail.value)%3;
