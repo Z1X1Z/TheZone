@@ -3511,9 +3511,11 @@ p/=lengthB*lengthB;
 
       
 hyperCore+=sqrt((lengthB*2.-interSection)/(interSection))-lengthB/interSection/13.; 
+    if(blitz) hyperCore+=log2*7.;
+    else  hyperCore+=log2;
 
 }
-else for(int i=0;i<int(crs);//crs+3=63
+else{for(int i=0;i<int(crs);//crs+3=63
                   i++)if(lengthP>1./3.  
                   
                          )
@@ -3523,18 +3525,19 @@ else for(int i=0;i<int(crs);//crs+3=63
                            //hyperCore+=log2;
                            thisCoreIS++;
                         }
+                          if(blitz) hyperCore+=log2*4.;
+                         hyperCore+=log2*1.75;
 
-                        
+                    } 
                           if(blitz) {
                     if(mod(thisCoreIS,2.)==0.)
-                          hyperCore-=log2*9.;
+                          hyperCore-=log2*10.;
                     if(mod(thisCoreIS,2.)==1.)
                           hyperCore-=log2*8.;//jubileye
                     }
 
                     
 
-                                             // hyperCore-=log2*8.;
 
                 }
 
@@ -3725,8 +3728,11 @@ bool inOpenEye =(lfc*lfc)/sqrt(zoom)>2.&&length(s)!=0.&&0.!=length(s)&&lengthP!=
  //   if(seventhEYE==2.)s=vec2(s.y,abs(s.x));//more sign checks may help
    // try signs and swizzle!
 }
-else    hyperCore-=log2*2.;}
-
+else  {
+    if(!blitz)hyperCore-=log2*2.;
+    else hyperCore-=log2*4.;
+}
+   }
 float c = length(s);
 
 
