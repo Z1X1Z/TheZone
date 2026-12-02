@@ -435,7 +435,7 @@ var innerFrets = new Float64Array((EldersLeg > 0) ? EldersLeg : 0.);//could be r
 
 const twelve = Array(12);
 let binsInFingerStarWitnesses = Array(12);
-if(!touchOnlyMode)
+if(!window.touchOnlyMode)
 for (let n = 0; n < 12; n++) {
     twelve[n] = new Float32Array(10).fill(0);
     binsInFingerStarWitnesses[n] = Array(10).fill(1.)
@@ -2596,7 +2596,7 @@ window.wrapMovementBoost = 1
 var loc = 0.;
 var TaS = false
 function executeTouchRegime() {
-    if (!shouldShowStar|| touchOnlyMode) {
+    if (!shouldShowStar|| window.touchOnlyMode) {
         uniforms.d.value.x = 0.;
         uniforms.d.value.y = 0.;
 
@@ -2661,7 +2661,7 @@ function executeTouchRegime() {
         let touchMovement = [0, 0];
         if (zoomRate != 0 && !zoomAtl41) touchMovement = [-Math.abs(zoom - lastZoom) * xTouch, Math.abs(zoom - lastZoom) * yTouch];
         else touchMovement = [-xTouch / zoomFrames * zoom * interpolation, yTouch / zoomFrames * zoom * interpolation]
-        if (!window.shouldShowStar || touchOnlyMode||TaS) {
+        if (!window.shouldShowStar || window.touchOnlyMode||TaS) {
             uniforms["volume"].value = 1.;
             uniforms["zoomOutRatchetThreshold"].value = 0.;
         }
@@ -2903,7 +2903,7 @@ if(zoom<.5)
         setDynamicSampler2ds();//normally does nothing
 
         setMicInputToStarPIXEL();
-       if(!touchOnlyMode) loadFrequencyTextures();
+       if(!window.touchOnlyMode) loadFrequencyTextures();
         setTwelveNotes();
         executeTouchRegime();
     }
@@ -3139,7 +3139,7 @@ if(zoom<.5)
     else on = false;
 
 
-    if (window.micOn && !touchOnlyMode) {
+    if (window.micOn && !window.touchOnlyMode) {
 
         // var inputData = new Float32Array(bufferSize);
 
@@ -3156,7 +3156,7 @@ if(zoom<.5)
         }
 
         setMicInputToStarPIXEL();
-      if(!touchOnlyMode)  loadFrequencyTextures();
+      if(!window.touchOnlyMode)  loadFrequencyTextures();
 
     }
 

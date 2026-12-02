@@ -1,3 +1,5 @@
+var audioX={};
+    window.notbooted=true;
 
 
 if(localStorage.getItem('fullScreen')=='full screen')window.maximizeScreen = true
@@ -140,6 +142,7 @@ else    string = (e.clientX/window.innerWidth)*(noteGuitarStyleStretchCOMBO.leng
             (window.touchMode&&!window.muteTouchTouchVolume)
        ||(!window.touchMode&&!window.muteVoiceTouchVolume)
        ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
+        
            )
         {
             sGAObject.sound.osc.frequency.setValueAtTime(sGAObject.frequency1,audioX.currentTime),
@@ -393,15 +396,18 @@ function refreshOldInstrument(b){
 const feedbackPitchsound=Array(5); //updated in starshipMod
 let wadLOADED=false;
 function initialize(){
-    if(touchOnlyMode&&audioX!={}) audioX=new AudioContext()
+   // if(touchOnlyMode&&audioX!={}) audioX=new AudioContext()
 
    // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
-        bootSounds()
+   if(!window.soundPermanentlyMuted)
+   {
+         bootSounds()
+   }
     attachListeners();
     wadLOADED=true;
 }
            function waitLittleChild(){
-if(window.micOn||window.touchOnlyMode)
+if(((window.micOn||window.touchOnlyMode)&&!window.notbooted)||window.soundPermanentlyMuted)
            initialize();
         else
            setTimeout(waitLittleChild,10)
@@ -835,7 +841,7 @@ function followSound(e, SonicTouchArrayK){
                                                        ||(window.touchOnlyMode&&!window.muteVoiceTouchVolume)
                                                            )
                                                       )
-                                             {
+                                             {console.log(setSounds)
                                                  setSounds(frequency,soundTouchComponent,SonicTouchArrayX[id].initialAngleSound,SonicTouchArrayX[id].dawAMPLITUDE*window.touchVolume/2.,SonicTouchArrayX[id].dawAMPLITUDE, SonicTouchArrayX[id].sound2,SonicTouchArrayX[id].sound,SonicTouchArrayX[id].zound2,SonicTouchArrayX[id].zound,SonicTouchArrayX[id].xound2,SonicTouchArrayX[id].xound,SonicTouchArrayX[id].tound2,SonicTouchArrayX[id].tound);
                                              }
 

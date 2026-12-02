@@ -6,11 +6,10 @@ window.touchMode = false;
     window.micOn = false;
     const audioAccessRate=27;
 
-var audioX={};
 var  source={};
 var analyser={};
 
-
+window.touchOnlyMode=false;
 var bufferSize=fftSize;
 var numberOfBins=bufferSize/2.;
 var inputData = new Float32Array(bufferSize).fill(0.);
@@ -56,10 +55,9 @@ function shutdown(){
     audioX.close();
     audioX=null
     micOn = false;
-    touchOnlyMode = false;
+   window.touchOnlyMode = false;
      renderer.setAnimationLoop(null)
-
-
+    window.notbooted=true;
 }
 var usingWadContext = false;
 window.alreadyLoaded = false;
@@ -74,29 +72,27 @@ window.alreadyLoaded = false;
         }
         })
       .then((stream) => {
-        /* use the stream */
-   if(!micOn)  {
+           if(!micOn)  {
 try{audioX=new AudioContext({renderSizeHint:String(audioAccessRate)})}
 catch{audioX=new AudioContext({})}
+notbooted=false;
+audioX.sampleRate=44100
 
 analyser = audioX.createAnalyser();
 source = audioX.createMediaStreamSource( stream );
-audioX.sampleRate=44100
 analyser.fftSize = fftSize;
 source.connect(analyser);
 
 micOn = true;
 
 window.addEventListener("beforeunload", shutdown, false);
-        }
+        
+      }
         else console.log("already has an audio context")
 }
       ).catch((err) => {
-        // engage touch only mode
-                        console.log("Touch only mode!")
-                        window.touchOnlyMode=true;
-                        window.touchMode = true;
-                                        micOn = true;
+    fallbackAUDIO()
+
 
                         })
       .finally((err) => {
@@ -104,6 +100,19 @@ window.addEventListener("beforeunload", shutdown, false);
 
 
       });
+    }
+    function fallbackAUDIO()     /* use the stream */
+    {
+
+if(!window.soundPermanentlyMuted&&window.notbooted){audioX=new AudioContext()
+  window.notbooted=false;
+
+        // engage touch only mode
+                        console.log("Touch only mode!")
+                        window.touchOnlyMode=true;
+                        window.touchMode = true;
+                                        micOn = true;
+}
     }
     let letTouchThrough = "inactive";
     let bc=-1;
@@ -164,8 +173,8 @@ function route(){
 if(window.isTouch){
     
         document.getElementById( "load message").innerHTML = "Will open when loaded (:";
-        console.log("Touch only mode!")
         window.touchOnlyMode=true;
+        fallbackAUDIO()
         window.touchMode = true;}
 
 
