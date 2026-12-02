@@ -177,17 +177,35 @@ if(window.isTouch){
         console.log("Touch only mode!")
         window.touchOnlyMode=true;
        // window.micOn=true;
+       fallbackAUDIO()
         window.touchMode = true;
+    document.body.addEventListener('touchstart', function(e){  activateTouchSound();})
+    document.body.addEventListener('mousedown', function(e){activateTouchSound();})
+    document.body.addEventListener('keydown', function(e){activateTouchSound();})
+                      }
 
+      
+var touchonlysoundactive = false
+function activateTouchSound(){
+if(!touchonlysoundactive)
+    if( (window.touchMode&&!window.muteTouchTouchVolume)
+                                                               ||(!window.touchMode&&!window.muteVoiceTouchVolume)
+                                                               ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
+    )
+    {
+      touchonlysoundactive=true
+                                                               fallbackAUDIO();
+                                                               bootSounds();
+    }
+                                                              }
+                                                              
 
+/*
     document.body.addEventListener('touchstart', function(e){  fallbackAUDIO();})
     document.body.addEventListener('mousedown', function(e){fallbackAUDIO();})
     document.body.addEventListener('keydown', function(e){fallbackAUDIO();})
+*/
 
-
-      }
-
-          
 
     document.body.addEventListener('touchstart', function(e){route();})
     document.body.addEventListener('mousedown', function(e){route();})

@@ -5,7 +5,21 @@ var audioX={};
 if(localStorage.getItem('fullScreen')=='full screen')window.maximizeScreen = true
 else window.maximizeScreen = false;
 localStorage.setItem('fullScreen','nope')
+function fallbackAUDIO()     /* use the stream */
+                        {
 
+    if(!window.soundPermanentlyMuted&&window.notbooted)
+        {
+             audioX=new AudioContext()
+
+                window.notbooted=false;
+            // engage touch only mode
+            console.log("Touch only mode!")
+            window.touchOnlyMode=true;
+            window.touchMode = true;
+            micOn = true;
+            }
+}
 function genOsc(instrument)
 
 
@@ -398,7 +412,7 @@ function initialize(){
    // if(touchOnlyMode&&audioX!={}) audioX=new AudioContext()
 
    // feedbackPitchsound.playy({env:{attack: 0, release:0,hold:-1},pitch:1,volume:0})
-      if(!window.soundPermanentlyMuted) bootSounds()
+      if(!window.soundPermanentlyMuted&&!window.touchOnlyMode) bootSounds()
     attachListeners();
     wadLOADED=true;
 }
@@ -409,6 +423,7 @@ if(((window.micOn||window.touchOnlyMode)&&!notbooted)||window.soundPermanentlyMu
         else
            setTimeout(waitLittleChild,10)
     }
+
 waitLittleChild()
 function length(x,y){
 return Math.sqrt(x**2+y**2)
