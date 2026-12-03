@@ -1024,17 +1024,19 @@ function followSound(e, SonicTouchArrayK){
 
                                      window.frequencySpecified = Math.pow(2.,((touchNoteSpecified-twistFeed/2.)-1.)/12.)*window.ConcertKey;
                                                  //                             console.log(frequencySpecified)
+let TotalFreqDif = (window.frequencySpecified-window.lastFREQUENCyWas)
+let TotalAmpDif = SonicTouchObjectD.dawAMPLITUDE-window.slidingAMP
 
                                                  let ch = async ()=>{
     if(Math.abs((window.lastFREQUENCyWas-window.frequencySpecified)/window.frequencySpecified)>.01)
         {
                    let freqDif = (window.frequencySpecified-window.lastFREQUENCyWas)
-                               window.lastFREQUENCyWas +=Math.sign(freqDif)*60./interpolation*Math.abs(freqDif*freqDif-Math.sqrt(Math.abs(freqDif)))///*audioAccessRate
-        }
+                               window.lastFREQUENCyWas +=Math.abs(freqDif*freqDif-Math.sqrt(Math.abs(freqDif)))/(TotalFreqDif*interpolation)///*audioAccessRate
+        }                               
                                if(Math.abs((window.slidingAMP -SonicTouchObjectD.dawAMPLITUDE)/SonicTouchObjectD.dawAMPLITUDE)>.01){
  {
                                let ampDif = SonicTouchObjectD.dawAMPLITUDE-window.slidingAMP
-                               window.slidingAMP +=Math.sign(ampDif)/interpolation*Math.abs(ampDif*ampDif-Math.sqrt(Math.abs(ampDif)))///*audioAccessRate
+                               window.slidingAMP +=Math.abs(ampDif*ampDif-Math.sqrt(Math.abs(ampDif)))/(TotalAmpDif*interpolation)///*audioAccessRate
                                }
         setSounds(window.lastFREQUENCyWas,soundTouchComponent,   SonicTouchObjectD.initialAngleSound, slidingAMP*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
                }
