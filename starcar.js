@@ -1765,6 +1765,8 @@ fibgetScene= new THREE.Scene();
         renderer.compile(  feedbackSceneFlip, camera );
     */
        
+        if(!(!window.starClover&&window.blankBackground))
+        {
    animate();
 
     scene.background = null;//to make logo visible again if blank background
@@ -1782,6 +1784,7 @@ fibgetScene= new THREE.Scene();
      {
             renderer.setPixelRatio(window.devicePixelRatio/Number(piE));
         }
+    }
     renderer.clear();
     document.getElementById("load message").innerHTML = "Loaded, press to open!";
 
