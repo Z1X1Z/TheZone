@@ -20,12 +20,12 @@ function fallbackAUDIO()     /* use the stream */
             micOn = true;
             }
 }
-function genOsc(instrument)
+function genOsc(instrumentTYPE)
 
 
 {
 
-let oscillator = new OscillatorNode(audioX, { type: instrument, frequency: 0 });
+let oscillator = new OscillatorNode(audioX, { type: instrumentTYPE, frequency: 0 });
 //oscillator.connect(audioX.destination);
 
 var gainNode = audioX.createGain();
@@ -330,6 +330,8 @@ function remGUITAR(SonicTouchObjectO)
     }
 function bootSounds()
 {
+    try{toRemove()}
+    catch{}
     if(typeof feedbackPitchsound[4] =="object")
     {
         feedbackPitchsound[4].gan.gain.setValueAtTime(0., audioX.currentTime);
