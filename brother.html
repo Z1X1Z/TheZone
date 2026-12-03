@@ -609,17 +609,17 @@ radialWarp=b;
                          <select name="Choose Instrument One"  id="Choose Instrument One"
                              onchange="
        
-                                           instrument1 = this.value;
+                                           window.instrument1 = this.value;
        bootSounds(instrument1,instrument2)
        "
                        >
-                             <option selected="selected" value='square'>
+                             <option  value='square'>
                                  Square
                              </option>
                              <option value='triangle'>
                                  Triangle
                                 </option>
-                                   <option value='sawtooth'>
+                                   <option selected="selected" value='sawtooth'>
                                        Sawtooth
                                    </option>
                                    <option value='sine'>
@@ -630,7 +630,7 @@ radialWarp=b;
                          <select name="Choose Instrument Two"  id="Choose Instrument Two"
                              onchange="
        
-                                           instrument2 = this.value;
+                                           window.instrument2 = this.value;
        bootSounds(instrument1,instrument2)
        "
                        >
