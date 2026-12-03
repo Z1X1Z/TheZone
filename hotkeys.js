@@ -1925,7 +1925,11 @@ else
     else if (key=="N") uniforms[ "outerCoresOff" ].value = !uniforms[ "outerCoresOff" ].value ;
     
     else if (key=="l"){zoomAtl41=!zoomAtl41; uniforms[ "free" ].value = !uniforms[ "free" ].value ;}
-    else if (key=="L")window.zoom=1.;
+    else if (key=="L")
+        {
+            if(fromCenter>uniforms.SEVEYEStart.value) window.zoom=fromCenter/2.
+        else window.zoom=1.; 
+        }
     else if (key=="C")window.zoom=.00005;
     
     else if (key=="c")center=!center;
