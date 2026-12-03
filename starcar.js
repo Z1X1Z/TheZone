@@ -6293,8 +6293,9 @@ tolerance=
 ),.5)**(1./3.))
 *Math.sign(tolerance)/2.)*.5//if tolerance is 2. then this is root 2
 tolerance*=(2./(Math.pow(root2,-1)**(-1)))/.5//root2*4
-    tolerance=tolerance/-leaf;
+    tolerance=tolerance/leaf;
 tolerance*=wingsOfRighteousness
+tolerance=Math.sign(tolerance)*.5-tolerance/2.
 console.log(tolerance)
 
 
