@@ -43,8 +43,9 @@ return combo;
 }
           function remOsc(s)
           {   s.gan.disconnect(audioX.destination)
-                
+                s.gan=null
             s.osc.disconnect(s.gan);
+            s.osc=null
           }
         
 const maxTouchSoundCount = 24;
