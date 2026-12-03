@@ -8673,8 +8673,10 @@ if(Character==2)clothes=dress(characterOnTrailP*1.5,-moveDynamic/7.);
             if(colorCombo!=17&&colorCombo!=20){
                    if(metronome>1.) mnyX = mannyX(characterOnTrailP/2.*1.221221,vec2(time))+bodyWithArms.xyz;
                    else if (Character==0){
-                       mannyFace = (faceBlackAndWhite(characterOnTrailP*1.221221,moveDynamic,false,-1,false,-1.));//,0.,1.);
-                       
+                                          // mannyFace = (faceBlackAndWhite(characterOnTrailP*1.221221,moveDynamic,false,-1,false,-1.));//,0.,1.);
+
+                                            mannyFace = (faceBlackAndWhite(characterOnTrailP*1.221221,vec2(moveDynamic.x*(gr-1.),-moveDynamic.y*-leaf),false,-1,false,-1.));
+  
                          
                        mny=bodyWithArms.xyz+mannyFace.xyz*(1.-bodyWithArms.w);
                    }

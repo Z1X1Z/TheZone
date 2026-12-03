@@ -2921,7 +2921,7 @@ float leafDivGR=leaf/gr;
                                                          
                                                            (-vec2(-sin(outerMargin),-cos(outerMargin)).yx/-leafDivGR-arndEyes*-leafDivGR)
                                                            
-                                                           ,vec2(moveDynamic.x,-moveDynamic.y*2.5)/2.,false, -1,false,-1.);
+                                                           ,vec2(moveDynamic.x*(gr-1.),-moveDynamic.y*-leaf),false, -1,false,-1.);
 
                          }
                               return insideOut;
@@ -5153,8 +5153,8 @@ float circumscription=FullTOL.w;
                        else morphDance=moveDynamic;
                        vec4 bodyWithArms = bodyPlayer(characterOnTrailP,morphDance);
                        clothes=robe(characterOnTrailP,morphDance);
-                                     
-                       mannyFace = (faceBlackAndWhite(characterOnTrailP*1.221221,moveDynamic,false,-1,false,-1.));//,0.,1.);
+
+                       mannyFace = (faceBlackAndWhite(characterOnTrailP*1.221221,vec2(moveDynamic.x*(gr-1.),-moveDynamic.y*-leaf),false,-1,false,-1.));//,0.,1.);
                        
                          
                        mny=bodyWithArms.xyz+mannyFace.xyz*(1.-bodyWithArms.w);
