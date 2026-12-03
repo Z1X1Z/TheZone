@@ -6295,8 +6295,8 @@ tolerance=
 tolerance*=(2./(Math.pow(root2,-1)**(-1)))/.5//root2*4
     tolerance=tolerance/leafPermanent;
 tolerance*=wingsOfRighteousness
-tolerance=root2/((1.-grPermanent)+tolerance*tolerance)+leafPermanent//mandelbrot
-
+tolerance=root2/((1.-grPermanent)+tolerance*tolerance)//mandelbrot
+tolerance=-(leafPermanent-tolerance)
 console.log(tolerance)
 
 
