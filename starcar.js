@@ -6283,9 +6283,16 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
 let ampBoost = (Math.pow(Math.abs(totalAMP),2.)+Math.sqrt(Math.abs(totalAMPmodified)))/2.
-tolerance+=ampBoost**ampBoost/4.
-//tolerance=tolerance-(tolerance*2-tolerance)
-    //tolerance*=-1
+//tolerance+=ampBoost**ampBoost/4.
+tolerance+=((((.5*(ampBoost/.5))**((2.*ampBoost)/2.)/2.)*.5)*.5)/2.
+
+
+
+tolerance=
+(Math.sqrt(Math.pow((tolerance*((((Math.pow(Math.abs(tolerance),2.)*tolerance)*Math.abs(tolerance)**2.)))
+),.5)**(1./3.))
+*Math.sign(tolerance)/2.)*.5//if tolerance is 2. then this is root 2
+tolerance*=(2./(Math.pow(root2,-1)**(-1)))/.5//root2*4
 
 console.log(tolerance)
 
