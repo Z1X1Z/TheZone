@@ -6292,12 +6292,23 @@ tolerance=
 (Math.sqrt(Math.pow((tolerance*((((Math.pow(Math.abs(tolerance),2.)*tolerance)*Math.abs(tolerance)**2.)))
 ),.5)**(1./3.))
 *Math.sign(tolerance)/2.)*.5//if tolerance is 2. then this is root 2
+
 tolerance*=(2./(Math.pow(root2,-1)**(-1)))/.5//root2*4
-    tolerance=tolerance/leafPermanent;
+
+
+
+tolerance=tolerance/leafPermanent;
+
 tolerance*=wingsOfRighteousness
-//tolerance=-(root2/((1.-grPermanent)+tolerance*tolerance)+.5*leafPermanent/2.)//mandelbrot
+
 tolerance=-(root2/((1.-grPermanent)+tolerance*tolerance)+(.5*(leafPermanent/2.))*Math.sign(tolerance))//mandelbrot
-//tolerance=-tolerance+leafPermanent
+
+
+
+tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
+
+
+
 console.log(tolerance)
 
 
