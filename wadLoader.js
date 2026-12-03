@@ -1031,12 +1031,12 @@ let TotalAmpDif = SonicTouchObjectD.dawAMPLITUDE-window.slidingAMP
     if(Math.abs((window.lastFREQUENCyWas-window.frequencySpecified)/window.frequencySpecified)>.01)
         {
                    let freqDif = (window.frequencySpecified-window.lastFREQUENCyWas)
-                               window.lastFREQUENCyWas +=Math.abs(freqDif*freqDif-Math.sqrt(Math.abs(freqDif)))/(TotalFreqDif)///*audioAccessRate
+                               window.lastFREQUENCyWas +=Math.abs(freqDif*freqDif-Math.sqrt(Math.abs(freqDif)))*interpolation/(TotalFreqDif)///*audioAccessRate
         }                               
                                if(Math.abs((window.slidingAMP -SonicTouchObjectD.dawAMPLITUDE)/SonicTouchObjectD.dawAMPLITUDE)>.01){
  {
                                let ampDif = SonicTouchObjectD.dawAMPLITUDE-window.slidingAMP
-                               window.slidingAMP +=Math.abs(ampDif*ampDif-Math.sqrt(Math.abs(ampDif)))/(TotalAmpDif)///*audioAccessRate
+                               window.slidingAMP +=Math.abs(ampDif*ampDif-Math.sqrt(Math.abs(ampDif)))*interpolation/(TotalAmpDif)///*audioAccessRate
                                }
         setSounds(window.lastFREQUENCyWas,soundTouchComponent,   SonicTouchObjectD.initialAngleSound, slidingAMP*window.touchVolume/2., SonicTouchObjectD.dawAMPLITUDE, SonicTouchObjectD.sound2,   SonicTouchObjectD.sound,  SonicTouchObjectD.zound2,      SonicTouchObjectD.zound,        SonicTouchObjectD.xound2,        SonicTouchObjectD.xound,        SonicTouchObjectD.tound2,        SonicTouchObjectD.tound);
                }
