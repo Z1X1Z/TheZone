@@ -529,7 +529,7 @@ window.zoomBoost = 1.;
             window.blankBackground=false;
             window.twist = 0.;
             window.flip = 1.;
-            window.highORlow=0.;
+            window.highORlow=3.;
             window.FeedbackSound = false;
             window.spirographMODE = 1;
             window.pzyghthe=3   ;
@@ -1487,7 +1487,7 @@ else window.reframe =1./Math.sqrt(2.);//root2;
 
 
     else if (event.altKey&&(key=="∑"||key=="w"))window.DAW=!window.DAW;
-    else if (event.altKey&&(key=="´"||key=="e"))(window.highORlow=window.highORlow+1)%3;
+    else if (event.altKey&&(key=="´"||key=="e"))(window.highORlow=window.highORlow+1)%4;
 
     else if (event.altKey&&(key=="¥"||key=="y"))
     {

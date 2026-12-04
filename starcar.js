@@ -6282,10 +6282,21 @@ tolerance  = (1./Number.MAX_VALUE+((tolerance)-Number.MIN_VALUE))
     tolerance  = (-1./Number.MAX_VALUE+((tolerance)+Number.MIN_VALUE))
 
 tolerance=Number.MIN_VALUE+tolerance
+
+
+
+
+
+
+
+
+
+
 let ampBoost = (Math.pow(Math.abs(totalAMP),2.)+Math.sqrt(Math.abs(totalAMPmodified)))/2.
 //tolerance+=ampBoost**ampBoost/4.
 tolerance+=((((.5*(ampBoost/.5))**((2.*ampBoost)/2.)/2.)*.5)*.5)/2.
 
+if (window.highORlow==3){
 
 
 tolerance=
@@ -6303,61 +6314,6 @@ tolerance=-(root2/((1.-grPermanent)+tolerance*tolerance)+(.5*(leafPermanent/2.))
 
 
 
-//tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)+2./(((.5/Math.sign(-tolerance))/2.)/.5)
-
-
-
-//tolerance+=-.5/(((2./Math.sign(tolerance))/.5)/2.)+2./(((.5/Math.sign(-tolerance))/2.)/.5)
-//hears through noise, responive//
-//tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-//tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-
-
-//good//
-//tolerance-=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-
-//tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)+2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-//really good//tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-//tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-//tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)  
-//wise//tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-
-/* further extended; works well
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-*/
-
-/*complete pattern;
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-*/
-
-/*high and low ranges
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-*/
-
 
 
 
@@ -6382,7 +6338,7 @@ tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance
 tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
 
 
-
+        }//end highORlow 3
 
 /*THE ONE
 tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
@@ -6400,61 +6356,7 @@ tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance
 
 
 
-
-
-/*I think this is the one!  handles well, high and low ranges, some trouble with hearing through music
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-*/
-
-
-/*nice and responsive
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-
-tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-
-
-tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-
-
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-*/
-
-/*
-tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-*/
-
-
-
-
-
-/*really cut's through the noise
+/*really cut's through the noise {base level
 tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
 tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
 tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
@@ -6462,70 +6364,6 @@ tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance
 
 
 */
-/*
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-*/
-//nearly hears through everything, highly attentive//tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)+.5/(((2./Math.sign(-tolerance))/.5)/2.)
-
-
-
-
-//excellent!!!!!!!//tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-
-//good//tolerance-=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-
-//double negative, very good//tolerance-=-.5/(((2./Math.sign(tolerance))/.5)/2.)+2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-
-
-//three negatives//tolerance-=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-
-
-
-
-
-//tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)+.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//tolerance-=-.5/(((2./Math.sign(tolerance))/.5)/2.)+2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-
-
-
-
-
-
-
-
-
-
-//tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)+2./(((.5/Math.sign(-tolerance))/2.)/.5)
-//tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)+2./(((.5/Math.sign(-tolerance))/2.)/.5)
-
-
-
-//tolerance-=.5/(((2./Math.sign(-tolerance))/2.)/.5)
-//tolerance-=2.*(((.5/Math.sign(-tolerance))*.5)/2.)
 
 console.log(tolerance)
 
