@@ -6327,7 +6327,33 @@ tolerance=-(root2/((1.-grPermanent)+tolerance*tolerance)+(.5*(leafPermanent/2.))
 //tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)  
 //wise//tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
 
+
+tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
+
 tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
+tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
+
+tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
+
+
+
+
+
+/*really cut's through the noise
+tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
+tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
+tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
+tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
+
+
+*/
+/*
+tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
+tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
+
+tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
+tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
+*/
 //nearly hears through everything, highly attentive//tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)+.5/(((2./Math.sign(-tolerance))/.5)/2.)
 
 
