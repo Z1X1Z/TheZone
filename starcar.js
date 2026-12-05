@@ -3298,8 +3298,9 @@ quietestSound2.gan.gain.setValueAtTime(window.touchVolume , audioX.currentTime)
         for (var t = 0; t < bufferPortion; t++) if (inputData[t] < maxSamp) minSamp = inputData[t];
         if (isFinite(minSamp)) uniforms.minSamp.value = minSamp;
 
-            drawSpirograph=(//on && 
-                spirographMODE != 0 && pitch != lastPitch && pitch<audioX.sampleRate/2.-1. )
+            drawSpirograph=(on && spirographMODE != 0 && pitch != lastPitch && pitch<5000
+                
+             )
         if (drawSpirograph) makeSpirograph();
 
 
@@ -3399,7 +3400,7 @@ quietestSound2.gan.gain.setValueAtTime(window.touchVolume , audioX.currentTime)
 
             //scene.add(line)
             let depthSpirograph = -.98;
-            if(pitch>5000) depthSpirograph=-.01;
+
             if (drawSpirograph&&(uniforms.movieTime.value == -1 || uniforms.movieTime.value > 5.)) for (let r = 0.; r < bufferPortion; r += 1) {//spirray size supports upto r <buffersize*2
                 const txlast = tx;
                 const tylast = ty;
