@@ -5328,7 +5328,7 @@ window.newStartTime = performance.now();
 
 
 
-    if (window.highORlow == 0 || window.highORlow == 3) {
+    if (window.highORlow == 0 || window.highORlow == 1) {
         if (totalAMP > 0 && isFinite(totalAMP)
             && totalAMP <= .69// when I get loud it seems to freeze
         ) {
@@ -5943,7 +5943,7 @@ if(takingToLong())break;
                 tolerance *=
                     ((((-leafPermanent / trunc) * trunc) * ((grPermanent / trunc) * trunc))) ** (totalAMP) * (((1 + totalAMP) / trunc) * trunc);//not completely exhaustively checked, but works well for singing words
                 tolerance = (tolerance / trunc) * trunc
-                //  if(window.highORlow!=3.)
+                //  if(window.highORlow!=1.)
                 if (tolerance != 0. && totalAMP != 0.) {
                 if(takingToLong())break;
 
@@ -6297,7 +6297,7 @@ let ampBoost = (Math.pow(Math.abs(totalAMP),2.)+Math.sqrt(Math.abs(totalAMPmodif
 //tolerance+=ampBoost**ampBoost/4.
 tolerance+=((((.5*(ampBoost/.5))**((2.*ampBoost)/2.)/2.)*.5)*.5)/2.
 
-if (window.highORlow==3){
+if (window.highORlow==1){
 
 
 tolerance=
@@ -6397,7 +6397,7 @@ console.log(tolerance)
 
     //.02134356(7)  solid guess//.0214284 easier reaching notes//n*2,n,n*2*2,n*2*2/2,n*2*2*2,n*2*2*2/2
     else if (window.highORlow == 2) tolerance = ((-leafPermanent + grPermanent + root2 - wingsOfRighteousness)) * (2.) / (grPermanent - leafPermanent + 1);//.49;
-    else if (window.highORlow == 1)
+    else if (window.highORlow == 3)
         tolerance = 0.;
 
     //   console.log(tolerance);
