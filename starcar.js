@@ -626,7 +626,44 @@ function fiveAndSeven() {
     uniforms.fourthHandsFingers.needsUpdate = true;
     //    console.log(uniforms.pitchHandsFingers.value);
 }
+         
 
+
+const LogTwoPowerOfTwelfth = Math.log(2. ** (1. / 12.))
+
+var trailComponents = {
+
+ cx : new Float64Array(0).fill(0),//c is the center of the frame moved from the origin
+ cy : new Float64Array(0).fill(0),
+ xPerp : new Float64Array(0).fill(0),//perp is the perpendicular from c
+ yPerp : new Float64Array(0).fill(0),
+ trailWidth : new Float64Array(0).fill(0),
+ trailTimeOfRecording : new Float64Array(0).fill(0),
+ trailSegmentExpired : Array(0).fill(false),
+ pitchCol : Array(0),
+
+ trail:new Float32Array(0 * 3 * 6 * 2),
+ trailColor : new Float32Array(0 * 4 * 6 * 2),
+ f:0,
+
+
+
+ trailDepth : 0,
+ d_x : 0, d_y : 0,
+
+ circleX : 0., circleY : .5,
+
+
+
+ trailPositionAttribute:null,
+ trailColorAttribute:null,
+ meshTrail:null, 
+ materialTrail:null,
+  geomeTrail:null
+
+
+}
+var watershed = Array(2).fill(structuredClone(trailComponents));
 
 
 var cx = new Float64Array(0).fill(0);//c is the center of the frame moved from the origin
@@ -641,50 +678,54 @@ var pitchCol = Array(0);
 var trail = new Float32Array(0 * 3 * 6 * 2);
 var trailColor = new Float32Array(0 * 4 * 6 * 2);
 
+
 function setTrailSize() {
 
+    for(var w=0.; w<watershed.length; w++)
+    {
+       let ww = watershed[w]
     trailLength = Math.ceil(zoomFrames * trailSecondsLong);
-    starShipDepthInSet = (trailSecondsLong) / ((trailSecondsLong > 0) ? trailSecondsLong : 1);//base Z value
-    cx = new Float64Array(trailLength).fill(0);//c is the center of the frame moved from the origin
-    cy = new Float64Array(trailLength).fill(0);
-    xPerp = new Float64Array(trailLength).fill(0);//perp is the perpendicular from c
-    yPerp = new Float64Array(trailLength).fill(0);
-    trailWidth = new Float64Array(trailLength).fill(0);
-    trailTimeOfRecording = new Float64Array(trailLength).fill(0);
-    trailSegmentExpired = Array(trailLength).fill(false);
-    pitchCol = Array(trailLength);
-    trail = new Float32Array(trailLength * 3 * 6 * 2);
-    trailColor = new Float32Array(trailLength * 4 * 6 * 2);
-
+    ww.starShipDepthInSet = (trailSecondsLong) / ((trailSecondsLong > 0) ? trailSecondsLong : 1);//base Z value
+    ww.cx = new Float64Array(trailLength).fill(0);//c is the center of the frame moved from the origin
+    ww.cy = new Float64Array(trailLength).fill(0);
+    ww.xPerp = new Float64Array(trailLength).fill(0);//perp is the perpendicular from c
+    ww.yPerp = new Float64Array(trailLength).fill(0);
+    ww.trailWidth = new Float64Array(trailLength).fill(0);
+    ww.trailTimeOfRecording = new Float64Array(trailLength).fill(0);
+    ww.trailSegmentExpired = Array(trailLength).fill(false);
+    ww.pitchCol = Array(trailLength);
+    ww.trail = new Float32Array(trailLength * 3 * 6 * 2);
+    ww.trailColor = new Float32Array(trailLength * 4 * 6 * 2);
+    
     if (window.INITIALIZED) {
+        
+        scene.remove(ww.meshTrail)
+        ww.geomeTrail.dispose();
+        ww.geomeTrail = new THREE.BufferGeometry();
+        ww.geomeTrail.setAttribute('position', new THREE.Float32BufferAttribute(ww.trail, 3));
+        ww.geomeTrail.setAttribute('color', new THREE.Float32BufferAttribute(ww.trailColor, 4));
+        ww.geomeTrail.dynamic = true;
 
-        scene.remove(meshTrail)
-        geomeTrail.dispose();
-        geomeTrail = new THREE.BufferGeometry();
-        geomeTrail.setAttribute('position', new THREE.Float32BufferAttribute(trail, 3));
-        geomeTrail.setAttribute('color', new THREE.Float32BufferAttribute(trailColor, 4));
-        geomeTrail.dynamic = true;
-
-        meshTrail = new THREE.Mesh(geomeTrail, materialTrail);
-        scene.add(meshTrail)
+        ww.meshTrail = new THREE.Mesh(ww.geomeTrail, ww.materialTrail);
+        scene.add(ww.meshTrail)
 
 
-        trailPositionAttribute = geomeTrail.getAttribute('position');
-        trailColorAttribute = geomeTrail.getAttribute('color');
+        ww.trailPositionAttribute = ww.geomeTrail.getAttribute('position');
+        ww.trailColorAttribute = ww.geomeTrail.getAttribute('color');
 
         for (var n = 0; n < trailLength; n++)
-            pitchCol[n] = new THREE.Color()
+            ww.pitchCol[n] = new THREE.Color()
 
 
-        for (var v = 0; v < 6 * trailDepth; v++)
-            geomeTrail.getAttribute('position').setXYZ(v, 0, 0, 0);
+        for (var v = 0; v < 6 * ww.trailDepth; v++)
+            ww.geomeTrail.getAttribute('position').setXYZ(v, 0, 0, 0);
 
     }
-    trailDepth = 0.;
-    f = 0;
+    ww.trailDepth = 0.;
+    ww.f = 0;
+}
 
 }
-var trailLoaded = false;
 var trailDepth = 0;
 
 var d_x = 0, d_y = 0;
@@ -820,7 +861,9 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
         uniforms.noteFrozen.value = note;
         colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
 
-        pitchCol[f] = colorSoundPURE;
+        for(let rc = 0.; rc<watershed.length; rc++)
+        {watershed[rc].pitchCol[watershed[rc].f] = colorSoundPURE.clone();
+        }
 
         const nt = Math.round(note) % 12;
         if (nt == 7 || nt == 5 || nt == 2 || nt == 0 || nt == 10) BlackOrWhiteNOTE = 0.;
@@ -877,6 +920,18 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
     if (!isFinite(d_x)) d_x = 0;
     if (!isFinite(d_y)) d_y = 0;
 
+    for (let d_w = 0.;d_w<watershed.length;d_w++)
+    {
+        watershed[d_w].d_x=d_x
+        watershed[d_w].d_y=d_y
+       /* if(d_w==0.)
+        {
+
+        watershed[d_w].d_x*=8.;
+        watershed[d_w].d_y*=8.;
+        }
+        */
+    }
 if (on && totalAMP > .000001) {
 
 
@@ -1015,8 +1070,9 @@ letterIndex=letterIndex%wordPile.length
         ) {
             coordX = bx;
             coordY = by;
-            staticX += d_xS;
+staticX += d_xS;
             staticY += d_yS;
+  
         }
     }
 
@@ -1033,40 +1089,53 @@ letterIndex=letterIndex%wordPile.length
         if (pushBackCounter > 0.) { coordX = 0; coordY = 0; }//teleport to center if continuously flying into perimeter, set to 0 for off
     }
 
+for(let river = 0.; river<2.;//watershed.length;
+    river++)
+{
+    var wr = watershed[river]
+    console.log(wr)
+    if (wr.trailDepth <trailLength) wr.trailDepth++;
 
-    if (trailDepth < trailLength) trailDepth++;
-
-    xPerp[f] = -Math.sin(-angle + pi / 2) * volume * flatline;
-    yPerp[f] = -Math.cos(-angle + pi / 2) * volume * flatline;
-    if (!window.flame) trailWidth[f] = 0;
-    else trailWidth[f] = starshipSize;//0.;
-    trailTimeOfRecording[f] = uniforms["time"].value-audioX.baseLatency;
-    trailSegmentExpired[f] = false;
+    wr.xPerp[wr.f] = -Math.sin(-angle + pi / 2) * volume * flatline;
+    wr.yPerp[wr.f] = -Math.cos(-angle + pi / 2) * volume * flatline;
+    if (!window.flame) wr.trailWidth[wr.f] = 0;
+    else wr.trailWidth[wr.f] = starshipSize;//0.;
+    wr.trailTimeOfRecording[wr.f] = uniforms["time"].value-audioX.baseLatency;
+    wr.trailSegmentExpired[wr.f] = false;
     if (trailSecondsLong != 0 &&// trailDepth<trailLength||
         on) {
 
-        f++;//this is the primary drive chain for the trail. it should be a global
-        if (f >= trailDepth) f = 0;
+        wr.f++;//this is the primary drive chain for the trail. it should be a global
+        if (wr.f >= wr.trailDepth) wr.f = 0;
             radius = interpolation * MR * 4. / window.pixelShaderSize;
 
-        xAdjusted = d_x * radius;
-        yAdjusted = d_y * radius;
+        wr.xAdjusted = wr.d_x * radius;
+        wr.yAdjusted = wr.d_y * radius;
+
+
+    //    xAdjusted = d_x * radius;
+//yAdjusted = d_y * radius;
+
+
         let decrement;
         if (!window.flame) decrement = radius * starshipSize;
         else decrement = -starshipSize / ((trailSecondsLong > 0) ? trailSecondsLong : 1) * interpolation * MR;
-        if (isFinite(d_x) && isFinite(d_y) && on) for (let n = 0; n < trailDepth; n++) if (!trailSegmentExpired[n] && n != f - 1) {
-            cx[n] += xAdjusted;
-            cy[n] += yAdjusted;
-            trailWidth[n] += decrement;
+        if (isFinite(wr.d_x) && isFinite(wr.d_y) && on) for (let n = 0; n < wr.trailDepth; n++) if (!wr.trailSegmentExpired[n] && n != wr.f - 1) {
+            wr.cx[n] += wr.xAdjusted;
+            wr.cy[n] += wr.yAdjusted;
+            wr.trailWidth[n] += decrement;
 
         }
 
 
-        cx[(trailDepth + f) % trailDepth] = 0;
-        cy[(trailDepth + f) % trailDepth] = 0;
-        trailWidth[(trailDepth + f) % trailDepth] = 0.;
+        wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
+        wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
+        wr.trailWidth[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
     }
+        console.log(wr)
+}
 
+console.log("next")
 }
 let camera, renderer;
 let harmonicPzyghtheGeometry, harmonicPzyghtheMaterial, harmonicPzyghtheMesh;
@@ -1402,10 +1471,11 @@ function loadAttributes() {
     harmonicPositionAttribute = harmonicPzyghtheGeometry.getAttribute('position');
     harmonicColorAttribute = harmonicPzyghtheGeometry.getAttribute('color');
 
-
-    trailPositionAttribute = geomeTrail.getAttribute('position');
-    trailColorAttribute = geomeTrail.getAttribute('color');
-
+for(let watt = 0.; watt<watershed.length; watt++)
+{
+    watershed[watt].trailPositionAttribute =  watershed[watt].geomeTrail.getAttribute('position');
+    watershed[watt].trailColorAttribute =  watershed[watt].geomeTrail.getAttribute('color');
+}
     starsANDwitnessesPositionAttribute = starsANDwitnessesGeometry.getAttribute('position');
     starsANDwitnessesColorAttribute = starsANDwitnessesGeometry.getAttribute('color');
 }
@@ -1557,18 +1627,22 @@ fibgetScene= new THREE.Scene();
         // side: THREE.DoubleSide
     });
 
-    materialTrail = new THREE.MeshBasicMaterial({
+for(let rf = 0.; rf<watershed.length; rf++)
+{
+    let trailBlazer = watershed[rf];
+    
+    trailBlazer.materialTrail = new THREE.MeshBasicMaterial({
         opacity: 1.,
         transparent: true,
         vertexColors: true,
         // side: THREE.DoubleSide
     });
-    geomeTrail = new THREE.BufferGeometry();
-    geomeTrail.dynamic = true;
-    geomeTrail.setAttribute('position', new THREE.Float32BufferAttribute(trail, 3));
-    geomeTrail.setAttribute('color', new THREE.Float32BufferAttribute(trailColor, 4));
-    meshTrail = new THREE.Mesh(geomeTrail, materialTrail);
-
+    trailBlazer.geomeTrail = new THREE.BufferGeometry();
+    trailBlazer.geomeTrail.dynamic = true;
+    trailBlazer.geomeTrail.setAttribute('position', new THREE.Float32BufferAttribute(trailBlazer.trail, 3));
+   trailBlazer.geomeTrail.setAttribute('color', new THREE.Float32BufferAttribute(trailBlazer.trailColor, 4));
+    trailBlazer.meshTrail = new THREE.Mesh(trailBlazer.geomeTrail, trailBlazer.materialTrail);
+}
 
     harmonicPzyghtheMaterial = new THREE.MeshBasicMaterial({
         opacity: 1.,
@@ -1638,7 +1712,7 @@ fibgetScene= new THREE.Scene();
     */
     }
     scene.add(harmonicPzyghtheMesh)
-    scene.add(meshTrail)
+    for (let mt = 0; mt<watershed.length;mt++)scene.add(watershed[mt].meshTrail)
     shaderScene.add(line);
     //scene.add(line);
     scene.add(starMesh);    
@@ -1732,9 +1806,10 @@ fibgetScene= new THREE.Scene();
     });
     wipeStarshipMesh = new THREE.Mesh(geometryP, wipeMaterialShader);
     finalSceneRerenderedering.add(wipeStarshipMesh);
-    for (var n = 0; n < trailLength; n++) {
-        pitchCol[n] = new THREE.Color()
-    }
+        for (let nn = 0; nn < watershed.length; nn++) 
+    for (let n = 0; n < trailLength; n++) 
+        watershed[nn].pitchCol[n] = new THREE.Color()
+    
 
     window.INITIALIZED = true;
     setDAWdependantSize();
@@ -4429,13 +4504,14 @@ let fulcrum = .8
 
 
 
+for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
+{
 
-
-
-
-            var loopLimit = (trailDepth <= trailLength) ? trailDepth : trailLength;
-            let r = (f + loopLimit - 1) % loopLimit;
-            let s = f;
+    let rw = watershed[runningwater];
+    
+            var loopLimit = (rw.trailDepth <= trailLength) ? rw.trailDepth : trailLength;
+            let r = (rw.f + loopLimit - 1) % loopLimit;
+            let s = rw.f;
 
             //if(isFinite(cx[r-1])&&isFinite(cx[s])&&isFinite(cy[r-1])&&isFinite(cy[s]))
             const scalar = 1.;
@@ -4467,44 +4543,44 @@ let fulcrum = .8
             var ysFinalPositived = 0;
 
             if (loopLimit > 1) {
-                red1 = pitchCol[r].r;
-                green1 = pitchCol[r].g;
-                blue1 = pitchCol[r].b;
+                red1 = rw.pitchCol[r].r;
+                green1 = rw.pitchCol[r].g;
+                blue1 = rw.pitchCol[r].b;
 
-                red2 = pitchCol[s].r;
-                green2 = pitchCol[s].d;
-                blue2 = pitchCol[s].b;
+                /*
+                red2 = rw.pitchCol[s].r;
+                green2 = rw.pitchCol[s].g;
+                blue2 = rw.pitchCol[s].b;
+*/
+                widts = rw.trailWidth[s];
 
-                widts = trailWidth[s];
-
-                widtr = trailWidth[r];
-                widtXperpS = widts * xPerp[s];
-                widtYperpS = widts * yPerp[s];
-                widtXperpR = widtr * xPerp[r];
-                widtYperpR = widtr * yPerp[r];
+                widtr = rw.trailWidth[r];
+                widtXperpS = widts * rw.xPerp[s];
+                widtYperpS = widts * rw.yPerp[s];
+                widtXperpR = widtr * rw.xPerp[r];
+                widtYperpR = widtr * rw.yPerp[r];
 
 
-                xrFinalNegatived = cx[r] - widtXperpR;
-                xrFinalPositived = cx[r] + widtXperpR;
-                xsFinalNegatived = cx[s] - widtXperpS;
-                xsFinalPositived = cx[s] + widtXperpS;
+                xrFinalNegatived = rw.cx[r] - widtXperpR;
+                xrFinalPositived = rw.cx[r] + widtXperpR;
+                xsFinalNegatived = rw.cx[s] - widtXperpS;
+                xsFinalPositived = rw.cx[s] + widtXperpS;
 
-                yrFinalNegatived = cy[r] - widtYperpR;
-                yrFinalPositived = cy[r] + widtYperpR;
-                ysFinalNegatived = cy[s] - widtYperpS;
-                ysFinalPositived = cy[s] + widtYperpS;
+                yrFinalNegatived = rw.cy[r] - widtYperpR;
+                yrFinalPositived = rw.cy[r] + widtYperpR;
+                ysFinalNegatived = rw.cy[s] - widtYperpS;
+                ysFinalPositived = rw.cy[s] + widtYperpS;
 
             }
 
-            const LogTwoPowerOfTwelfth = Math.log(2. ** (1. / 12.))
 
-            let timeElapsedSinceRecording = uniforms["time"].value - trailTimeOfRecording[r];
+            let timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
             let transparencyOfTrail = 1., z = -1;
             let strideTrail = 0;
 
-            while (loopLimit > 0 && r != f) {
-                if (!trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
-                    timeElapsedSinceRecording = uniforms["time"].value - trailTimeOfRecording[r];
+            while (loopLimit > 0 && r != rw.f) {
+                if (!rw.trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
+                    timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
                     let zlast = z;
                     let seg = timeElapsedSinceRecording / ((trailSecondsLong > 0) ? trailSecondsLong : 1);
                     if (window.flame)
@@ -4539,14 +4615,14 @@ let fulcrum = .8
                     }
                     let timeMinusX = timeElapsedScaled - 1.;
                     if (timeMinusX < 0. && timeElapsedEXPONENTIAL % 1. < Math.sign(timeMinusX) * timeMinusX % 1. && window.stylusON) stylus = BlackOrWhiteNOTE * 254. / 255.;
-
+/*
                     red2 = red1;
                     green2 = green1;
                     blue2 = blue1;
-
-                    red1 = pitchCol[r].r;
-                    green1 = pitchCol[r].g;
-                    blue1 = pitchCol[r].b;
+*/
+                    red1 = rw.pitchCol[r].r;
+                    green1 = rw.pitchCol[r].g;
+                    blue1 = rw.pitchCol[r].b;
 
                     r2 = r1;
                     g2 = g1;
@@ -4574,55 +4650,55 @@ let fulcrum = .8
                             b2 = b1;
                         }
                     }
-                    trailColorAttribute.setXYZW(strideTrail, r1, g1, b1, transparencyOfTrail)
-                    trailColorAttribute.setXYZW(strideTrail + 1, r2, g2, b2, transparencyOfTrailLast)
-                    trailColorAttribute.setXYZW(strideTrail + 2, r1, g1, b1, transparencyOfTrail)
-                    trailColorAttribute.setXYZW(strideTrail + 3, r1, g1, b1, transparencyOfTrail)
-                    trailColorAttribute.setXYZW(strideTrail + 4, r2, g2, b2, transparencyOfTrailLast)
-                    trailColorAttribute.setXYZW(strideTrail + 5, r2, g2, b2, transparencyOfTrailLast)
+                    rw.trailColorAttribute.setXYZW(strideTrail, r1, g1, b1, transparencyOfTrail)
+                    rw.trailColorAttribute.setXYZW(strideTrail + 1, r2, g2, b2, transparencyOfTrailLast)
+                    rw.trailColorAttribute.setXYZW(strideTrail + 2, r1, g1, b1, transparencyOfTrail)
+                    rw.trailColorAttribute.setXYZW(strideTrail + 3, r1, g1, b1, transparencyOfTrail)
+                    rw.trailColorAttribute.setXYZW(strideTrail + 4, r2, g2, b2, transparencyOfTrailLast)
+                    rw.trailColorAttribute.setXYZW(strideTrail + 5, r2, g2, b2, transparencyOfTrailLast)
 
                     widts = widtr;
-                    widtr = trailWidth[r];
+                    widtr = rw.trailWidth[r];
 
                     widtXperpS = widtXperpR;
                     widtYperpS = widtYperpR;
-                    widtXperpR = widtr * xPerp[r];
-                    widtYperpR = widtr * yPerp[r];
+                    widtXperpR = widtr * rw.xPerp[r];
+                    widtYperpR = widtr * rw.yPerp[r];
 
 
                     xsFinalNegatived = xrFinalNegatived;
                     xsFinalPositived = xrFinalPositived;
-                    xrFinalNegatived = cx[r] - widtXperpR;
-                    xrFinalPositived = cx[r] + widtXperpR;
+                    xrFinalNegatived = rw.cx[r] - widtXperpR;
+                    xrFinalPositived = rw.cx[r] + widtXperpR;
 
 
                     ysFinalNegatived = yrFinalNegatived;
                     ysFinalPositived = yrFinalPositived;
-                    yrFinalNegatived = cy[r] - widtYperpR;
-                    yrFinalPositived = cy[r] + widtYperpR;
+                    yrFinalNegatived = rw.cy[r] - widtYperpR;
+                    yrFinalPositived = rw.cy[r] + widtYperpR;
 
 
 
-                    trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
-                    trailPositionAttribute.setXYZ(strideTrail + 1, xsFinalNegatived, ysFinalNegatived, zlast)  //1//side close
-                    trailPositionAttribute.setXYZ(strideTrail + 2, xrFinalPositived, yrFinalPositived, z) //3//side far
-                    trailPositionAttribute.setXYZ(strideTrail + 3, xrFinalPositived, yrFinalPositived, z)//3//side far//close triangle
-                    trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
-                    trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 1, xsFinalNegatived, ysFinalNegatived, zlast)  //1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 2, xrFinalPositived, yrFinalPositived, z) //3//side far
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 3, xrFinalPositived, yrFinalPositived, z)//3//side far//close triangle
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
                 }
                 else {
                     for (var v = 0; v < 6; v++) {
-                        trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
-                        trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
+                        rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
+                        rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
                     }
 
-                    trailSegmentExpired[r] = true;
+                    rw.trailSegmentExpired[r] = true;
                 }
                 strideTrail += 6;
 
                 s = r;
                 r--;
-                if (r < 0) r += trailDepth;
+                if (r < 0) r += rw.trailDepth;
                 loopLimit--;
                 //  timeElapsedSinceRecording=     uniforms["time"].value-trailTimeOfRecording[r];
 
@@ -4631,15 +4707,15 @@ let fulcrum = .8
 
 
 
-            trailPositionAttribute.needsUpdate = true; // required after the first render
-            trailColorAttribute.needsUpdate = true; // required after the first render
+            rw.trailPositionAttribute.needsUpdate = true; // required after the first render
+            rw.trailColorAttribute.needsUpdate = true; // required after the first render
 
-
+        }
         }//end EldersLeg>0
         else//clear starship
         {
             for (let u = 0.; u < bufferPortion * 2; u += 1) linePositionAttribute.setXYZ(u, 0, 0, 0);
-            for (let v = 0; v < 6 * trailDepth; v++) trailPositionAttribute.setXYZ(v, 0, 0, 0);
+            for(let rmvr = 0.; rmvr<watershed.length; rmvr++)for (let v = 0; v < 6 * watershed[rmrvr].trailDepth; v++) watershed[rmrvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
             for (let r = 0.; r < starArms * 3; r++)starPositionAttribute.setXYZ(r, 0, 0, 0);
             if(EldersLeg>=0)for (let r = 0.; r < EldersLeg * 3 * 2*3; r++)
                 {crownBarPositionAttribute.setXYZ(r, 0, 0, 0);
