@@ -630,7 +630,8 @@ function fiveAndSeven() {
 
 
 const LogTwoPowerOfTwelfth = Math.log(2. ** (1. / 12.))
-
+var AbsolutePositionX=0;
+var AbsolutePositionY=0;
 var trailComponents = {
 
  cx : new Float64Array(0).fill(0),//c is the center of the frame moved from the origin
@@ -663,7 +664,9 @@ var trailComponents = {
 
 
 }
-var watershed = Array(2).fill(structuredClone(trailComponents));
+var watershed = Array(2);
+watershed[0]={}
+watershed[1]={}
 
 
 var cx = new Float64Array(0).fill(0);//c is the center of the frame moved from the origin
@@ -726,6 +729,7 @@ function setTrailSize() {
 }
 
 }
+setTrailSize();
 var trailDepth = 0;
 
 var d_x = 0, d_y = 0;
@@ -750,7 +754,7 @@ function spin(f, angle) {    //https://en.wikipedia.org/wiki/Rotation_matrix
 }
 
 var aboveThreshold;
-var xAdjusted, yAdjusted;
+var xAdjusted=0, yAdjusted=0;
 var pushBackCounter = 0;
 var flatline = 1.;
 const lightingScaleTrail = 72;//note range for color scheme
@@ -932,6 +936,10 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
         }
         */
     }
+             let   radius = interpolation * MR * 4. / window.pixelShaderSize;
+
+    AbsolutePositionX+=d_x*radius;
+    AbsolutePositionY+=d_y*radius;
 if (on && totalAMP > .000001) {
 
 
@@ -1088,11 +1096,30 @@ staticX += d_xS;
         else pushBackCounter = 0
         if (pushBackCounter > 0.) { coordX = 0; coordY = 0; }//teleport to center if continuously flying into perimeter, set to 0 for off
     }
+    /*
+for(let river = 0.; river<watershed.length;river++)
+{
+        let wr = watershed[river]
+            radius = interpolation * MR * 4. / window.pixelShaderSize;
 
-for(let river = 0.; river<2.;//watershed.length;
+            if (isFinite(wr.d_x) && isFinite(wr.d_y) && on) 
+                for (let n = 0; n < wr.trailDepth; n++) 
+                    if (!wr.trailSegmentExpired[n] && n != wr.f - 1&&isFinite(wr.cx[n])) 
+                {
+    wr.cx[n]+=wr.d_x*radius
+    wr.cy[n]+=wr.d_y*radius
+    wr.cx[n]=(wr.cx[n]+100000)%1
+    wr.cy[n]=(wr.cy[n]+100000)%1
+
+    console.log(wr.cx[n])
+   }
+       console.log(wr.cx[0])
+
+}*/
+for(let river = 0.; river<watershed.length;
     river++)
 {
-    var wr = watershed[river]
+    let wr = watershed[river]
     console.log(wr)
     if (wr.trailDepth <trailLength) wr.trailDepth++;
 
@@ -1107,11 +1134,9 @@ for(let river = 0.; river<2.;//watershed.length;
 
         wr.f++;//this is the primary drive chain for the trail. it should be a global
         if (wr.f >= wr.trailDepth) wr.f = 0;
-            radius = interpolation * MR * 4. / window.pixelShaderSize;
-
+            
         wr.xAdjusted = wr.d_x * radius;
         wr.yAdjusted = wr.d_y * radius;
-
 
     //    xAdjusted = d_x * radius;
 //yAdjusted = d_y * radius;
@@ -1121,8 +1146,14 @@ for(let river = 0.; river<2.;//watershed.length;
         if (!window.flame) decrement = radius * starshipSize;
         else decrement = -starshipSize / ((trailSecondsLong > 0) ? trailSecondsLong : 1) * interpolation * MR;
         if (isFinite(wr.d_x) && isFinite(wr.d_y) && on) for (let n = 0; n < wr.trailDepth; n++) if (!wr.trailSegmentExpired[n] && n != wr.f - 1) {
-            wr.cx[n] += wr.xAdjusted;
+            
+                  // if(river==0)
+ {
+                wr.cx[n] += wr.xAdjusted;
             wr.cy[n] += wr.yAdjusted;
+ }
+            // wr.cx[n] += wr.xAdjusted;
+            //wr.cy[n] += wr.yAdjusted;
             wr.trailWidth[n] += decrement;
 
         }
@@ -1130,8 +1161,16 @@ for(let river = 0.; river<2.;//watershed.length;
 
         wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
         wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
+              /*  if(river==1)
+
+                {
+        wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = .5;
+        wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = .5;
+                }
+*/
         wr.trailWidth[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
     }
+    
         console.log(wr)
 }
 
@@ -2050,6 +2089,7 @@ function setTwelveNotes() {
     }
 
 }
+let screenRatio = 1.;
 function adjustThreeJSWindow() {
 
     renderer.setSize(widthPX, heightPX);
@@ -2067,6 +2107,8 @@ function adjustThreeJSWindow() {
     wipeUniforms.resolution.value = new THREE.Vector2(widthPX, heightPX);
     minimumDimension = Math.min(widthPX, heightPX);
     maximumDimension = Math.max(widthPX, heightPX);
+     screenRatio = maximumDimension/minimumDimension
+
     setRenderTargetSize(widthPX, heightPX);
     height = heightPX / minimumDimension;
     width = widthPX / minimumDimension;
@@ -4501,6 +4543,52 @@ let fulcrum = .8
 
 
 
+let wrapX = (poz)=>{return poz;// (poz+AbsolutePositionX+1000)%1
+    }
+let wrapY = (poz)=>{return  poz;//(poz+AbsolutePositionY+1000)%1
+    }
+
+    let np = (p,AbsolutePosition)=>{
+        return (p-AbsolutePosition-2.)
+    }
+
+
+    let wrapMidX = (poz,RW)=>{
+
+        if(RW==1)
+{
+    let newPoz = np(poz,AbsolutePositionX)
+    if(maximumDimension==window.innerWidth)
+    {
+        yup = screenRatio*2;
+    return (yup-(yup-newPoz%yup)%yup)-screenRatio
+    }
+else return (2-(2-newPoz%2)%2)-1.
+}
+
+else return poz
+
+
+    }
+
+let trailCrossedTheBorder = false
+let wrapMidY = (poz,RW)=>{   
+ if(RW==1)
+    {
+    let newPoz = np(poz,AbsolutePositionY)
+
+
+      if(maximumDimension==window.innerHeight)
+    {
+        yup = screenRatio*2;
+    return (yup-(yup-newPoz%yup)%yup)-screenRatio
+    }
+else    return (2-(2-newPoz%2)%2)-1.
+trailCrossedTheBorder=true
+
+    }
+    else return poz
+    }
 
 
 
@@ -4541,7 +4629,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
-
+    
             if (loopLimit > 1) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
@@ -4561,15 +4649,15 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                 widtYperpR = widtr * rw.yPerp[r];
 
 
-                xrFinalNegatived = rw.cx[r] - widtXperpR;
-                xrFinalPositived = rw.cx[r] + widtXperpR;
-                xsFinalNegatived = rw.cx[s] - widtXperpS;
-                xsFinalPositived = rw.cx[s] + widtXperpS;
+                xrFinalNegatived = (wrapMidX(rw.cx[r],runningwater) - widtXperpR);
+                xrFinalPositived = (wrapMidX(rw.cx[r],runningwater) + widtXperpR);
+                xsFinalNegatived = (wrapMidX(rw.cx[s],runningwater) - widtXperpS);
+                xsFinalPositived = (wrapMidX(rw.cx[s],runningwater) + widtXperpS);
 
-                yrFinalNegatived = rw.cy[r] - widtYperpR;
-                yrFinalPositived = rw.cy[r] + widtYperpR;
-                ysFinalNegatived = rw.cy[s] - widtYperpS;
-                ysFinalPositived = rw.cy[s] + widtYperpS;
+                yrFinalNegatived = (wrapMidY(rw.cy[r],runningwater) - widtYperpR);
+                yrFinalPositived = (wrapMidY(rw.cy[r],runningwater) + widtYperpR);
+                ysFinalNegatived = (wrapMidY(rw.cy[s],runningwater) - widtYperpS);
+                ysFinalPositived = (wrapMidY(rw.cy[s],runningwater) + widtYperpS);
 
             }
 
@@ -4660,23 +4748,23 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     widts = widtr;
                     widtr = rw.trailWidth[r];
 
-                    widtXperpS = widtXperpR;
-                    widtYperpS = widtYperpR;
-                    widtXperpR = widtr * rw.xPerp[r];
-                    widtYperpR = widtr * rw.yPerp[r];
+                    widtXperpS = (widtXperpR);
+                    widtYperpS = (widtYperpR);
+                    widtXperpR = (widtr * rw.xPerp[r]);
+                    widtYperpR = (widtr * rw.yPerp[r]);
 
 
-                    xsFinalNegatived = xrFinalNegatived;
-                    xsFinalPositived = xrFinalPositived;
-                    xrFinalNegatived = rw.cx[r] - widtXperpR;
-                    xrFinalPositived = rw.cx[r] + widtXperpR;
+
+                    xsFinalNegatived = (xrFinalNegatived);
+                    xsFinalPositived = (xrFinalPositived);
+                    xrFinalNegatived = (wrapMidX(rw.cx[r],runningwater) - widtXperpR);
+                    xrFinalPositived = (wrapMidX(rw.cx[r],runningwater) + widtXperpR);
 
 
-                    ysFinalNegatived = yrFinalNegatived;
-                    ysFinalPositived = yrFinalPositived;
-                    yrFinalNegatived = rw.cy[r] - widtYperpR;
-                    yrFinalPositived = rw.cy[r] + widtYperpR;
-
+                    ysFinalNegatived = (yrFinalNegatived);
+                    ysFinalPositived = (yrFinalPositived);
+                    yrFinalNegatived = (wrapMidY(rw.cy[r],runningwater) - widtYperpR);
+                    yrFinalPositived = (wrapMidY(rw.cy[r],runningwater) + widtYperpR);
 
 
                     rw.trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
