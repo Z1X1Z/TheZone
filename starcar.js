@@ -3298,8 +3298,7 @@ quietestSound2.gan.gain.setValueAtTime(window.touchVolume , audioX.currentTime)
         for (var t = 0; t < bufferPortion; t++) if (inputData[t] < maxSamp) minSamp = inputData[t];
         if (isFinite(minSamp)) uniforms.minSamp.value = minSamp;
 
-            drawSpirograph=(on && spirographMODE != 0 && pitch != lastPitch //&& pitch<6000
-                )
+            drawSpirograph=(on && spirographMODE != 0 && pitch != lastPitch && pitch<audioX.sampleRate/2.-1. )
         if (drawSpirograph) makeSpirograph();
 
 
