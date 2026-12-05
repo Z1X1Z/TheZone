@@ -6297,7 +6297,7 @@ let ampBoost = (Math.pow(Math.abs(totalAMP),2.)+Math.sqrt(Math.abs(totalAMPmodif
 //tolerance+=ampBoost**ampBoost/4.
 tolerance+=((((.5*(ampBoost/.5))**((2.*ampBoost)/2.)/2.)*.5)*.5)/2.
 
-if (window.highORlow==1){
+if (window.highORlow==0){
 
 
 tolerance=
