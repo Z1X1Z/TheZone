@@ -420,7 +420,6 @@ function initialize(){
     wadLOADED=true;
 }
            function waitLittleChild(){
-            console.log( notbooted)
 if(((window.micOn||window.touchOnlyMode)&&!notbooted)||window.soundPermanentlyMuted)
            initialize();
         else
