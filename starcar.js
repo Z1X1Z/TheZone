@@ -3399,7 +3399,7 @@ quietestSound2.gan.gain.setValueAtTime(window.touchVolume , audioX.currentTime)
 
             //scene.add(line)
             let depthSpirograph = -.98;
-            if(pitch>5000) depthSpirograph=.01;
+            if(pitch>5000) depthSpirograph=-.01;
             if (drawSpirograph&&(uniforms.movieTime.value == -1 || uniforms.movieTime.value > 5.)) for (let r = 0.; r < bufferPortion; r += 1) {//spirray size supports upto r <buffersize*2
                 const txlast = tx;
                 const tylast = ty;
