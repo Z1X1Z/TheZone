@@ -4562,19 +4562,28 @@ function ibiru(poz2,AbsolutePosition,side2check,RW,xORy){
   // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
    
   
-  let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-screenRatio;
+
+  let switchingSIGN = Math.abs(yup-Math.abs(yup-(-newPoz+crossingGuard+screenRatio*8)%yup))-yup;
 //  console.log(switchingSIGN)
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)&&!trailCrossedTheBorder)
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)
+)
      {
-     
-        console.log(AbsolutePositionY+":  ABSy")
-   if(Math.abs(switchingSIGN)>yup*.4){
+             lastCrossingX = switchingSIGN;
+
+             if((Math.abs(switchingSIGN))>screenRatio*.875
+){
     trailCrossedTheBorder=true
 
-        lastCrossingX = switchingSIGN;
+              console.log(switchingSIGN+"xxxxxxxxx\nCROSSED\nCROSSED\nCROSSED\nCROSSED\nCROSSED\n")
 
 
    }
+   
+   else if      ((Math.abs(switchingSIGN))<screenRatio*.125)
+    
+             lastCrossingX = switchingSIGN;
+
+
    activatedOnce=true
    boolCrossed++
      }
@@ -4587,16 +4596,23 @@ function ibiru(poz2,AbsolutePosition,side2check,RW,xORy){
 
 
   
-  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+40)%yup))-1;
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY)&&!trailCrossedTheBorder)
+  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard-8)%2.))-1;
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY)
+)
      {
-        lastCrossingY = switchingSIGN;
-        
-   if(Math.abs(switchingSIGN)>      .4){
+
+   if(Math.abs(switchingSIGN)>  .875
+){
+            lastCrossingY = switchingSIGN;
+
     trailCrossedTheBorder=true
-              console.log("\n\n\ns\n\n\n\nd")
+              console.log(switchingSIGN+"yyyyyyyyyyyy\nCROSSED\nCROSSED\nCROSSED\nCROSSED\nCROSSED\nCROSSED\n")
 
    }
+   
+      if(Math.abs(Math.abs(switchingSIGN))<  .125)
+            lastCrossingY *= switchingSIGN;
+
    activatedOnce=true
    boolCrossed++
      }
@@ -4657,8 +4673,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
-    
-            if (loopLimit > 1) {
+
+            if (loopLimit > 4) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
                 blue1 = rw.pitchCol[r].b;
@@ -4694,6 +4710,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             let transparencyOfTrail = 1., z = -1;
             let strideTrail = 0;
 
+                    let wCY = wrapMidY(rw.cy[r],runningwater);
+                    let wCX = wrapMidX(rw.cx[r],runningwater);
             while (loopLimit > 0 && r != rw.f) {
                 if (!rw.trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
                     timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
@@ -4777,12 +4795,19 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     widtr = rw.trailWidth[r];
                     
 
+
+                    
                     widtXperpS = (widtXperpR);
                     widtYperpS = (widtYperpR);
 
-                    
                     widtXperpR = (widtr * rw.xPerp[r]);
                     widtYperpR = (widtr * rw.yPerp[r]);
+/*
+if(trailCrossedTheBorder)
+{
+                    widtYperpR =widtYperpS
+                    widtXperpR =widtXperpS
+}*/
                 
 /*
 
@@ -4799,7 +4824,9 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
 
 
                     let wCY = wrapMidY(rw.cy[r],runningwater);
-                    let wCX = wrapMidX(rw.cx[r],runningwater)
+                    let wCX = wrapMidX(rw.cx[r],runningwater);
+                
+                    
                     xsFinalNegatived = (xrFinalNegatived);
                     xsFinalPositived = (xrFinalPositived);
                     xrFinalNegatived = ((wCX) - widtXperpR);
@@ -4810,8 +4837,31 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     yrFinalNegatived = ((wCY) - widtYperpR);
                     yrFinalPositived = ((wCY) + widtYperpR);
 
+
+if(0==1&&trailCrossedTheBorder)
+{
+                  //  widtYperpR =widtYperpS
+//widtXperpR =widtXperpS
+                    xsFinalPositived = 0;
+                    xrFinalNegatived = 0;
+                    xrFinalPositived = 0;
+
+                    ysFinalNegatived = 0;
+                    ysFinalPositived = 0;
+                    yrFinalNegatived = 0;
+                    yrFinalPositived = 0;
+
+/*
+                    widtXperpS = 0;
+                    widtYperpS = 0;
+
+                    widtXperpR = 0;
+                    widtYperpR = 0;
+                  */  
+
+}
                     
-                   if(!trailCrossedTheBorder)
+                  if(!trailCrossedTheBorder)
                     { 
                         
 
@@ -4822,22 +4872,111 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
                     rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
                     }
-                }
-                else {
-                    for (var v = 0; v < 6; v++) {
+            /*
+        else 
+                    {
+
+
+
+
+                    rw.trailPositionAttribute.setXYZ(strideTrail, xsFinalNegatived, ysFinalNegatived, z)
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 1, xsFinalNegatived, ysFinalNegatived, zlast)  //1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 2, xsFinalPositived, ysFinalPositived, z) //3//side far
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 3, xsFinalPositived, ysFinalPositived, z)//3//side far//close triangle
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
+
+
+                                                     strideTrail += 6;
+
+
+
+
+                    rw.trailPositionAttribute.setXYZ(strideTrail, xsFinalNegatived, ysFinalNegatived, z)
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 1, xsFinalNegatived, ysFinalNegatived, zlast)  //1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 2, xsFinalPositived, ysFinalPositived, z) //3//side far
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 3, xsFinalPositived, ysFinalPositived, z)//3//side far//close triangle
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
+
+*/
+
+
+/*
+
+                    rw.trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 1, xrFinalNegatived, yrFinalNegatived, zlast)  //1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 2, xrFinalPositived, yrFinalPositived, z) //3//side far
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 3, xrFinalPositived, yrFinalPositived, z)//3//side far//close triangle
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 4, xrFinalNegatived, yrFinalNegatived, zlast)//1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 5, xrFinalPositived, yrFinalPositived, zlast)//4//side close
+
+
+                                                     strideTrail += 6;
+
+
+
+
+                    rw.trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 1, xrFinalNegatived, yrFinalNegatived, zlast)  //1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 2, xrFinalPositived, yrFinalPositived, z) //3//side far
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 3, xrFinalPositived, yrFinalPositived, z)//3//side far//close triangle
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 4, xrFinalNegatived, yrFinalNegatived, zlast)//1//side close
+                    rw.trailPositionAttribute.setXYZ(strideTrail + 5, xrFinalPositived, yrFinalPositived, zlast)//4//side close
+
+
+                s = r;
+                r--;
+                  if (r < 0) r += rw.trailDepth;
+                loopLimit--;
+                */
+                    
+/*
+                else 
+                    
+                    for (var v = 0; v < 24; v++) {
                         rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
                         rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
                     }
+                    
+                r--;
+                r--;
+                r--;
+                                s = r;
 
-                    rw.trailSegmentExpired[r] = true;
+                  if (r < 0) r += rw.trailDepth;
+                                          strideTrail+=6;
+                                          strideTrail+=6;
+                                          strideTrail+=6;
+
+                loopLimit--;
+                    }
+*/
                 }
+
+                
+                
+                else {
+                    for (var v = 0; v < 24; v++) {
+                        rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
+                        rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
+                    }
+                strideTrail += 6;
+                strideTrail += 6;
+                strideTrail += 6;
+          //      r--;
+
+                  //  rw.trailSegmentExpired[r] = true;
+                }
+
                 strideTrail += 6;
 
                 s = r;
                 r--;
               //  if(boolCrossed==0)
-                   if(!activatedOnce) trailCrossedTheBorder=false
-                              activatedOnce=false
+                 // if(!activatedOnce)
+                     trailCrossedTheBorder=false
+                 //   else         activatedOnce=false
 
               //  else boolCrossed--
                 if(boolCrossed<0)boolCrossed=0
