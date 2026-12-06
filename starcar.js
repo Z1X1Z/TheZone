@@ -4541,12 +4541,8 @@ let fulcrum = .8
 
 
 let trailCrossedTheBorder = false;
-let boolCrossed = 0;
-let activatedOnce = false;
 let lastCrossingX = 0.;
 let lastCrossingY = 0.;
-let edgeCloserY = (1.);//-interpolation*.25);
-let edgeCloserX = screenRatio*edgeCloserY;
 function ibiru(poz2,AbsolutePosition,side2check,RW){
         if(RW==1)
 {
@@ -4558,71 +4554,31 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
         yup = screenRatio*2;
         newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
-   //console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
-
-  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
-  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
-   
-  
   let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
- // console.log(switchingSIGN)
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)&&Math.abs(poz2)>.01)
      {
         
-    /*if(Math.abs(poz2)>screenRatio*.75)
-   {
-        //        lastCrossingX = switchingSIGN;
-
-   }
-   else*/ if(Math.abs(poz2)<edgeCloserX//&&!(Math.abs(poz2)<.1)
-   ){
     trailCrossedTheBorder=true
             lastCrossingX = switchingSIGN;
 
-              console.log("\n\n\nX\n\n\n\nd"+switchingSIGN)
-
-
-   }
-   activatedOnce=true
-   boolCrossed++
      }
 
     }
     else
-        {
-
-        newPoz=  (2-(2-newPoz%2)%2)-1.
-
-
-  
-  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
-     {
-        
-  /*     if(Math.abs(poz2)>.75)
-   {
-               // lastCrossingY = poz2;
-
-   }
-else*/ 
-   if(Math.abs(poz2)<edgeCloserY//&&!(Math.abs(poz2)<.1)
-)
     {
-                lastCrossingY = switchingSIGN;
 
+    newPoz=  (2-(2-newPoz%2)%2)-1.
+  
+      let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
+
+  if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
+     {    
+    lastCrossingY = switchingSIGN;
     trailCrossedTheBorder=true
-                  console.log("\n\n\nY\n\n\n\nd"+switchingSIGN)
-
-    }
-   
-   activatedOnce=true
-   boolCrossed++
      }
-        }
+    }
 
-     //else if(!activatedOnce)trailCrossedTheBorder=false
-    
-    return newPoz
+        return newPoz
 }
 else return poz2
 }
