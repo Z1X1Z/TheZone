@@ -4684,7 +4684,7 @@ if(rw.trailDepth>1)
                          transparencyOfTrail=254./255.;
                          transparencyOfTrailLast=transparencyOfTrail;
                      }*/
- if(timeElapsedSinceRecording<1./3./window.movementRate)
+ if(runningwater==0&&timeElapsedSinceRecording<1./3./window.movementRate)
                     {if(!window.flame)
                         {transparencyOfTrail=253./255.;
                              z =-1.;
