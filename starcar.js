@@ -4631,9 +4631,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
-            wrapMidY(rw.cy[s-1],runningwater) 
-            wrapMidX(rw.cx[s-1],runningwater) 
-            if (loopLimit > 1) {
+            if (rw.trailDepth > 1) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
                 blue1 = rw.pitchCol[r].b;
@@ -4668,8 +4666,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             let timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
             let transparencyOfTrail = 1., z = -1;
             let strideTrail = 0;
-
-            while (loopLimit >  0&& r != rw.f) {
+if(rw.trailDepth>1)
+            while (loopLimit >=  0&& r != rw.f) {
                 if (!rw.trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
                     timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
                     let zlast = z;
@@ -4678,7 +4676,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                         seg *= seg;
                     z = (-.5 + seg * .5);
                     let transparencyOfTrailLast = transparencyOfTrail;
-                    transparencyOfTrail = (1. - seg*2)*2;
+                    transparencyOfTrail = (1. - seg*2);
+                    transparencyOfTrail = transparencyOfTrail**(1.-transparencyOfTrail)
                     if (transparencyOfTrail >= 254.5 / 255.) transparencyOfTrail = 254.49 / 255.;
                     /* if (movementRate*timeElapsedSinceRecording>.5);//z=.01*(-1.+timeElapsedSinceRecording/trailSecondsLong);
                      else {
@@ -4694,6 +4693,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                         {transparencyOfTrail=254./255.;
                              z =-1.;}
                     }
+                    else                     transparencyOfTrail = transparencyOfTrail**(1.-transparencyOfTrail)
 
                     let stylus = .5;
 
@@ -4819,18 +4819,20 @@ if(!trailCrossedTheBorder)
                     }
 
 
-
+/*
               //strideTrail += 6;
 
                   r--
-                //    r--
+                
+             //     r--
+              //  
                                            if (r < 0) r += rw.trailDepth;
+                                  s = r;
 
-                         //          s = r;
-            loopLimit--;
+          //  loopLimit--;
            //  loopLimit--;
 
-
+*/
                 }
 
 }
@@ -4847,14 +4849,11 @@ rw.trailSegmentExpired[r] = true;
 
                 s = r;
                 r--;
-              //  if(boolCrossed==0)
                     trailCrossedTheBorder=false
                               activatedOnce=false
 
-              //  else boolCrossed--
-                if(boolCrossed<0)boolCrossed=0
                 if (r < 0) r += rw.trailDepth;
-                                if(trailCrossedTheBorder)s=r
+                             //   if(trailCrossedTheBorder)s=r
 
                 loopLimit--;
                 //  timeElapsedSinceRecording=     uniforms["time"].value-trailTimeOfRecording[r];
