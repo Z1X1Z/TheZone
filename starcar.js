@@ -938,10 +938,10 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
     }
              let   radius = interpolation * MR * 4. / window.pixelShaderSize;
 
-    AbsolutePositionX+=d_x*radius;
-    AbsolutePositionY+=d_y*radius;
 if (on && totalAMP > .000001) {
 
+    AbsolutePositionX+=d_x*radius;
+    AbsolutePositionY+=d_y*radius;
 
         if (uniforms.spinner.value) {
 
@@ -4556,21 +4556,27 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
         yup = screenRatio*2;
         newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
-   console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
+   //console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
 
   // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
   // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
    
   
   let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
+ // console.log(switchingSIGN)
      if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
      {
         
-   if(Math.abs(switchingSIGN)<screenRatio*.5){
+    /*if(Math.abs(poz2)>screenRatio*.75)
+   {
+        //        lastCrossingX = switchingSIGN;
+
+   }
+   else*/ if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25)){
     trailCrossedTheBorder=true
             lastCrossingX = switchingSIGN;
 
-              console.log("\n\n\ns\n\n\n\nd")
+              console.log("\n\n\nX\n\n\n\nd"+switchingSIGN)
 
 
    }
@@ -4590,16 +4596,21 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
      if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
      {
         
-   if(Math.abs(switchingSIGN)<.5){
+  /*     if(Math.abs(poz2)>.75)
+   {
+               // lastCrossingY = poz2;
+
+   }
+else*/ 
+   if(Math.abs(poz2)<1.-interpolation*.25)
     {
                 lastCrossingY = switchingSIGN;
 
     trailCrossedTheBorder=true
-                  console.log("\n\n\ns\n\n\n\nd")
+                  console.log("\n\n\nY\n\n\n\nd"+switchingSIGN)
 
     }
-
-   }
+   
    activatedOnce=true
    boolCrossed++
      }
@@ -4660,6 +4671,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
+            wrapMidY(rw.cy[s-1],runningwater) 
+            wrapMidX(rw.cx[s-1],runningwater) 
             if (loopLimit > 1) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
@@ -4843,16 +4856,16 @@ if(!trailCrossedTheBorder)
                         rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
                         rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
                     }
-              // strideTrail += 6;
-                strideTrail += 6;
+              strideTrail += 6;
+           //     strideTrail += 6;
 
-              //      r--
+                  r--
                     r--
-                                                        if (r < 0) r += rw.trailDepth;
+                                                       if (r < 0) r += rw.trailDepth;
 
-                                    s = r;
+                                   s = r;
             //    loopLimit--;
-                loopLimit--;
+              //  loopLimit--;
 
 
                 }
@@ -6619,7 +6632,7 @@ tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance
 
 */
 
-console.log(tolerance)
+//console.log(tolerance)
 
 
 
