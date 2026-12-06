@@ -4541,6 +4541,8 @@ let fulcrum = .8
 
 
 let trailCrossedTheBorder = false;
+let boolCrossed = 0;
+let activatedOnce = false;
 let lastCrossingX = 0.;
 let lastCrossingY = 0.;
 function ibiru(poz2,AbsolutePosition,side2check,RW){
@@ -4554,31 +4556,69 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
         yup = screenRatio*2;
         newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
+   //console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
+
+  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
+  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
+   
+  
   let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)&&Math.abs(poz2)>.01)
+ // console.log(switchingSIGN)
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
      {
         
+    /*if(Math.abs(poz2)>screenRatio*.75)
+   {
+        //        lastCrossingX = switchingSIGN;
+
+   }
+   else*/ if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25)){
     trailCrossedTheBorder=true
             lastCrossingX = switchingSIGN;
 
+              console.log("\n\n\nX\n\n\n\nd"+switchingSIGN)
+
+
+   }
+   activatedOnce=true
+   boolCrossed++
      }
 
     }
     else
-    {
+        {
 
-    newPoz=  (2-(2-newPoz%2)%2)-1.
+        newPoz=  (2-(2-newPoz%2)%2)-1.
+
+
   
-      let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
+  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
+     {
+        
+  /*     if(Math.abs(poz2)>.75)
+   {
+               // lastCrossingY = poz2;
 
-  if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
-     {    
-    lastCrossingY = switchingSIGN;
+   }
+else*/ 
+   if(Math.abs(poz2)<1.-interpolation*.25)
+    {
+                lastCrossingY = switchingSIGN;
+
     trailCrossedTheBorder=true
-     }
-    }
+                  console.log("\n\n\nY\n\n\n\nd"+switchingSIGN)
 
-        return newPoz
+    }
+   
+   activatedOnce=true
+   boolCrossed++
+     }
+        }
+
+     //else if(!activatedOnce)trailCrossedTheBorder=false
+    
+    return newPoz
 }
 else return poz2
 }
@@ -4631,7 +4671,9 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
-            if (rw.trailDepth > 1) {
+            wrapMidY(rw.cy[s-1],runningwater) 
+            wrapMidX(rw.cx[s-1],runningwater) 
+            if (loopLimit > 2) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
                 blue1 = rw.pitchCol[r].b;
@@ -4666,8 +4708,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             let timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
             let transparencyOfTrail = 1., z = -1;
             let strideTrail = 0;
-if(rw.trailDepth>1)
-            while (loopLimit >=  0&& r != rw.f) {
+
+            while (loopLimit > 0 && r != rw.f) {
                 if (!rw.trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
                     timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
                     let zlast = z;
@@ -4677,8 +4719,7 @@ if(rw.trailDepth>1)
                     z = (-.5 + seg * .5);
                     let transparencyOfTrailLast = transparencyOfTrail;
                     transparencyOfTrail = (1. - seg*2);
-                    transparencyOfTrail = transparencyOfTrail**(1.-transparencyOfTrail)
-                    if (transparencyOfTrail >= 254.5 / 255.) transparencyOfTrail = 254.49 / 255.;
+                    if (runningwater==0&&transparencyOfTrail >= 254.5 / 255.) transparencyOfTrail = 254.49 / 255.;
                     /* if (movementRate*timeElapsedSinceRecording>.5);//z=.01*(-1.+timeElapsedSinceRecording/trailSecondsLong);
                      else {
                          transparencyOfTrail=254./255.;
@@ -4693,7 +4734,8 @@ if(rw.trailDepth>1)
                         {transparencyOfTrail=254./255.;
                              z =-1.;}
                     }
-                    else                     transparencyOfTrail = transparencyOfTrail**(1.-transparencyOfTrail)
+                                        else transparencyOfTrail =transparencyOfTrail**((1-transparencyOfTrail**2)**.5)
+
 
                     let stylus = .5;
 
@@ -4808,31 +4850,27 @@ if(!trailCrossedTheBorder)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
 }
 
-                else //if(loopLimit>2&&rw.f-2!=f||trailDepth<4)
+                else {
+                             //       strideTrail -= 6;
 
-                    {
-
-                   
-                    for (var v = 0; v < 6; v++) {
+                    
+                    for (var v = 0; v < 12; v++) {
                         rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
                         rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
                     }
+              strideTrail += 6;
+           //     strideTrail += 6;
 
-
-/*
-              //strideTrail += 6;
-
+        
                   r--
-                
-             //     r--
-              //  
-                                           if (r < 0) r += rw.trailDepth;
-                                  s = r;
+                    r--
+                                                       if (r < 0) r += rw.trailDepth;
 
-          //  loopLimit--;
-           //  loopLimit--;
+                                   s = r;
+               loopLimit--;
+               loopLimit--;
 
-*/
+
                 }
 
 }
@@ -4849,12 +4887,13 @@ rw.trailSegmentExpired[r] = true;
 
                 s = r;
                 r--;
+              //  if(boolCrossed==0)
                     trailCrossedTheBorder=false
                               activatedOnce=false
 
+              //  else boolCrossed--
+                if(boolCrossed<0)boolCrossed=0
                 if (r < 0) r += rw.trailDepth;
-                             //   if(trailCrossedTheBorder)s=r
-
                 loopLimit--;
                 //  timeElapsedSinceRecording=     uniforms["time"].value-trailTimeOfRecording[r];
 
