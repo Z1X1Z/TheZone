@@ -1120,7 +1120,7 @@ for(let river = 0.; river<watershed.length;
     river++)
 {
     let wr = watershed[river]
-    console.log(wr)
+   // console.log(wr)
     if (wr.trailDepth <trailLength) wr.trailDepth++;
 
     wr.xPerp[wr.f] = -Math.sin(-angle + pi / 2) * volume * flatline;
@@ -1171,10 +1171,10 @@ for(let river = 0.; river<watershed.length;
         wr.trailWidth[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
     }
     
-        console.log(wr)
+   //     console.log(wr)
 }
 
-console.log("next")
+//console.log("next")
 }
 let camera, renderer;
 let harmonicPzyghtheGeometry, harmonicPzyghtheMaterial, harmonicPzyghtheMesh;
@@ -4540,9 +4540,12 @@ let fulcrum = .8
 
 
 
-let trailCrossedTheBorder = 0
-function ibiru(poz2,AbsolutePosition,side2check,RW){
-
+let trailCrossedTheBorder = false;
+let boolCrossed = 0;
+let activatedOnce = false;
+let lastCrossingX = 0.;
+let lastCrossingY = 0.;
+function ibiru(poz2,AbsolutePosition,side2check,RW,xORy){
         if(RW==1)
 {
                 let newPoz = poz2-AbsolutePosition-2.
@@ -4550,13 +4553,57 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
     if(maximumDimension==side2check)
     {
+
         yup = screenRatio*2;
         newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
-    }
-    else newPoz=  (2-(2-newPoz%2)%2)-1.
-    
+   console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*40)%yup))-3.+"newPoz-screenRatio")
 
-    if(newPoz!=crossingGuard )trailCrossedTheBorder++
+  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
+  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
+   
+  
+  let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-screenRatio;
+  console.log(switchingSIGN)
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)&&!trailCrossedTheBorder)
+     {
+     
+        console.log(AbsolutePositionY+":  ABSy")
+   if(Math.abs(switchingSIGN)>screenRatio){
+    trailCrossedTheBorder=true
+
+        lastCrossingX = switchingSIGN;
+
+
+   }
+   activatedOnce=true
+   boolCrossed++
+     }
+
+    }
+    else
+        {
+
+        newPoz=  (2-(2-newPoz%2)%2)-1.
+
+
+  
+  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+40)%yup))-1;
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
+     {
+        lastCrossingY = switchingSIGN;
+        
+   if(Math.abs(switchingSIGN)>      .5){
+    trailCrossedTheBorder=true
+              console.log("\n\n\ns\n\n\n\nd")
+
+   }
+   activatedOnce=true
+   boolCrossed++
+     }
+        }
+
+     //else if(!activatedOnce)trailCrossedTheBorder=false
+    
     return newPoz
 }
 else return poz2
@@ -4564,11 +4611,11 @@ else return poz2
 
 
     let wrapMidX = (poz,RW)=>{
-      return  ibiru(poz,AbsolutePositionX,window.innerWidth,RW)
+      return  ibiru(poz,AbsolutePositionX,window.innerWidth,RW,"x")
     }
 
 let wrapMidY = (poz,RW)=>{   
-          return ibiru(poz,AbsolutePositionY,window.innerHeight,RW)
+          return ibiru(poz,AbsolutePositionY,window.innerHeight,RW,"y")
 }
 
 
@@ -4729,26 +4776,44 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     widts = widtr;
                     widtr = rw.trailWidth[r];
                     
-                    //if(trailCrossedTheBorder!=)
 
                     widtXperpS = (widtXperpR);
                     widtYperpS = (widtYperpR);
+
+                    
                     widtXperpR = (widtr * rw.xPerp[r]);
                     widtYperpR = (widtr * rw.yPerp[r]);
+                
+/*
+
+                   if(trailCrossedTheBorder)
+                    { 
+                        widtXperpS= wrapMidY(rw.cx[r],runningwater)
+                        widtYperpS= wrapMidY(rw.cx[s-1],runningwater)
+                                        widtXperpR = wrapMidY(rw.cx[s-1],runningwater)
+                                        widtYperpR=wrapMidY(rw.cy[s-1],runningwater)
+                    }
+
+                 */
 
 
 
+                    let wCY = wrapMidY(rw.cy[r],runningwater);
+                    let wCX = wrapMidX(rw.cx[r],runningwater)
                     xsFinalNegatived = (xrFinalNegatived);
                     xsFinalPositived = (xrFinalPositived);
-                    xrFinalNegatived = (wrapMidX(rw.cx[r],runningwater) - widtXperpR);
-                    xrFinalPositived = (wrapMidX(rw.cx[r],runningwater) + widtXperpR);
-
+                    xrFinalNegatived = ((wCX) - widtXperpR);
+                    xrFinalPositived = ((wCX) + widtXperpR);
 
                     ysFinalNegatived = (yrFinalNegatived);
                     ysFinalPositived = (yrFinalPositived);
-                    yrFinalNegatived = (wrapMidY(rw.cy[r],runningwater) - widtYperpR);
-                    yrFinalPositived = (wrapMidY(rw.cy[r],runningwater) + widtYperpR);
+                    yrFinalNegatived = ((wCY) - widtYperpR);
+                    yrFinalPositived = ((wCY) + widtYperpR);
 
+                    
+                   if(!trailCrossedTheBorder)
+                    { 
+                        
 
                     rw.trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 1, xsFinalNegatived, ysFinalNegatived, zlast)  //1//side close
@@ -4756,6 +4821,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 3, xrFinalPositived, yrFinalPositived, z)//3//side far//close triangle
                     rw.trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
                     rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
+                    }
                 }
                 else {
                     for (var v = 0; v < 6; v++) {
@@ -4769,13 +4835,17 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
 
                 s = r;
                 r--;
+              //  if(boolCrossed==0)
+                   if(!activatedOnce) trailCrossedTheBorder=false
+                              activatedOnce=false
+
+              //  else boolCrossed--
+                if(boolCrossed<0)boolCrossed=0
                 if (r < 0) r += rw.trailDepth;
                 loopLimit--;
                 //  timeElapsedSinceRecording=     uniforms["time"].value-trailTimeOfRecording[r];
 
             }
-
-
 
 
             rw.trailPositionAttribute.needsUpdate = true; // required after the first render
