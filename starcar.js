@@ -4675,7 +4675,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var ysFinalPositived = 0;
             wrapMidY(rw.cy[s-1],runningwater) 
             wrapMidX(rw.cx[s-1],runningwater) 
-            if (loopLimit > 1) {
+            if (loopLimit > 0) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
                 blue1 = rw.pitchCol[r].b;
@@ -4711,7 +4711,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             let transparencyOfTrail = 1., z = -1;
             let strideTrail = 0;
 
-            while (loopLimit > 0 && r != rw.f) {
+            while (loopLimit >  0 && r != rw.f) {
                 if (!rw.trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
                     timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
                     let zlast = z;
@@ -4850,7 +4850,7 @@ if(!trailCrossedTheBorder)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
 }
 
-                else 
+                else //if(loopLimit>2&&rw.f-2!=f||trailDepth<4)
 
                     {
 
@@ -4866,10 +4866,10 @@ if(!trailCrossedTheBorder)
 
                   r--
                     r--
-                                                       if (r < 0) r += rw.trailDepth;
+                           //                            if (r < 0) r += rw.trailDepth;
 
-                                   s = r;
-             loopLimit--;
+                         //          s = r;
+            loopLimit--;
              loopLimit--;
 
 
