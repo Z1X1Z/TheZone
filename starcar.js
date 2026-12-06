@@ -4574,7 +4574,8 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
         //        lastCrossingX = switchingSIGN;
 
    }
-   else*/ if(Math.abs(poz2)<edgeCloserX){
+   else*/ if(Math.abs(poz2)<edgeCloserX//&&!(Math.abs(poz2)<.1)
+   ){
     trailCrossedTheBorder=true
             lastCrossingX = switchingSIGN;
 
@@ -4604,7 +4605,8 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
    }
 else*/ 
-   if(Math.abs(poz2)<edgeCloserY)
+   if(Math.abs(poz2)<edgeCloserY//&&!(Math.abs(poz2)<.1)
+)
     {
                 lastCrossingY = switchingSIGN;
 
@@ -4675,7 +4677,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var ysFinalPositived = 0;
             wrapMidY(rw.cy[s-1],runningwater) 
             wrapMidX(rw.cx[s-1],runningwater) 
-            if (loopLimit > 0) {
+            if (loopLimit > 1) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
                 blue1 = rw.pitchCol[r].b;
@@ -4711,7 +4713,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             let transparencyOfTrail = 1., z = -1;
             let strideTrail = 0;
 
-            while (loopLimit >  0 && r != rw.f) {
+            while (loopLimit >  0&& r != rw.f) {
                 if (!rw.trailSegmentExpired[r] && timeElapsedSinceRecording <= trailSecondsLong) {
                     timeElapsedSinceRecording = uniforms["time"].value - rw.trailTimeOfRecording[r];
                     let zlast = z;
@@ -4720,7 +4722,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                         seg *= seg;
                     z = (-.5 + seg * .5);
                     let transparencyOfTrailLast = transparencyOfTrail;
-                    transparencyOfTrail = (1. - seg);
+                    transparencyOfTrail = (1. - seg*2)*2;
                     if (transparencyOfTrail >= 254.5 / 255.) transparencyOfTrail = 254.49 / 255.;
                     /* if (movementRate*timeElapsedSinceRecording>.5);//z=.01*(-1.+timeElapsedSinceRecording/trailSecondsLong);
                      else {
@@ -4865,12 +4867,12 @@ if(!trailCrossedTheBorder)
               //strideTrail += 6;
 
                   r--
-                    r--
-                           //                            if (r < 0) r += rw.trailDepth;
+                //    r--
+                                           if (r < 0) r += rw.trailDepth;
 
                          //          s = r;
             loopLimit--;
-             loopLimit--;
+           //  loopLimit--;
 
 
                 }
@@ -4896,6 +4898,8 @@ rw.trailSegmentExpired[r] = true;
               //  else boolCrossed--
                 if(boolCrossed<0)boolCrossed=0
                 if (r < 0) r += rw.trailDepth;
+                                if(trailCrossedTheBorder)s=r
+
                 loopLimit--;
                 //  timeElapsedSinceRecording=     uniforms["time"].value-trailTimeOfRecording[r];
 
