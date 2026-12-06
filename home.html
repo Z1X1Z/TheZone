@@ -701,6 +701,111 @@ Manny</a> is a seven eyed lamb with seven horns.
 
 For musicXML scores visit<a href = "https://hymnary.org/browse/popular/tunes"> hymnary.org</a> 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>
+<div id = "iaue" style=" text-align: center;transform-origin: 50% 50%">
+<div id = "I2">i</div><div id = "SE"><div  id = "E">e<div id="dot" style = "display:inline-block;">.</div></div><div id = "S">s</div></div><div  id = "U">u</div><div  id = "A">a</div><div id = "I" style="display: inline-block;">i</div>
+</div>
+</h1>
+      
+
+<script>
+    let lastFlip = -1.
+    let totalRotation = .5;
+    let cycles = 0;
+    let phase = -1
+    let justReversed = false;
+      function solveout(){
+ var criticalValues = Math.abs((.5-Math.abs(1.-((totalRotation+90)%360)*2/360))*2);
+      
+ totalRotation+=1.*(criticalValues**.5+criticalValues*criticalValues)*phase
+                       //               totalRotation=(totalRotation+360)%360
+            let rotationMODDED = totalRotation
+            totalRotation=(totalRotation+360)%360
+
+    //console.log(totalRotation)
+        if (!justReversed&&Math.sign(lastFlip)==Math.sign(rotationMODDED-180)&&Math.abs(rotationMODDED-90)>90)
+        {
+
+            lastFlip = totalRotation
+            cycles++
+            justReversed=true}
+        else                 justReversed=false
+
+
+
+        if(cycles!=0)
+                {
+                phase = - phase
+                cycles=0
+               }
+            
+       var rotationString =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate(-"+String(totalRotation)+"deg)"
+       var rotationString4 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(totalRotation*3)+"deg)"
+       var rotationString2 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(totalRotation)+"deg)"
+       var rotationString3 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
+       var rotationStringDOT =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(totalRotation+180)+"deg)"
+       var rotationString5 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
+        //totalRotation/=360
+
+     document.getElementById("iaue").setAttribute("style",
+     
+ "margin-left:10%;margin-right:15%;width:75%;display:flex;color:aquamarine;font-size:"+String(window.innerWidth/9.)+"px;text-align: center;transform-origin: 50% 50%;transform:rotate(-"+String(totalRotation)+"deg)"      )        
+     document.getElementById("SE").setAttribute("style",rotationString2)        
+     document.getElementById("I").setAttribute("style",rotationString)        
+     document.getElementById("A").setAttribute("style",rotationString4)        
+     document.getElementById("U").setAttribute("style",rotationString)        
+      document.getElementById("E").setAttribute("style",rotationString3)      
+      document.getElementById("S").setAttribute("style",rotationString5)      
+           document.getElementById("I2").setAttribute("style",rotationString)        
+  
+     document.getElementById("dot").setAttribute("style",rotationStringDOT)        
+    setTimeout(solveout,10)
+
+    }
+   solveout();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <h2>
     <div id="weeks" class="weeks"></div>
     </h2>
