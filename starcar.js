@@ -4562,7 +4562,7 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
   // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
    
   
-  let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-screenRatio;
+  let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
      if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
      {
         
@@ -4586,7 +4586,7 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
 
   
-  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+1*4)%2))-1;
+  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
      if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
      {
         
@@ -4595,8 +4595,9 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
                 lastCrossingY = switchingSIGN;
 
     trailCrossedTheBorder=true
+                  console.log("\n\n\ns\n\n\n\nd")
+
     }
-              console.log("\n\n\ns\n\n\n\nd")
 
    }
    activatedOnce=true
@@ -4659,7 +4660,6 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
-    
             if (loopLimit > 1) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
@@ -4834,17 +4834,39 @@ if(!trailCrossedTheBorder)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 4, xsFinalNegatived, ysFinalNegatived, zlast)//1//side close
                     rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
 }
-                }
+
                 else {
-                    for (var v = 0; v < 6; v++) {
+                             //       strideTrail -= 6;
+
+                    
+                    for (var v = 0; v < 12; v++) {
                         rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
                         rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
                     }
+              // strideTrail += 6;
                 strideTrail += 6;
 
-                    
-                    rw.trailSegmentExpired[r] = true;
+              //      r--
+                    r--
+                                                        if (r < 0) r += rw.trailDepth;
+
+                                    s = r;
+            //    loopLimit--;
+                loopLimit--;
+
+
                 }
+
+}
+else {
+for (var v = 0; v < 6; v++) {
+rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
+rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
+}
+
+
+rw.trailSegmentExpired[r] = true;
+}
                 strideTrail += 6;
 
                 s = r;
