@@ -4556,19 +4556,19 @@ function ibiru(poz2,AbsolutePosition,side2check,RW,xORy){
 
         yup = screenRatio*2;
         newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
-   console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*40)%yup))-3.+"newPoz-screenRatio")
+ //  console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*40)%yup))-3.+"newPoz-screenRatio")
 
   // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
   // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
    
   
   let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-screenRatio;
-  console.log(switchingSIGN)
+//  console.log(switchingSIGN)
      if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)&&!trailCrossedTheBorder)
      {
      
         console.log(AbsolutePositionY+":  ABSy")
-   if(Math.abs(switchingSIGN)>screenRatio){
+   if(Math.abs(switchingSIGN)>yup*.4){
     trailCrossedTheBorder=true
 
         lastCrossingX = switchingSIGN;
@@ -4588,11 +4588,11 @@ function ibiru(poz2,AbsolutePosition,side2check,RW,xORy){
 
   
   let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+40)%yup))-1;
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY)&&!trailCrossedTheBorder)
      {
         lastCrossingY = switchingSIGN;
         
-   if(Math.abs(switchingSIGN)>      .5){
+   if(Math.abs(switchingSIGN)>      .4){
     trailCrossedTheBorder=true
               console.log("\n\n\ns\n\n\n\nd")
 
