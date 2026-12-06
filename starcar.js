@@ -4572,11 +4572,11 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
         //        lastCrossingX = switchingSIGN;
 
    }
-   else*/ if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25)){
+   else*/ //if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25))
+   {
     trailCrossedTheBorder=true
             lastCrossingX = switchingSIGN;
 
-              console.log("\n\n\nX\n\n\n\nd"+switchingSIGN)
 
 
    }
@@ -4602,12 +4602,11 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
    }
 else*/ 
-   if(Math.abs(poz2)<1.-interpolation*.25)
+  // if(Math.abs(poz2)<1.-interpolation*.25)
     {
                 lastCrossingY = switchingSIGN;
 
     trailCrossedTheBorder=true
-                  console.log("\n\n\nY\n\n\n\nd"+switchingSIGN)
 
     }
    
