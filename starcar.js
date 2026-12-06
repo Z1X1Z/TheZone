@@ -4545,6 +4545,8 @@ let boolCrossed = 0;
 let activatedOnce = false;
 let lastCrossingX = 0.;
 let lastCrossingY = 0.;
+let edgeCloserY = (1.);//-interpolation*.25);
+let edgeCloserX = screenRatio*edgeCloserY;
 function ibiru(poz2,AbsolutePosition,side2check,RW){
         if(RW==1)
 {
@@ -4572,7 +4574,7 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
         //        lastCrossingX = switchingSIGN;
 
    }
-   else*/ if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25)){
+   else*/ if(Math.abs(poz2)<edgeCloserX){
     trailCrossedTheBorder=true
             lastCrossingX = switchingSIGN;
 
@@ -4602,7 +4604,7 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
    }
 else*/ 
-   if(Math.abs(poz2)<1.-interpolation*.25)
+   if(Math.abs(poz2)<edgeCloserY)
     {
                 lastCrossingY = switchingSIGN;
 
@@ -4848,24 +4850,27 @@ if(!trailCrossedTheBorder)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 5, xsFinalPositived, ysFinalPositived, zlast)//4//side close
 }
 
-                else {
-                             //       strideTrail -= 6;
+                else 
 
-                    
-                    for (var v = 0; v < 12; v++) {
+                    {
+
+                   
+                    for (var v = 0; v < 6; v++) {
                         rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
                         rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
                     }
-              strideTrail += 6;
-           //     strideTrail += 6;
+
+
+
+              //strideTrail += 6;
 
                   r--
                     r--
                                                        if (r < 0) r += rw.trailDepth;
 
                                    s = r;
-            //    loopLimit--;
-              //  loopLimit--;
+             loopLimit--;
+             loopLimit--;
 
 
                 }
