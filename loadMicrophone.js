@@ -102,13 +102,13 @@ window.addEventListener("beforeunload", shutdown, false);
       });
     }
 
-
 var accelerometerX=0
 var accelerometerY=0
 var accelerometerZ=0
 var acl = null
     function fallbackAUDIO()     /* use the stream */
     {
+/*
 
               DeviceOrientationEvent.requestPermission(true)
 .then(()=>{
@@ -127,7 +127,7 @@ acl.start();
 })
 });
 
-
+*/
 
 
 if(!window.soundPermanentlyMuted&&window.notbooted){audioX=new AudioContext()
