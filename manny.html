@@ -5677,6 +5677,13 @@ hyperCore+=.5;
 }
 */
 
+
+if(lengthP<2./3.)///&&lengthP>1./3.)
+hyperCore-=log2*gr;
+else hyperCore-=log2*(gr-1.);
+
+
+
 if(clvrVariant4!=0.&&(lengthP<SEVEYEStartAdj||!seventhOUTside)&&((seventhEYE!=1.&&seventhEYE!=2.)||lengthP>twoThirds)
     &&squeezeN==1.
     )
@@ -5687,6 +5694,7 @@ if(clvrVariant4!=0.&&(lengthP<SEVEYEStartAdj||!seventhOUTside)&&((seventhEYE!=1.
     hyperCore-=(lpcc*variant4Correction-1.);
 else
     hyperCore-=(lfcCenterCored*variant4Correction-1.);
+    
 }
 //else s*=0.;
 
@@ -5919,10 +5927,33 @@ else s=spin2(s,PI);
 
 //if(mod(counter,2.)==1.&&colorCombo==0)s =abs(s);//supposed to make clover brighter and nothing else?;
 float superUpcorer = 0.;//before or after flop?
-if(feedTheLamb){superUpcorer =
-    -1.+1./((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
-,1./6.)-.5/6.))*petalNumber*6.*2.)+ length(s)/log2*petalNumber/6./2.;
-;
+float spokeRevealer=1.;
+if(feedTheLamb){
+ spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
+,1./6.)-.5/6.))*petalNumber*6.*2.);
+if(zoom>tinsel_limit)spokeRevealer=1.;
+
+
+superUpcorer=
+    -1.+1./(spokeRevealer)+ length(s)/log2*petalNumber/6./2.;
+
+if(spokeRevealer<1.5){
+superUpcorer*=spokeRevealer;
+hyperCoreBoosted-=.06125;//length(s);//superUpcorer;//
+hyperCoreOUTPUT-=.06125;
+}
+
+dstnce = length(s);
+
+float reduction = 1.;
+if(dstnce>2./3.) reduction = (gr*gr)-1.;//1.5;//
+else
+if(dstnce>1./3.)reduction=-(leaf*leaf)/leaf;
+else reduction = (sqrt2*sqrt2)/sqrt2;
+
+if(dstnce>2./3.&&dstnce<reduction)
+spokeRevealer/=reduction;
+
 
 hyperCoreBoosted-=superUpcorer;
 hyperCoreOUTPUT-=superUpcorer;
@@ -6291,7 +6322,7 @@ if(Spoker){
    // if(morph==0.)
     {
         if(//!wheel
-            sqrt(dstnce)*dstnce<=hyperCoreBoosted)//||(wheel&&1.<=hyperCoreBoosted))
+            (sqrt(dstnce)*dstnce)*spokeRevealer<=hyperCoreBoosted)//||(wheel&&1.<=hyperCoreBoosted))
                          {
 
                              /*
@@ -6361,13 +6392,13 @@ if(spokeloverON)
 {
       float dstnceSquaredRooted=dstnce*dstnce*sqrt(dstnce) ;
 float powerOfSpokeCore =spoke_factorLarge*dstnceSquaredRooted;//*lfcCenterCored/dstnce;// uncertain value,takes large range, highly responsive on spokes PI*PI/gr*-leaf has nice outer main spokes
-
+powerOfSpokeCore=sqrt(powerOfSpokeCore);
 
         float       spokeloverCoreShiftUp  =   pow(abs(downSpoke),powerOfSpokeCore);//  spokedU;//spokedU;// 
      float spokeloverCoreShiftDown= pow(upSpoke,powerOfSpokeCore);//spokedD;//  
 
 
-if(counter+dstnceSquaredRooted//+dstnceSquaredAndRooted//sqrt(sqrt(dstnce)*dstnce)*dstnce
+if((counter+dstnceSquaredRooted)*spokeRevealer//+dstnceSquaredAndRooted//sqrt(sqrt(dstnce)*dstnce)*dstnce
    <hyperCoreBoosted
    &&!isinf(spokeloverCoreShiftUp)
  ){
