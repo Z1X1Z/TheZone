@@ -1064,31 +1064,6 @@ var c = document.body;//document.getElementById("container")
                                  
                                  
 
-var accelerometerX=0
-var accelerometerY=0
-var accelerometerZ=0
-var acl = null
-
-try{
-        DeviceOrientationEvent.requestPermission(true)
-
- acl = new Accelerometer({ frequency: 60 });
-acl.addEventListener("reading", () => {
-    accelerometerX=acl.x
-    accelerometerY=acl.y
-        accelerometerZ=acl.z
-    uniforms.coords.value.x+=accelerometerX*zoom
-    uniforms.coords.value.y+=accelerometerY*zoom
-         //   zoom*=acl.z
-
-    
-});
-
-
-acl.start();
-}
-catch{console.log("no accelerometer")}
-
 
 
                                 var pressure = 1.;
