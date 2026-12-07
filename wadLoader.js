@@ -1060,14 +1060,14 @@ ch()
                           window.frequencySpecified=0.;                    
                                              
                                              let cycle=0;
-let c = document.body;//document.getElementById("container")
+var c = document.body;//document.getElementById("container")
                                  
                                  
 
-let accelerometerX=0
-let accelerometerY=0
-let accelerometerZ=0
-
+var accelerometerX=0
+var accelerometerY=0
+var accelerometerZ=0
+var acl = null
 try{
 const acl = new Accelerometer({ frequency: 60 });
 acl.addEventListener("reading", () => {
