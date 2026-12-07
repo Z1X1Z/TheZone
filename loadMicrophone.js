@@ -104,6 +104,9 @@ window.addEventListener("beforeunload", shutdown, false);
     function fallbackAUDIO()     /* use the stream */
     {
 
+              DeviceOrientationEvent.requestPermission(true)
+
+
 if(!window.soundPermanentlyMuted&&window.notbooted){audioX=new AudioContext()
   window.notbooted=false;
 
