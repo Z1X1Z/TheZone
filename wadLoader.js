@@ -1070,7 +1070,8 @@ var accelerometerZ=0
 var acl = null
 
 try{
-    DeviceOrientationEvent.requestPermission(absolute)
+        DeviceOrientationEvent.requestPermission(true)
+
  acl = new Accelerometer({ frequency: 60 });
 acl.addEventListener("reading", () => {
     accelerometerX=acl.x
