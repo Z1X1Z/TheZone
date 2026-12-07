@@ -3416,17 +3416,12 @@ sevMargin/=8./SEVEYEPush;
 float lengthP = length(p);
 
     
-      float tinsel_limit = (sqrt(zoom)-zoom*zoom)*2.*lfc;
-          // if(blitz)tinsel_limit=(tinsel_limit-zoom*zoom);
+      float outer_tinsel_limit = -(sqrt(abs(zoom))-zoom*zoom+pow(zoom,zoom)+zoom)*lfc*2.;//*(lfc+1./zoom);
 
-     //if(SEVEYEStartAdj>lengthP)tinsel_limit/=lfc;
-    // else tinsel_limit*=(lfc);
-     /*
-     if(lengthP<SEVEYEStartAdj)
-     tinsel_limit*=lfc/zoom;
-     else tinsel_limit*=(lfc);
-     */
- //   if(zoom<tinsel_limit)p*=0.;
+       float tinsel_limit=(sqrt(abs(zoom))-zoom*zoom)*2.*(lfc);
+     
+
+       
  float reframe =   1.;
  float reFrameSign = 0.;
 if(blitz){
@@ -3441,14 +3436,25 @@ if(blitz){
  
 }
 }
-
-
  float zoomB = zoom;
  float lfcB = lfc;
  float lengthB = lengthP;
 float lengthABSOLUTE = lengthP;
 vec2 pABSOLUTE = p;
    float interSection = pow(2.,8.);
+
+bool inJesusJets = false;
+if(
+abs(pABSOLUTE.y)>=27./logStabilizationConstant&&
+abs(pABSOLUTE.x)>=27.&&
+abs(pABSOLUTE.y/2.)>=27./logStabilizationConstant&&
+abs(pABSOLUTE.x/2.)>=27.
+&&abs(constellationCoord.y)>=27./logStabilizationConstant
+&&abs(constellationCoord.x)>=27.
+&&lengthB<interSection
+)inJesusJets=true;
+
+
 
  if(lengthP>interSection/1.5);
   else  if(abs(p.y)>27./logStabilizationConstant&&!(abs(p.x)>27.&&abs(p.x)>27.))
@@ -3487,7 +3493,9 @@ lengthB=lengthP;
     lfc=length(coordsB);
     lfcB=lfc;
 
-if(lengthP>81.&&lengthP<interSection)
+if(///lengthP>81.
+inJesusJets
+&&lengthP<interSection)
 {
     coordsB/=3.*3.*3.;
     hyperCore -= (3.*3.*3.*3.)/(lfc-3.*3.*3.*l3);
@@ -3848,13 +3856,28 @@ c = length(s);
   if(lengthP>SEVEYEStartAdj)
   {
     hyperCore-=.25/pow(sqrt(zoomB),zoomB*zoomB)+zoomB*zoomB/(lfc*lfc)
-  +zoomB+.125/(1.-1./(SEVEYEStartAdj-lfc));
+  +zoomB+.125/(1.-1./(SEVEYEStartAdj-lfc))
+  ;
   float edgeBoost = 0.;
   if(lengthP>SEVEYEStartAdj)edgeBoost=1./(lfc-SEVEYEStartAdj);
   if(zoomB<.25)edgeBoost*=sqrt(zoomB*4.);
+ edgeBoost/=lfc-SEVEYEStartAdj;
   hyperCore-=edgeBoost;
-//hyperCore+=.25;
-    if(lengthP<81.) hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)-1./3.;
+  hyperCore+=zoom;
+
+
+
+
+// if(zoom<sqrt(lfc))
+ // hyperCore+=sqrt(sqrt(lfc)-sqrt(SEVEYEStartAdj));
+ // else  hyperCore+=sqrt(lfc-SEVEYEStartAdj);
+
+
+
+
+ 
+  // if(lengthP<81.)
+  if(inJesusJets)  hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)-1./3.;//should probably be lengthB
       if(abs(lfc)-zoomB<1.)hyperCore-=lfc/(lfc-zoomB);
   }
 
@@ -4073,7 +4096,7 @@ bool spokeloverON=zoomB/lfc<2./3.;//could be 1.5, could be 2/3, one is a comprom
 
 
 hyperCore*=4./3./(1./l3+(1.-1./l3)/1.75);//engage overstable core if dancing log terms based on logStabilizationConstant may or may not be accurate
-  if(tinsel_limit>=zoomB||(    SEVEYEStartAdj<lfc&&lfc<81.))  hyperCore+=.5/-log(zoomB/lfc//*coresIn
+  if(zoom>tinsel_limit||(    SEVEYEStartAdj<lfc&&inJesusJets))  hyperCore+=.5/-log(zoomB/lfc//*coresIn
   );//right for keeping central outer clover same size
   
 float howToBoost = wingsOfRighteousness;
@@ -4137,7 +4160,8 @@ float spoke_factorLarge =spoke_factor*grPlusOneOverLeaf;
     {
       hyperCore+=SEVEYEpow/sqrt(lfc-1.);
 
-if(lfc>81.)hyperCore-=log2;
+if(inJesusJets//lfc>81.
+)hyperCore-=log2;
  //hyperCore-=1./3.;
   
 
@@ -4298,12 +4322,14 @@ bubble=dstnce;
    
 float spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
 ,1./6.)-.5/6.))*petalNumber*6.*2.);
-if(zoom>tinsel_limit)spokeRevealer=1.;
+float spokeRevealerbuffer = spokeRevealer;
+if((outer_tinsel_limit>zoom))spokeRevealer=1.;
+if((tinsel_limit>zoom)&&(lengthB<2.||inJesusJets||lengthB>interSection))spokeRevealer=spokeRevealerbuffer;
+else if(outer_tinsel_limit<zoom&&lengthB>2.)spokeRevealer=1.;
 
 
 float superUpcorer=
     -1.+1./(spokeRevealer)+ length(s)/log2*petalNumber/6./2.;
-
 if(spokeRevealer<1.5){
 superUpcorer*=spokeRevealer;
 hyperCoreBoosted-=.06125;//length(s);//superUpcorer;//
@@ -4313,12 +4339,16 @@ hyperCoreOUTPUT-=.06125;
 dstnce = length(s);
 
 float reduction = 1.;
-if(dstnce>2./3.) reduction = (gr*gr)-1.;//1.5;//
+
+if(dstnce>1.) reduction = sqrt((1./gr)*(((gr-1.)*(1./gr))*(gr-1.)));
+
+else
+if(dstnce>2./3.) reduction = ((gr-1.)*(((1./gr)*(gr-1.))*(1./gr)))-1.;//1.5;//
 else
 if(dstnce>1./3.)reduction=-(leaf*leaf)/leaf;
 else reduction = .5/(.5*sqrt2+.5)+1.;
 
-if(dstnce>2./3.&&dstnce<reduction)
+if(dstnce>2./3.&&dstnce<reduction&&lengthB<SEVEYEStartAdj)
 spokeRevealer/=reduction;
 
 
