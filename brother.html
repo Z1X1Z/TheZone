@@ -3514,7 +3514,7 @@ if(lengthP>interSection)
     pollen=false;
   if(!wheel)  hyperCore-=log2;
  // else hyperCore+=log2/2.;
-                        //                        hyperCore-=log2*1.5;
+                    hyperCore+=log2*2.;
 
 lengthP*=interSection*2.;
 p*=interSection*2.;
@@ -3741,7 +3741,7 @@ vec2 s=p;
 float c = length(s);
 
 bool inOpenEye =
-(
+(zoom==zoom&&
     (((0.!=length(s)&&lengthP!=0.)&&(0.!=lengthP&&length(s)!=0.))
 &&((lfc*lfc)/sqrt(zoom)>2.&&(PI==PI||!(eConstant*.5!=2.*eConstant))))
 &&((-leaf==-leaf&&(1./leaf==-0.||gr/sqrt2!=sqrt2*(gr-1.)))));
@@ -4215,7 +4215,7 @@ float spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
 if(zoom>tinsel_limit)spokeRevealer=1.;
 float superUpcorer=
     -1.+1./(spokeRevealer)+ length(s)/log2*petalNumber/6./2.;
-    
+//   if( lengthB>SEVEYEStartAdj)spokeRevealer = 1.;
 //if(length(s)>1.5||spokeRevealer>1.)
 //spokeRevealer=1.;
 
@@ -4227,12 +4227,13 @@ float superUpcorer=
 //superUpcorer=pow(superUpcorer,1.+superUpcorer);
 
 
-if(spokeRevealer<twoThirds){
-
+if(spokeRevealer<1.5){
+//s*=0.;
 superUpcorer*=spokeRevealer;
-hyperCoreBoosted-=superUpcorer;
-hyperCoreOUTPUT-=superUpcorer;
+hyperCoreBoosted-=.06125;//length(s);//superUpcorer;//
+//hyperCoreOUTPUT-=.5;
 }
+
 //spokeRevealer=1.;
 //spokeRevealer*=length(s);
 hyperCoreBoosted-=superUpcorer;
@@ -4414,9 +4415,9 @@ s.y=syb;
 ;
                              s/=spoke_factorLarge;//engage ; s/=2.+'superspokes'
 
-                       hyperCoreOUTPUT-=downSpoke*twoThirds;
+                       hyperCoreOUTPUT-=downSpoke;
 
-                         hyperCoreBoosted-=downSpoke*twoThirds;
+                         hyperCoreBoosted-=downSpoke;
 
                          }
                          
@@ -4435,12 +4436,12 @@ daisifier=1.;
 
       float dstnceSquaredRooted=dstnce*dstnce*sqrt(dstnce) ;
 float powerOfSpokeCore =spoke_factorLarge*dstnceSquaredRooted;//*lfcCenterCored/dstnce;// uncertain value,takes large range, highly responsive on spokes PI*PI/gr*-leaf has nice outer main spokes
-
+powerOfSpokeCore=powerOfSpokeCore*powerOfSpokeCore-sqrt(powerOfSpokeCore);
 
         float       spokeloverCoreShiftUp  =   pow(abs(downSpoke),powerOfSpokeCore);//  spokedU;//spokedU;// 
      float spokeloverCoreShiftDown= pow(upSpoke,powerOfSpokeCore);//spokedD;//  
 
-if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted// &&!isinf(spokeloverCoreShiftUp)
+if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted &&!isinf(spokeloverCoreShiftUp)
  ){
      if (inMainSpoke)
          s=spin2(s,-distributorFACTORlove);
@@ -4451,7 +4452,7 @@ if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted// &&!isinf(spok
 
      }
 
-else if(!isinf(spokeloverCoreShiftDown))
+else// if(!isinf(spokeloverCoreShiftDown))
 {
            daisifier+=1.;
 
