@@ -5527,6 +5527,8 @@ function constellationCoordFind() {//needs to be tuned for ngenesis
   //  console.log( uniforms.coords.value)
     uniforms.constellationCoord.value = new THREE.Vector2(-uniforms.coords.value.x - uniforms.constellationCoord.value.x, -nGenesisModulodY - uniforms.constellationCoord.value.y);
     //     console.log(uniforms.constellationCoord.value)                                      
+     uniforms.constellationCoord.value.x/=zoom;
+     uniforms.constellationCoord.value.y/=zoom;
 
     /*
     if(uniforms.coords.value.y<-.5)
