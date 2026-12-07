@@ -1063,6 +1063,31 @@ ch()
 let c = document.body;//document.getElementById("container")
                                  
                                  
+
+let accelerometerX=0
+let accelerometerY=0
+let accelerometerZ=0
+
+try{
+const acl = new Accelerometer({ frequency: 60 });
+acl.addEventListener("reading", () => {
+    accelerometerX=acl.x
+    accelerometerY=acl.y
+        accelerometerZ=acl.z
+    uniforms.coords.value.x+=accelerometerX*zoom
+    uniforms.coords.value.y+=accelerometerY*zoom
+            zoom+=acl.z*zoom
+
+    
+});
+
+
+acl.start();
+}
+catch{console.log("no accelerometer")}
+
+
+
                                 var pressure = 1.;
     function getPressure(event){
         if (event.pressure === 0) pressure=1;
