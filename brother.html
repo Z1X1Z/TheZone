@@ -4189,6 +4189,9 @@ askyou*
 
 
     ))/(PI);
+
+
+    bool isInsideOfSpoke = false;
                                            vec2 sBuffer = s;
 float petalNumber=6.;
  for (float counter=0.;counter<40.;counter++)if(dstnce<delimiter){
@@ -4207,16 +4210,32 @@ bubble=dstnce;
  s*=-1.;
    }
    lastS = s;//before or after flop?
-
+float spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
+,1./6.)-.5/6.))*petalNumber*6.*2.);
 float superUpcorer=
-    -1.+1./((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
-,1./6.)-.5/6.))*petalNumber*6.*2.)+ length(s)/log2*petalNumber/6./2.;
+    -1.+1./(spokeRevealer)+ length(s)/log2*petalNumber/6./2.;
+    
+//if(length(s)>1.5||spokeRevealer>1.)
+//spokeRevealer=1.;
+
+//isInsideOfSpoke=false;
+   // superUpcorer=pow(superUpcorer,-spokeRevealer);
+   // superUpcorer*=superUpcorer;
+        //    superUpcorer-=1.;
+
+//superUpcorer=pow(superUpcorer,1.+superUpcorer);
 
 
+if(spokeRevealer<2./3.){
+
+superUpcorer*=spokeRevealer;
 hyperCoreBoosted-=superUpcorer;
 hyperCoreOUTPUT-=superUpcorer;
-
-
+}
+//spokeRevealer=1.;
+//spokeRevealer*=length(s);
+hyperCoreBoosted-=superUpcorer;
+hyperCoreOUTPUT-=superUpcorer;
 
 
 
@@ -4358,8 +4377,17 @@ dstnce = length(s);
 s.y=syb;
 *///split in two like an orange
   s.x=log(abs(s.x))/log(base);
+
+
+
  if(counter == 0.) s=spin2(s,veriation);
  if(counter == 0. ) s=spin2(s,you);
+
+
+
+
+
+
 
 /*if(counter == 0.) s=spin2(s,(
     
@@ -4376,18 +4404,18 @@ s.y=syb;
            s-=m;
    dstnce = length(s);
         if(
-            sqrt(dstnce)*dstnce<=hyperCoreBoosted)
+           ( sqrt(dstnce)*dstnce)*spokeRevealer<=hyperCoreBoosted)
                          {
 
                             if(counter==0.)inMainSpoke=true;//this actually seems to be the not spoke part of spoker so boolean should be reversed to be accurate
              
   if (inMainSpoke) s=spin2(s,distributorFACTOR);
-
+;
                              s/=spoke_factorLarge;//engage ; s/=2.+'superspokes'
 
-                       hyperCoreOUTPUT-=downSpoke;
+                       hyperCoreOUTPUT-=downSpoke*twoThirds;
 
-                         hyperCoreBoosted-=downSpoke;
+                         hyperCoreBoosted-=downSpoke*twoThirds;
 
                          }
                          
@@ -4411,7 +4439,7 @@ float powerOfSpokeCore =spoke_factorLarge*dstnceSquaredRooted;//*lfcCenterCored/
         float       spokeloverCoreShiftUp  =   pow(abs(downSpoke),powerOfSpokeCore);//  spokedU;//spokedU;// 
      float spokeloverCoreShiftDown= pow(upSpoke,powerOfSpokeCore);//spokedD;//  
 
-if(counter+dstnceSquaredRooted <hyperCoreBoosted &&!isinf(spokeloverCoreShiftUp)
+if(counter+dstnceSquaredRooted*spokeRevealer <hyperCoreBoosted &&!isinf(spokeloverCoreShiftUp)
  ){
      if (inMainSpoke)
          s=spin2(s,-distributorFACTORlove);
@@ -4521,8 +4549,6 @@ if(dstnce<CORE_DELIMITER
 
                           s=(s/s)*s;
 */
-
-
 
 
 if(length(p)>1./3.){
