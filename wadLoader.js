@@ -1076,7 +1076,7 @@ acl.addEventListener("reading", () => {
         accelerometerZ=acl.z
     uniforms.coords.value.x+=accelerometerX*zoom
     uniforms.coords.value.y+=accelerometerY*zoom
-            zoom+=acl.z*zoom
+            zoom*=acl.z
 
     
 });
