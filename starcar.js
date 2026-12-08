@@ -51,6 +51,7 @@ function waitForMic() {//this is a lurker. it waits for the three.js loader to r
 
 renderer.setAnimationLoop(null)     
     started = true;
+   if( typeof THREE == "object")
 b();
         // animate()
     }
