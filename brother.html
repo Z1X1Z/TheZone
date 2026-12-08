@@ -4333,14 +4333,6 @@ else if(outer_tinsel_limit<=zoom&&lengthB>2.)spokeRevealer=spokeRevealerbuffer;
     else  spokeRevealer=spokeRevealerbuffer;
 
 
-
-    /*
-    if((outer_tinsel_limit>zoom))spokeRevealer=1.;
-if((tinsel_limit>zoom)&&(lengthB<2.||inJesusJets||lengthB>interSection))spokeRevealer=spokeRevealerbuffer;
-else if(outer_tinsel_limit<zoom&&lengthB>2.)spokeRevealer=spokeRevealerbuffer;
-    else spokeRevealer=spokeRevealerbuffer;
-
-*/
 float superUpcorer=
     -1.+1./(spokeRevealer)+ length(s)/log2*petalNumber/6./2.;
 if(spokeRevealer<1.5){
@@ -4583,7 +4575,7 @@ if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted &&!isinf(spokel
 
      }
 
-else if((!isinf(spokeloverCoreShiftDown)||lengthB<2.))
+else// if((!isinf(spokeloverCoreShiftDown)||lengthB<2.))
 {
            daisifier+=1.;
 

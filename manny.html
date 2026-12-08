@@ -4600,7 +4600,7 @@ if(clvrVariant4!=0.&&seventhOUTside)
     
       float outer_tinsel_limit = -(sqrt(abs(zoom))-zoom*zoom+pow(zoom,zoom)+zoom)*lfc*2.;//*(lfc+1./zoom);
 
-       float tinsel_limit=(sqrt(abs(zoom))-zoom*zoom)*2.*(lfc);
+       float tinsel_limit=(sqrt(abs(zoom))-zoom*zoom)/2.*(lfc);
      
 
 sevMargin*=SEVEYEStart/2.;
@@ -5196,7 +5196,9 @@ vec2 s=p;
   if(lengthP>SEVEYEStartAdj)edgeBoost=1./(lfc-SEVEYEStartAdj);
   if(zoomB<.25)edgeBoost*=sqrt(zoomB*4.);
   hyperCore-=edgeBoost;
-    if(lengthP<81.) hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)-1./3.;
+//    if(lengthP<81.) hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)-1./3.;
+   hyperCore+=log2*2.*((27.-lengthP)/27.);
+
       if(abs(lfc)-zoomB<1.)hyperCore-=lfc/(lfc-zoomB);
 
   }
@@ -5693,11 +5695,11 @@ hyperCore+=.5;
 }
 */
 
-
+/*
 if(lengthP<2./3.)///&&lengthP>1./3.)
 hyperCore-=log2*gr;
 else hyperCore-=log2*(gr-1.);
-
+*/
 
 
 if(clvrVariant4!=0.&&(lengthP<SEVEYEStartAdj||!seventhOUTside)&&((seventhEYE!=1.&&seventhEYE!=2.)||lengthP>twoThirds)
@@ -5956,9 +5958,13 @@ if(feedTheLamb){
  spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
 ,1./6.)-.5/6.))*petalNumber*6.*2.);
 float spokeRevealerbuffer = spokeRevealer;
-if((outer_tinsel_limit>zoom))spokeRevealer=1.;
-if((tinsel_limit>zoom)&&(lengthB<2.||inJesusJets||lengthB>interSection))spokeRevealer=spokeRevealerbuffer;
-else if(outer_tinsel_limit<zoom&&lengthB>2.)spokeRevealer=1.;
+if((outer_tinsel_limit>zoom&&!(inJesusJets||lengthB>interSection)))spokeRevealer=1.;
+
+if((tinsel_limit>=zoom)&&((lengthB<2.)||inJesusJets||lengthB>interSection))spokeRevealer=spokeRevealerbuffer;
+else if(outer_tinsel_limit<=zoom&&lengthB>2.)spokeRevealer=spokeRevealerbuffer;
+
+    else  spokeRevealer=spokeRevealerbuffer;
+
 
 
  superUpcorer=
