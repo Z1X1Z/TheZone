@@ -3382,6 +3382,8 @@ float petals = 0.;
  bool BURSTING = true;
 vec4 tol(vec2 p, vec2 t){
 
+    
+
     /*
 
 for (float oo = 0.; oo<eframe; oo++)
@@ -3443,6 +3445,15 @@ float lengthABSOLUTE = lengthP;
 vec2 pABSOLUTE = p;
    float interSection = pow(2.,8.);
 
+
+if(!(lengthB<1./3.&&lengthB>1./3.-SEVEYEStartAdj))//Identifies 7thEye
+if(lengthB<SEVEYEStartAdj/eConstant)
+{
+   p*=-p;//abs(vec2(-abs(p.x),-abs(p.y)));
+ //if(lengthB>1./(3.*eConstant))
+ //  hyperCore-=log2*2.*sign(SEVEYEStartAdj);
+
+}
 bool inJesusJets = false;
 if(
 abs(pABSOLUTE.y)>=27./logStabilizationConstant&&
@@ -3547,7 +3558,7 @@ p/=lengthB*lengthB;
 
       
 hyperCore+=sqrt((lengthB*2.-interSection)/(interSection))-lengthB/interSection/13.; 
-    if(blitz) hyperCore-=log2*1.5;
+    if(blitz) hyperCore-=log2*2.5;
     else  hyperCore-=log2*3.;
 
 }
@@ -4193,9 +4204,10 @@ hyperCore+=.25;
 else if(lengthP<twoThirds)
 hyperCore+=.5;
 */
+
+if(lengthP<SEVEYEStartAdj)//2./3.)///&&lengthP>1./3.)
+hyperCore+=LogHalfReciprocal*(.25*sqrt2);
 /*
-if(lengthP<2./3.)///&&lengthP>1./3.)
-hyperCore-=log2*gr;
 else hyperCore-=log2*(gr-1.);
 */
 
@@ -4327,6 +4339,20 @@ bubble=dstnce;
 float spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
 ,1./6.)-.5/6.))*petalNumber*6.*2.);
 float spokeRevealerbuffer = spokeRevealer;
+
+//if(lengthP+SEVEYEStartAdj>(1./3.-SEVEYEStartAdj))s*=0.;
+//if(lengthB<1./3.&&lengthB>1./3.-SEVEYEStartAdj)s*=0.;
+
+
+
+
+
+
+
+/*if(!(lengthB<1./3.&&lengthB>1./3.-SEVEYEStartAdj))Identifies 7thEye
+if(lengthB<SEVEYEStartAdj/eConstant)hyperCore=hyperCore*hyperCore-sqrt(hyperCore);
+*/
+
 if((outer_tinsel_limit>zoom&&!(inJesusJets||lengthB>interSection)))spokeRevealer=1.;
 
 if((tinsel_limit>=zoom)&&((lengthB<2.)||inJesusJets||lengthB>interSection))spokeRevealer=spokeRevealerbuffer;
@@ -4580,10 +4606,23 @@ if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted &&!isinf(spokel
 else// if((!isinf(spokeloverCoreShiftDown)||lengthB<2.))
 {
            daisifier+=1.;
-
     s*=sqrt2*twoThirds;
+    /*
+    if(!(lengthB<1./3.&&lengthB>1./3.-SEVEYEStartAdj))
+    {
+if(lengthB<SEVEYEStartAdj/eConstant)
+
+    if(isinf(spokeloverCoreShiftDown))
+{
+                  hyperCoreOUTPUT+=spokeloverCoreShiftDown;
+              hyperCoreBoosted+=spokeloverCoreShiftDown;
+
+}
+}
+else*/{
               hyperCoreOUTPUT-=spokeloverCoreShiftDown;
               hyperCoreBoosted-=spokeloverCoreShiftDown;
+}
              
     
  }
