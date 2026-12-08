@@ -3920,6 +3920,7 @@ c = length(s);
    s/=SEVEYEPush;
 coordsB/=SEVEYEPush;
 }
+
     s=1.5/(2.5-vec2(-s.x,abs(s.y)+budge//plus one third is optional
     ));
 }
@@ -4575,11 +4576,11 @@ s.y=syb;
                          {
 
                             if(counter==0.)inMainSpoke=true;//this actually seems to be the not spoke part of spoker so boolean should be reversed to be accurate
-
-
+if(SEVEYEStartAdj>lengthP&&lengthP>2./3.)
+{
                             s=spin2(s,PI/3.*sign(-s.x*pABSOLUTE.y));     
                                                         s*=sign(-pABSOLUTE.x*s.y);
-
+}
 //seems to be the one!
   if (inMainSpoke) s=spin2(s,distributorFACTOR);
 ;
@@ -4613,11 +4614,12 @@ powerOfSpokeCore=powerOfSpokeCore*powerOfSpokeCore-sqrt(powerOfSpokeCore);
 
 if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted &&!isinf(spokeloverCoreShiftUp)
  ){
-    
+    if(SEVEYEStartAdj>lengthP&&lengthP>2./3.)
+{
     s.y*=sign(-pABSOLUTE.y*pABSOLUTE.x);
 
     s=spin2(s,PI);    //had some bright red
-
+}
      if (inMainSpoke)
          s=spin2(s,-distributorFACTORlove);
 
