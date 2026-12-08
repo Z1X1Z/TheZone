@@ -4922,7 +4922,13 @@ p*=interSection*2.;
                float distributorFACTORorth=PI/6.;
                          float distributorFACTORloveORTH= distributorFACTORorth;//*sqrt(2)
                         
-                        
+                    
+if(!NightAndDay){
+    vec2 spinbuffer = p;
+    p.y*=-1.;
+    spinbuffer=spin2(spinbuffer,PI);
+    p.y=spinbuffer.y;
+}    
                         
                         //if(clvrVariant4!=0.)
                         p/=1.25;
@@ -6386,10 +6392,10 @@ if(Spoker){
                             if(counter==0.)inMainSpoke=true;//this actually seems to be the not spoke part of spoker so boolean should be reversed to be accurate
                          
                          
-                            if(SEVEYEStartAdj>lengthP&&lengthP>2./3.)
+                            if(SEVEYEStartAdj>lengthP&&lengthP>2./3.&&!NightAndDay)
 {
-                            s=spin2(s,PI/3.*sign(-s.x*pABSOLUTE.y));     
-                                                        s*=sign(-pABSOLUTE.x*s.y);
+s=spin2(s,PI/3.*sign(-sign(s.x)*sign(pABSOLUTE.y)));     
+s*=sign(-pABSOLUTE.x)*sign(s.y);
 }
                             if(distributor)//&&counter!=0.
                             {   if (inMainSpoke)//!inMainSpoke
@@ -6458,11 +6464,11 @@ if((counter+dstnceSquaredRooted)*spokeRevealer//+dstnceSquaredAndRooted//sqrt(sq
  ){
    //  if(continuumClover) s*=sqrt2;//engage shiny spokelover
      //else
-   if(SEVEYEStartAdj>lengthP&&lengthP>2./3.)
+   if(SEVEYEStartAdj>lengthP&&lengthP>2./3.&&!NightAndDay)
 {
-    s.y*=sign(-pABSOLUTE.y*pABSOLUTE.x);
-
-    s=spin2(s,PI);    //had some bright red
+    float negateQ = sign(-pABSOLUTE.y)*sign(pABSOLUTE.x);
+    s.y*=negateQ;
+    s=spin2(s,PI);  
 }
 
     // if(distributor) s=spin2(s,distributorFACTORlove);
