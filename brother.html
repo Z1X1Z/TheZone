@@ -3615,10 +3615,12 @@ else{
                         vec2 spinbuffer = p;
                 float ngl = atan(p.x,p.y);
 
+                if(!NightAndDay){
 
 p.y*=-1.;
 spinbuffer=spin2(spinbuffer,PI);
 p.y=spinbuffer.y;
+                }
 /*
                float nglIND=(floor(mod(ngl/PI2+2.,1.)*6.));
                  ngl=nglIND/6.*PI;
@@ -4576,7 +4578,8 @@ s.y=syb;
                          {
 
                             if(counter==0.)inMainSpoke=true;//this actually seems to be the not spoke part of spoker so boolean should be reversed to be accurate
-if(SEVEYEStartAdj>lengthP&&lengthP>2./3.)
+if(SEVEYEStartAdj>lengthP&&lengthP>2./3.//&&!NightAndDay
+)
 {
                             s=spin2(s,PI/3.*sign(-s.x*pABSOLUTE.y));     
                                                         s*=sign(-pABSOLUTE.x*s.y);
@@ -4614,7 +4617,8 @@ powerOfSpokeCore=powerOfSpokeCore*powerOfSpokeCore-sqrt(powerOfSpokeCore);
 
 if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted &&!isinf(spokeloverCoreShiftUp)
  ){
-    if(SEVEYEStartAdj>lengthP&&lengthP>2./3.)
+    if(SEVEYEStartAdj>lengthP&&lengthP>2./3.//&&!NightAndDay
+    )
 {
     s.y*=sign(-pABSOLUTE.y*pABSOLUTE.x);
 
