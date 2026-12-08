@@ -3612,16 +3612,30 @@ else{
 
                          bool inMainSpoke = false;
                         
-                        
-          
-  if(p.x>0.&&!wheel)
-    {
-        p*=-1.;
-    unSwitch=!unSwitch;
+                        vec2 spinbuffer = p;
+                float ngl = atan(p.x,p.y);
 
- }
-                        
-                        
+
+p.y*=-1.;
+spinbuffer=spin2(spinbuffer,PI);
+p.y=spinbuffer.y;
+/*
+               float nglIND=(floor(mod(ngl/PI2+2.,1.)*6.));
+                 ngl=nglIND/6.*PI;
+                //if(ngl==5.)p*=0.;
+
+                 if(abs(nglIND)>1.);
+                else if(abs(nglIND-1.)>1.) p=spin2(p,PI2/6.);
+               else if(nglIND==2.) p*=0.;//p=spin2(p,PI2/6.*3.);
+                else if(abs(nglIND-3.)>1.)p=spin2(p,PI2/6.*2.);
+                else if(abs(nglIND-4.)>1.) p=spin2(p,PI2/6.*5.);
+               else if(abs(nglIND-5.)>1.)p=spin2(p,PI2/6.*4.);
+*/
+if(p.x>0.&&!wheel)
+{
+p*=-1.;
+unSwitch=!unSwitch;
+}
                                             p/=1.25;
                    
                          vec2 pWithoutChiralizer = p;
@@ -4561,7 +4575,12 @@ s.y=syb;
                          {
 
                             if(counter==0.)inMainSpoke=true;//this actually seems to be the not spoke part of spoker so boolean should be reversed to be accurate
-             
+
+
+                            s=spin2(s,PI/3.*sign(-s.x*pABSOLUTE.y));     
+                                                        s*=sign(-pABSOLUTE.x*s.y);
+
+//seems to be the one!
   if (inMainSpoke) s=spin2(s,distributorFACTOR);
 ;
                              s/=spoke_factorLarge;//engage ; s/=2.+'superspokes'
@@ -4594,6 +4613,11 @@ powerOfSpokeCore=powerOfSpokeCore*powerOfSpokeCore-sqrt(powerOfSpokeCore);
 
 if((counter+dstnceSquaredRooted)*spokeRevealer <hyperCoreBoosted &&!isinf(spokeloverCoreShiftUp)
  ){
+    
+    s.y*=sign(-pABSOLUTE.y*pABSOLUTE.x);
+
+    s=spin2(s,PI);    //had some bright red
+
      if (inMainSpoke)
          s=spin2(s,-distributorFACTORlove);
 
@@ -6103,7 +6127,7 @@ else {
                                                  
                                                  );
 float treeBrightner = 1.;
-treeBrightner=-leaf;
+//treeBrightner=-leaf;
 vec4 tree = vec4( clamp(
                           ( zoomer
                            +awayFromTree)*treeBrightner
