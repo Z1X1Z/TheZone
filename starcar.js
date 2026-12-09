@@ -2322,7 +2322,6 @@ if(zoom>2**64)
 //||(fromCenter<skyInterSection&&uniforms.SEVEYEStart.value<fromCenter&&fromCenter/ zoom ** .5> uniforms.SEVEYEStart.value)||
 (fromCenter>skyInterSection&&zoom<fromCenter*.5))) {
             zoom /= ZR;
-            triggerRailSet = true
             if (center) { coordX *= ZR * 2. / 3.;; coordY *= ZR * 2. / 3.; }
         }
         //        uniforms.SEVEYEStart.value=1.75+(zoom/fromCenter)**.5*fromCenter;
@@ -2333,6 +2332,8 @@ if(zoom>2**64)
         cloverSuperCores < -.5)
     ) {
         zoomOutEngage = true;
+                    triggerRailSet = true
+
     }
     if (zoomOutEngage == true) {
         if (triggerRailSet) {
