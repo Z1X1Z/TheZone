@@ -653,7 +653,7 @@ var trailComponents = {
  trailDepth : 0,
  d_x : 0, d_y : 0,
 
- circleX : 0., circleY : .5,
+ circleX : 0., circleY : -.5,
 
 
 
@@ -736,7 +736,7 @@ var trailDepth = 0;
 var d_x = 0, d_y = 0;
 var staticX = 0, staticY = 0;
 
-var circleX = 0., circleY = .5;
+var circleX = 0., circleY = .0;
 var f = 0;
 
 
@@ -1097,31 +1097,12 @@ staticX += d_xS;
         else pushBackCounter = 0
         if (pushBackCounter > 0.) { coordX = 0; coordY = 0; }//teleport to center if continuously flying into perimeter, set to 0 for off
     }
-    /*
-for(let river = 0.; river<watershed.length;river++)
-{
-        let wr = watershed[river]
-            radius = interpolation * MR * 4. / window.pixelShaderSize;
 
-            if (isFinite(wr.d_x) && isFinite(wr.d_y) && on) 
-                for (let n = 0; n < wr.trailDepth; n++) 
-                    if (!wr.trailSegmentExpired[n] && n != wr.f - 1&&isFinite(wr.cx[n])) 
-                {
-    wr.cx[n]+=wr.d_x*radius
-    wr.cy[n]+=wr.d_y*radius
-    wr.cx[n]=(wr.cx[n]+100000)%1
-    wr.cy[n]=(wr.cy[n]+100000)%1
 
-    console.log(wr.cx[n])
-   }
-       console.log(wr.cx[0])
-
-}*/
 for(let river = 0.; river<watershed.length;
     river++)
 {
     let wr = watershed[river]
-   // console.log(wr)
     if (wr.trailDepth <trailLength) wr.trailDepth++;
 
     wr.xPerp[wr.f] = -Math.sin(-angle + pi / 2) * volume * flatline;
@@ -1138,10 +1119,11 @@ for(let river = 0.; river<watershed.length;
             
         wr.xAdjusted = wr.d_x * radius;
         wr.yAdjusted = wr.d_y * radius;
-
-    //    xAdjusted = d_x * radius;
-//yAdjusted = d_y * radius;
-
+            if(river==1)
+            {
+                xAdjusted= wr.xAdjusted
+                yAdjusted= wr.yAdjusted
+            }
 
         let decrement;
         if (!window.flame) decrement = radius * starshipSize;
@@ -1162,20 +1144,17 @@ for(let river = 0.; river<watershed.length;
 
         wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
         wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
-              /*  if(river==1)
+                if(river==1)
 
                 {
-        wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = .5;
-        wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = .5;
+        wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
+        wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
                 }
-*/
+
         wr.trailWidth[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
     }
-    
-   //     console.log(wr)
 }
 
-//console.log("next")
 }
 let camera, renderer;
 let harmonicPzyghtheGeometry, harmonicPzyghtheMaterial, harmonicPzyghtheMesh;
@@ -1309,18 +1288,17 @@ function setFFTdependantSizes() {
     babyBuffer = new Uint8Array(bufferSize).fill(0);
     // window.zoomOutRatchetThreshold=starSHIPVOLUMEdefaultLowVolume;//5./1024;////or 1/1024.//maybe shouldn't need to be here could be solved away
 
+let eldersBoundUp =    (EldersLeg > 0) ? EldersLeg : 0.
 
-    star = new Float32Array(EldersLeg * 3 * 2 * 3*3);//Elders take EldersLeg*3*2*2 and that as it stands is always less than numberOfBins
-    starColors = new Float32Array(EldersLeg * 6 * 4 * 3*3);
+    star = new Float32Array(eldersBoundUp * 3 * 2 * 3*3);//Elders take EldersLeg*3*2*2 and that as it stands is always less than numberOfBins
+    starColors = new Float32Array(eldersBoundUp * 6 * 4 * 3*3);
 
     starAndDots = new Float32Array(numberOfBins * 3 * 3 );//Elders take EldersLeg*3*2*2 and that as it stands is always less than numberOfBins
     starAndDotsColors = new Float32Array(numberOfBins * 3 * 4 );
-
-    if(EldersLeg>0)
-    {
-    crownBar = new Float32Array( EldersLeg * 3 * 2*3 );//Elders take EldersLeg*3*2*2 and that as it stands is always less than numberOfBins
-    crownBarColors = new Float32Array( EldersLeg * 6 * 4 *3);
-    }
+    
+    crownBar = new Float32Array( eldersBoundUp * 3 * 2*3 );//Elders take EldersLeg*3*2*2 and that as it stands is always less than numberOfBins
+    crownBarColors = new Float32Array( eldersBoundUp * 6 * 4 *3);
+    
     starArms = numberOfBins;
     window.starCount = Math.ceil(starArms * 60 * secondsToEdge//*shellBoost*2.
         );
@@ -1330,8 +1308,8 @@ function setFFTdependantSizes() {
 
 
 
-    testar = new Float64Array((EldersLeg > 0) ? EldersLeg : 0.);
-    innerFrets = new Float64Array((EldersLeg > 0) ? EldersLeg : 0.);
+    testar = new Float64Array(eldersBoundUp);
+    innerFrets = new Float64Array(eldersBoundUp);
 
     testarContinuous = new Float64Array(starArms);
     mustarD = new Float64Array(starArms);
@@ -4541,99 +4519,6 @@ let fulcrum = .8
 
 
 
-let trailCrossedTheBorder = false;
-let boolCrossed = 0;
-let activatedOnce = false;
-let lastCrossingX = 0.;
-let lastCrossingY = 0.;
-function ibiru(poz2,AbsolutePosition,side2check,RW){
-        if(RW==1)
-{
-                let newPoz = poz2-AbsolutePosition-2.
-              let crossingGuard=newPoz
-
-    if(maximumDimension==side2check)
-    {
-
-        yup = screenRatio*2;
-        newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
-   //console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
-
-  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
-  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
-   
-  
-  let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
- // console.log(switchingSIGN)
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
-     {
-        
-    /*if(Math.abs(poz2)>screenRatio*.75)
-   {
-        //        lastCrossingX = switchingSIGN;
-
-   }
-   else*/ //if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25))
-   {
-    trailCrossedTheBorder=true
-            lastCrossingX = switchingSIGN;
-
-
-
-   }
-   activatedOnce=true
-   boolCrossed++
-     }
-
-    }
-    else
-        {
-
-        newPoz=  (2-(2-newPoz%2)%2)-1.
-
-
-  
-  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
-     {
-        
-  /*     if(Math.abs(poz2)>.75)
-   {
-               // lastCrossingY = poz2;
-
-   }
-else*/ 
-  // if(Math.abs(poz2)<1.-interpolation*.25)
-    {
-                lastCrossingY = switchingSIGN;
-
-    trailCrossedTheBorder=true
-
-    }
-   
-   activatedOnce=true
-   boolCrossed++
-     }
-        }
-
-     //else if(!activatedOnce)trailCrossedTheBorder=false
-    
-    return newPoz
-}
-else return poz2
-}
-
-
-    let wrapMidX = (poz,RW)=>{
-      return  ibiru(poz,AbsolutePositionX,window.innerWidth,RW)
-    }
-
-let wrapMidY = (poz,RW)=>{   
-          return ibiru(poz,AbsolutePositionY,window.innerHeight,RW)
-}
-
-
-
 for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
 {
 
@@ -4717,6 +4602,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                     if (window.flame)
                         seg *= seg;
                     z = (-.5 + seg * .5);
+                    
                     let transparencyOfTrailLast = transparencyOfTrail;
                     transparencyOfTrail = (1. - seg*2);
                     if (runningwater==0&&transparencyOfTrail >= 254.5 / 255.) transparencyOfTrail = 254.49 / 255.;
@@ -4733,6 +4619,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
                         else
                         {transparencyOfTrail=254./255.;
                              z =-1.;}
+                            if( runningwater==1)z=-1.;
                     }
                                         else transparencyOfTrail =transparencyOfTrail**((1-transparencyOfTrail**2)**.5)
 
@@ -4908,9 +4795,10 @@ rw.trailSegmentExpired[r] = true;
         else//clear starship
         {
             for (let u = 0.; u < bufferPortion * 2; u += 1) linePositionAttribute.setXYZ(u, 0, 0, 0);
-            for(let rmvr = 0.; rmvr<watershed.length; rmvr++)for (let v = 0; v < 6 * watershed[rmrvr].trailDepth; v++) watershed[rmrvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
+            if(EldersLeg>0)for(let rmvr = 0.; rmvr<watershed.length; rmvr++)for (let v = 0; v < 6 * watershed[rmrvr].trailDepth; v++) watershed[rmrvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
             for (let r = 0.; r < starArms * 3; r++)starPositionAttribute.setXYZ(r, 0, 0, 0);
-            if(EldersLeg>=0)for (let r = 0.; r < EldersLeg * 3 * 2*3; r++)
+        
+            if(EldersLeg>0)for (let r = 0.; r < EldersLeg * 3 * 2*3; r++)
                 {crownBarPositionAttribute.setXYZ(r, 0, 0, 0);
                     crownBarColorAttribute.setXYZ(r, 0, 0, 0,0);
                 }
@@ -4927,7 +4815,7 @@ rw.trailSegmentExpired[r] = true;
             stackPositionAttribute.needsUpdate = true;
             linePositionAttribute.needsUpdate = true;
             starPositionAttribute.needsUpdate = true;
-            trailPositionAttribute.needsUpdate = true;
+           if(EldersLeg>=0) trailPositionAttribute.needsUpdate = true;
             harmonicPositionAttribute.needsUpdate = true;
             starStreamPositionAttribute.needsUpdate = true;
             starsANDwitnessesPositionAttribute.needsUpdate = true;
@@ -4937,12 +4825,23 @@ rw.trailSegmentExpired[r] = true;
         if (isFinite(d_x) && isFinite(d_y) && on) {
             circleX -= xAdjusted;//xadjusted should mean this moves with the same screen scale as the trail
             circleY -= yAdjusted;
-        }
 
+              circleX= 
+              watershed[1].cx[watershed[1].f]
+     circleY=   watershed[1].cy[watershed[1].f]
+
+circleX=wrapMidX(0,1)
+
+
+circleY=wrapMidY(0,1)
+
+        }
+/*
         if (circleX > width) circleX = -width;
         else if (circleX < -width) circleX = width;
         if (circleY > height) circleY = -height;
         else if (circleY < -height) circleY = height;
+        */
         circleMaterial.color = colorSound;
         if (uniforms.starOnDot.value == 3 || (uniforms.movieTime.value < 5 && uniforms.movieTime.value != -1)) circleMaterial.opacity = 0.;
         else if (uniforms.starOnDot.value > 0) circleMaterial.opacity = .75;
@@ -5538,6 +5437,128 @@ function constellationCoordFind() {//needs to be tuned for ngenesis
     }
      */
 }
+
+
+
+
+
+
+
+
+
+
+
+var trailCrossedTheBorder = false;
+var boolCrossed = 0;
+var activatedOnce = false;
+var lastCrossingX = 0.;
+var lastCrossingY = 0.;
+
+
+
+
+function ibiru(poz2,AbsolutePosition,side2check,RW){
+        if(RW==1)
+{
+                let newPoz = poz2-AbsolutePosition-2.
+              let crossingGuard=newPoz
+
+    if(maximumDimension==side2check)
+    {
+
+        yup = screenRatio*2;
+        newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
+   //console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
+
+  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
+  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
+   
+  
+  let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
+ // console.log(switchingSIGN)
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
+     {
+        
+    /*if(Math.abs(poz2)>screenRatio*.75)
+   {
+        //        lastCrossingX = switchingSIGN;
+
+   }
+   else*/ //if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25))
+     if((Math.abs(switchingSIGN))>screenRatio)
+   {
+    trailCrossedTheBorder=true
+            lastCrossingX = switchingSIGN;
+
+
+
+   }
+   activatedOnce=true
+   boolCrossed++
+     }
+
+    }
+    else
+        {
+
+        newPoz=  (2-(2-newPoz%2)%2)-1.
+
+
+  
+  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
+     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
+     {
+        
+  /*     if(Math.abs(poz2)>.75)
+   {
+               // lastCrossingY = poz2;
+
+   }
+else*/ 
+  // if(Math.abs(poz2)<1.-interpolation*.25)
+     if((Math.abs(switchingSIGN))>1.)
+
+    {
+                lastCrossingY = switchingSIGN;
+
+    trailCrossedTheBorder=true
+
+    }
+   
+   activatedOnce=true
+   boolCrossed++
+     }
+        }
+
+     //else if(!activatedOnce)trailCrossedTheBorder=false
+    
+    return newPoz
+}
+else return poz2
+}
+
+
+    let wrapMidX = (poz,RW)=>{
+      return  ibiru(poz,AbsolutePositionX,window.innerWidth,RW)
+    }
+
+let wrapMidY = (poz,RW)=>{   
+          return ibiru(poz,AbsolutePositionY,window.innerHeight,RW)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const frameBoosted = 1024
 const wingsOfRighteousness =4.2508742365242187487777776975555422424429370377;//2508742365242187487777776975555422424429377373

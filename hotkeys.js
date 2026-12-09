@@ -338,7 +338,7 @@ duperZoom: {value:1.},
         chirality:{value:1},
         MannyONtrail:{value:0},
         NightAndDay:{value:false},
-        starOnDot:{value:3},
+        starOnDot:{value:2},
         gameOn:{value:true},
         scoreLoaded:{value:false},
         musicAngelMan:{value:2},
@@ -1447,7 +1447,7 @@ else window.reframe =1./Math.sqrt(2.);//root2;
                 feedbackPitchsound[o].gan.gain.setValueAtTime( 0., audioX.currentTime)
         }
 }
-    else if(key == "d" && event.ctrlKey)uniforms.starOnDot.value=(uniforms.starOnDot.value+1)%4;
+    else if(key == "d" && event.ctrlKey)uniforms.starOnDot.value=(uniforms.starOnDot.value-1+4)%4;
     else if (key=="p" && event.ctrlKey)spirographMODE = (spirographMODE+1)%3;//color mode 3 seems obsolete
     else if (key=="m" && event.ctrlKey) window.pebbles=!window.pebbles;
 
