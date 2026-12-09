@@ -4714,60 +4714,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
                     yrFinalNegatived = ((wCY) - widtYperpR);
                     yrFinalPositived = ((wCY) + widtYperpR);
 
-/*
-                   if(trailCrossedTheBorder)
-                    { 
-                         xsFinalNegatived = 0
-                    xsFinalPositived = 0;
-                    xrFinalNegatived = 0;
-                    xrFinalPositived = 0;
 
-                    ysFinalNegatived = 0
-                    ysFinalPositived = 0;
-                    yrFinalNegatived = 0;
-                    yrFinalPositived = 0;
-
-                    }
-*/
-let insideBounds = (v,sidelength)=>{
-    if(maximumDimension==sidelength)
-    {
-          if(v>screenRatio||v<-screenRatio)return false;
-                        else return true;
-    }
-    else{
-        if(v>1.||v<-1.)return false;
-                        else return true;}
-    }
-
-
-/*
-let clamp2Bounds = (v,sidelength)=>{
-    if(maximumDimension==sidelength)
-    {
-          if(v>screenRatio)return screenRatio*.99
-           else if(v<-screenRatio)return -screenRatio*.99;
-                        else return v;
-    }
-    else{
-          if(v>1)return .99
-           else if(v<-1)return -.99;
-                        else return v;}
-    }
-
-
-     yrFinalNegatived=clamp2Bounds(yrFinalNegatived,window.innerHeight)
-     xrFinalNegatived=clamp2Bounds(xrFinalNegatived,window.innerWidth)
-    ysFinalNegatived=clamp2Bounds(ysFinalNegatived,window.innerHeight)
-   xsFinalNegatived= clamp2Bounds(xsFinalNegatived,window.innerWidth)
-      yrFinalPositived= clamp2Bounds(yrFinalPositived,window.innerHeight)
-       xrFinalPositived=clamp2Bounds(xrFinalPositived,window.innerWidth)
-       ysFinalPositived=clamp2Bounds(ysFinalPositived,window.innerHeight)
-       xsFinalPositived=clamp2Bounds(xsFinalPositived,window.innerWidth)
-          */      
-
-              /*  ysFinalNegatived = (wrapMidY(rw.cy[s],runningwater) - widtYperpS);
-                ysFinalPositived = (wrapMidY(rw.cy[s],runningwater) + widtYperpS);*/
                 if(insideBounds(yrFinalNegatived,window.innerHeight)&&insideBounds(xrFinalNegatived,window.innerWidth)
                     &&insideBounds(ysFinalNegatived,window.innerHeight)&&insideBounds(xsFinalNegatived,window.innerWidth)
                     &&insideBounds(yrFinalPositived,window.innerHeight)&&insideBounds(xrFinalPositived,window.innerWidth)
@@ -5496,6 +5443,16 @@ var lastCrossingX = 0.;
 var lastCrossingY = 0.;
 
 
+let insideBounds = (v,sidelength)=>{
+    if(maximumDimension==sidelength)
+    {
+          if(v>screenRatio||v<-screenRatio)return false;
+                        else return true;
+    }
+    else{
+        if(v>1.||v<-1.)return false;
+                        else return true;}
+    }
 
 
 function ibiru(poz2,AbsolutePosition,side2check,RW){
