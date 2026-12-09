@@ -4954,7 +4954,6 @@ circleY=wrapMidY(cirYstart,-1)
             const ddX = circleX - polygons[n].centerX;
             const ddY = circleY - polygons[n].centerY;
             const distDot = Math.sqrt(ddX * ddX + ddY * ddY);
-            console.log(uniforms.starOnDot.value)
             if (uniforms.starOnDot.value != 2 && EldersLeg >= 0) {
                 if (triggerDistance < polyRad + dotSize && polygons[n].exited) {
                     if (!polygons[n].caught) polygons[n].caught = true;
@@ -5474,11 +5473,12 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
  // console.log(switchingSIGN)
             if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
             {
+                                      if(lastCrossingY==0||(Math.abs(switchingSIGN))>.25&&RW!=-1) 
+trailCrossedTheBorder=true
+                        {
 
-                    if((Math.abs(switchingSIGN))>.25&&RW!=-1) trailCrossedTheBorder=true
-
-                    lastCrossingX = switchingSIGN;
-
+  lastCrossingX = switchingSIGN;
+                        }
         //console.log(switchingSIGN)
 
                     activatedOnce=true
@@ -5493,9 +5493,11 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
             let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
             if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
             {
-
-            if((Math.abs(switchingSIGN))>.125&&RW!=-1)trailCrossedTheBorder=true;
-            lastCrossingY = switchingSIGN;
+                        if(lastCrossingY==0||(Math.abs(switchingSIGN))>.25&&RW!=-1)
+trailCrossedTheBorder=true;
+                {
+lastCrossingY = switchingSIGN;
+                }
 
             activatedOnce=true
             boolCrossed++
