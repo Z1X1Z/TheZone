@@ -3613,7 +3613,6 @@ else{
                          bool inMainSpoke = false;
                         
                         vec2 spinbuffer = p;
-                float ngl = atan(p.x,p.y);
 
                 if(!NightAndDay){
 
@@ -3621,18 +3620,6 @@ p.y*=-1.;
 spinbuffer=spin2(spinbuffer,PI);
 p.y=spinbuffer.y;
                 }
-/*
-               float nglIND=(floor(mod(ngl/PI2+2.,1.)*6.));
-                 ngl=nglIND/6.*PI;
-                //if(ngl==5.)p*=0.;
-
-                 if(abs(nglIND)>1.);
-                else if(abs(nglIND-1.)>1.) p=spin2(p,PI2/6.);
-               else if(nglIND==2.) p*=0.;//p=spin2(p,PI2/6.*3.);
-                else if(abs(nglIND-3.)>1.)p=spin2(p,PI2/6.*2.);
-                else if(abs(nglIND-4.)>1.) p=spin2(p,PI2/6.*5.);
-               else if(abs(nglIND-5.)>1.)p=spin2(p,PI2/6.*4.);
-*/
 if(p.x>0.&&!wheel)
 {
 p*=-1.;
@@ -5248,9 +5235,88 @@ vec3 o = vec3(abs(s.x)/s.y*sign(s.x*s.y));
                               o=       (1.-(vec3(s.y/125.-s.x*s.y/888.+s.y/25000.,s.x/8.-s.y/s.x/2000.-s.y/25000.,1.-s.x/28.+s.y/25000.)
                                                 *vec3(1.-s.x/20.,s.x/8.-s.y/s.x/2000.,s.y/35.-s.x*s.y/888.)
                                                 *vec3(s.y/40.-s.x*s.y/888.,1.-s.x/21.,s.x/6.-s.y/s.x/2000.)));//can swizzle this for new colormodes
-                                               o.g*=1.2;//seems to need more green
-                                               o.r/=1.05;
-                                                
+                                             /*  o.g*=1.2;//seems to need more green
+                                               o.r/=1.05;*/
+
+                                               
+float color2try=0.;
+                float ngl = -atan(-pABSOLUTE.x*s.y,pABSOLUTE.y*s.x);
+
+               float nglIND=6.-(floor(mod(ngl/PI2+8.,1.)*6.));
+              //   ngl=nglIND/6.*PI;
+       if(lengthB<SEVEYEStartAdj&&lengthB>2./3.)
+  {             
+
+if((nglIND)==1.)
+{
+    color2try=3.;
+}
+else if((nglIND)==2.)
+{
+    color2try=1.;
+
+color2try=1.;
+}
+else if((nglIND)==3.)
+{color2try = 5.;
+}
+
+else if((nglIND)==4.)
+{color2try = 4.;
+}
+
+else if((nglIND)==5.)
+{color2try = 2.;
+}
+
+else if((nglIND)==6.)
+{color2try = 6.;
+}
+else s*=0.;
+
+  }
+
+
+
+if(color2try==1.)
+{
+o.r *=logStabilizationConstant+logStabilizationConstant-1.;
+o.g*=2.-logStabilizationConstant; 
+o.b*=l3/logStabilizationConstant; 
+}
+else if(color2try==2.)
+{
+o.r *=logStabilizationConstant+logStabilizationConstant-1.;
+o.b*=2.-logStabilizationConstant; 
+o.g*=l3/logStabilizationConstant; 
+}
+else if(color2try==3.)
+{
+o.b *=logStabilizationConstant+logStabilizationConstant-1.;
+o.r*=2.-logStabilizationConstant; 
+o.g*=l3/logStabilizationConstant; 
+}
+else if(color2try==4.)
+{
+o.b *=logStabilizationConstant+logStabilizationConstant-1.;
+o.g*=2.-logStabilizationConstant; 
+o.r*=l3/logStabilizationConstant; 
+}
+else if(color2try==5.)
+{
+o.g *=logStabilizationConstant+logStabilizationConstant-1.;
+o.r*=2.-logStabilizationConstant; 
+o.b*=l3/logStabilizationConstant; 
+}
+else if(color2try==6.)
+{
+o.g *=logStabilizationConstant+logStabilizationConstant-1.;
+o.b*=2.-logStabilizationConstant; 
+o.r*=l3/logStabilizationConstant; 
+}
+
+o=o/logStabilizationConstant;
+                                
                                                
                                                o*=1.-colorAccumulator.x/colorAccumulator.y*3.;
           
@@ -6138,7 +6204,11 @@ else {
                                                  
                                                  );
 float treeBrightner = 1.;
-    treeBrightner=-leaf;
+//treeBrightner=((logStabilizationConstant*(8./3.+(leaf)))*l3);
+//treeBrightner=logStabilizationConstant*(l3*((8./3.+(leaf))));
+
+treeBrightner=(l3*((8./3.+(leaf))))*logStabilizationConstant;
+
 vec4 tree = vec4( clamp(
                           ( zoomer
                            +awayFromTree)*treeBrightner
