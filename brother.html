@@ -3558,9 +3558,9 @@ p/=lengthB*lengthB;
 
       
 hyperCore+=sqrt((lengthB*2.-interSection)/(interSection))-lengthB/interSection/13.; 
-    if(blitz) hyperCore-=log2*2.5;
-    else  hyperCore-=log2*3.;
-
+   // if(blitz) hyperCore-=log2*2.5;
+  //  else  hyperCore-=log2*3.;
+  hyperCore+=log2*.5;
 }
 else{
     for(int i=0;i<int(crs);//crs+3=63
