@@ -4861,7 +4861,7 @@ circleY=wrapMidY(cirYstart,-1)
 
 
         let centerOfDotToEdge = [];
-        centerOfDotToEdge.push(new THREE.Vector3(circleX + Math.sin(note / 12. * Math.PI * 2) * dotSize * volume, circleY + Math.cos(note / 12. * Math.PI * 2) * dotSize * volume, -1.));
+        centerOfDotToEdge.push(new THREE.Vector3(circleX - Math.sin(-note / 12. * Math.PI * 2+Math.PI) * dotSize * volume, circleY - Math.cos(-note / 12. * Math.PI * 2) * dotSize * volume, -1.));
         centerOfDotToEdge.push(new THREE.Vector3(circleX, circleY, -1));
 
         radialLine.geometry.setFromPoints(centerOfDotToEdge)
