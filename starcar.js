@@ -5474,7 +5474,7 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
  // console.log(switchingSIGN)
             if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
             {
-                                      if(lastCrossingY==0||(Math.abs(switchingSIGN))>.25&&RW!=-1) 
+                                      if(lastCrossingY==0||(Math.abs(switchingSIGN))>.125&&RW!=-1) 
 trailCrossedTheBorder=true
                         {
 
@@ -5494,7 +5494,7 @@ trailCrossedTheBorder=true
             let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
             if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
             {
-                        if(lastCrossingY==0||(Math.abs(switchingSIGN))>.25&&RW!=-1)
+                        if(lastCrossingY==0||(Math.abs(switchingSIGN))>.125&&RW!=-1)
 trailCrossedTheBorder=true;
                 {
 lastCrossingY = switchingSIGN;
