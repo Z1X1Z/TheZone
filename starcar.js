@@ -4560,9 +4560,7 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
             var yrFinalPositived = 0;
             var ysFinalNegatived = 0;
             var ysFinalPositived = 0;
-            wrapMidY(rw.cy[s-1],runningwater) 
-            wrapMidX(rw.cx[s-1],runningwater) 
-            if (rw.trailDepth > 2) {
+            if (rw.trailDepth < 8) {
                 red1 = rw.pitchCol[r].r;
                 green1 = rw.pitchCol[r].g;
                 blue1 = rw.pitchCol[r].b;
@@ -4689,8 +4687,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
                     widtYperpS = (widtYperpR);
 
                     
-                    widtXperpR = (widtr * rw.xPerp[r]);
-                    widtYperpR = (widtr * rw.yPerp[r]);
+                    widtXperpR =widtr * rw.xPerp[r]
+                    widtYperpR =widtr * rw.yPerp[r]
                 
 /*
 
@@ -4731,7 +4729,50 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
 
                     }
 */
-if(!trailCrossedTheBorder)
+let insideBounds = (v,sidelength)=>{
+    if(maximumDimension==sidelength)
+    {
+          if(v>screenRatio||v<-screenRatio)return false;
+                        else return true;
+    }
+    else{
+        if(v>1.||v<-1.)return false;
+                        else return true;}
+    }
+
+
+/*
+let clamp2Bounds = (v,sidelength)=>{
+    if(maximumDimension==sidelength)
+    {
+          if(v>screenRatio)return screenRatio*.99
+           else if(v<-screenRatio)return -screenRatio*.99;
+                        else return v;
+    }
+    else{
+          if(v>1)return .99
+           else if(v<-1)return -.99;
+                        else return v;}
+    }
+
+
+     yrFinalNegatived=clamp2Bounds(yrFinalNegatived,window.innerHeight)
+     xrFinalNegatived=clamp2Bounds(xrFinalNegatived,window.innerWidth)
+    ysFinalNegatived=clamp2Bounds(ysFinalNegatived,window.innerHeight)
+   xsFinalNegatived= clamp2Bounds(xsFinalNegatived,window.innerWidth)
+      yrFinalPositived= clamp2Bounds(yrFinalPositived,window.innerHeight)
+       xrFinalPositived=clamp2Bounds(xrFinalPositived,window.innerWidth)
+       ysFinalPositived=clamp2Bounds(ysFinalPositived,window.innerHeight)
+       xsFinalPositived=clamp2Bounds(xsFinalPositived,window.innerWidth)
+          */      
+
+              /*  ysFinalNegatived = (wrapMidY(rw.cy[s],runningwater) - widtYperpS);
+                ysFinalPositived = (wrapMidY(rw.cy[s],runningwater) + widtYperpS);*/
+                if(insideBounds(yrFinalNegatived,window.innerHeight)&&insideBounds(xrFinalNegatived,window.innerWidth)
+                    &&insideBounds(ysFinalNegatived,window.innerHeight)&&insideBounds(xsFinalNegatived,window.innerWidth)
+                    &&insideBounds(yrFinalPositived,window.innerHeight)&&insideBounds(xrFinalPositived,window.innerWidth)
+                    &&insideBounds(ysFinalPositived,window.innerHeight)&&insideBounds(xsFinalPositived,window.innerWidth)
+                &&!trailCrossedTheBorder)
 {
                     rw.trailPositionAttribute.setXYZ(strideTrail, xrFinalNegatived, yrFinalNegatived, z)
                     rw.trailPositionAttribute.setXYZ(strideTrail + 1, xsFinalNegatived, ysFinalNegatived, zlast)  //1//side close
@@ -4745,22 +4786,22 @@ if(!trailCrossedTheBorder)
                              //       strideTrail -= 6;
 
                     
-                    for (var v = 0; v < 12; v++) {
-                        rw.trailPositionAttribute.setXYZ(strideTrail + v, 0, 0, 0);
-                        rw.trailColorAttribute.setXYZW(strideTrail + v, 0, 0, 0, 0.);
+                    for (var v = 0; v <6; v++) {
+                        rw.trailPositionAttribute.setXYZ(strideTrail + v-12, 0, 0, 0);
+                        rw.trailColorAttribute.setXYZW(strideTrail + v-12 , 0, 0, 0, 0.);
                     }
-              strideTrail += 6;
-           //     strideTrail += 6;
+           /* strideTrail += 6;
+                strideTrail += 6;
 
         
-                  r--
-                    r--
-                                                       if (r < 0) r += rw.trailDepth;
+                 r--
+                   r--
+                                                      if (r < 0) r += rw.trailDepth;
 
-                                   s = r;
-               loopLimit--;
-               loopLimit--;
-
+                               s = r;
+              loopLimit--;
+              loopLimit--;
+*/
 
                 }
 
@@ -5474,7 +5515,7 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
  // console.log(switchingSIGN)
             if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX)&&RW!=-1)
             {
-                                      if(lastCrossingY==0||(Math.abs(switchingSIGN))>.125) 
+                                      if(lastCrossingX==0||(Math.abs(switchingSIGN))>.125) 
 trailCrossedTheBorder=true
                         {
 
@@ -5495,7 +5536,9 @@ trailCrossedTheBorder=true
             if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY)&&RW!=-1)
             {
                         if(lastCrossingY==0||(Math.abs(switchingSIGN))>.125)
+                        {
 trailCrossedTheBorder=true;
+                        }
                 {
 lastCrossingY = switchingSIGN;
                 }
