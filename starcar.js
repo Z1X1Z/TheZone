@@ -737,6 +737,7 @@ var d_x = 0, d_y = 0;
 var staticX = 0, staticY = 0;
 
 var circleX = 0., circleY = .0;
+var cirXstart = -1., cirYstart = -1.;
 var f = 0;
 
 
@@ -1147,8 +1148,8 @@ for(let river = 0.; river<watershed.length;
                 if(river==1)
 
                 {
-        wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
-        wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
+        wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = cirXstart;
+        wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] =cirYstart;
                 }
 
         wr.trailWidth[(wr.trailDepth + wr.f) % wr.trailDepth] = 0.;
@@ -1730,7 +1731,9 @@ for(let rf = 0.; rf<watershed.length; rf++)
     */
     }
     scene.add(harmonicPzyghtheMesh)
-    for (let mt = 0; mt<watershed.length;mt++)scene.add(watershed[mt].meshTrail)
+    for (let mt = 0; mt<watershed.length;mt++)
+       scene.add(watershed[mt].meshTrail)
+        
     shaderScene.add(line);
     //scene.add(line);
     scene.add(starMesh);    
@@ -4519,7 +4522,7 @@ let fulcrum = .8
 
 
 
-for(let runningwater = 0.; runningwater<watershed.length; runningwater++)
+for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(runningwater==0||uniforms.starOnDot.value != 0)
 {
 
     let rw = watershed[runningwater];
@@ -4823,17 +4826,13 @@ rw.trailSegmentExpired[r] = true;
 
 
         if (isFinite(d_x) && isFinite(d_y) && on) {
-            circleX -= xAdjusted;//xadjusted should mean this moves with the same screen scale as the trail
-            circleY -= yAdjusted;
+         //   circleX -= xAdjusted;//xadjusted should mean this moves with the same screen scale as the trail
+          //  circleY -= yAdjusted;
 
-              circleX= 
-              watershed[1].cx[watershed[1].f]
-     circleY=   watershed[1].cy[watershed[1].f]
-
-circleX=wrapMidX(0,1)
+circleX=wrapMidX(cirXstart,-1)
 
 
-circleY=wrapMidY(0,1)
+circleY=wrapMidY(cirYstart,-1)
 
         }
 /*
@@ -4843,8 +4842,8 @@ circleY=wrapMidY(0,1)
         else if (circleY < -height) circleY = height;
         */
         circleMaterial.color = colorSound;
-        if (uniforms.starOnDot.value == 3 || (uniforms.movieTime.value < 5 && uniforms.movieTime.value != -1)) circleMaterial.opacity = 0.;
-        else if (uniforms.starOnDot.value > 0) circleMaterial.opacity = .75;
+        if (uniforms.starOnDot.value == 0|| (uniforms.movieTime.value < 5 && uniforms.movieTime.value != -1)) circleMaterial.opacity = 0.;
+        else if (uniforms.starOnDot.value > 0) circleMaterial.opacity = .7;
         else circleMaterial.opacity = .8;
 
         const sides = (isFinite(note)) ? Math.round((Math.abs((note + .5) % 1. - .5)) * 12.) % 12 + 2. : 0.;
@@ -4955,6 +4954,7 @@ circleY=wrapMidY(0,1)
             const ddX = circleX - polygons[n].centerX;
             const ddY = circleY - polygons[n].centerY;
             const distDot = Math.sqrt(ddX * ddX + ddY * ddY);
+            console.log(uniforms.starOnDot.value)
             if (uniforms.starOnDot.value != 2 && EldersLeg >= 0) {
                 if (triggerDistance < polyRad + dotSize && polygons[n].exited) {
                     if (!polygons[n].caught) polygons[n].caught = true;
@@ -5458,7 +5458,7 @@ var lastCrossingY = 0.;
 
 
 function ibiru(poz2,AbsolutePosition,side2check,RW){
-        if(RW==1)
+        if(RW!=0)
 {
                 let newPoz = poz2-AbsolutePosition-2.
               let crossingGuard=newPoz
@@ -5468,73 +5468,43 @@ function ibiru(poz2,AbsolutePosition,side2check,RW){
 
         yup = screenRatio*2;
         newPoz =  (yup-(yup-newPoz%yup)%yup)-screenRatio
-   //console.log(Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.+"newPoz-screenRatio")
-
-  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
-  // let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*4)%yup))-3.;
    
   
   let switchingSIGN = Math.abs(yup-Math.abs(yup-newPoz-(crossingGuard+screenRatio*2)%yup))-screenRatio;
  // console.log(switchingSIGN)
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
-     {
-        
-    /*if(Math.abs(poz2)>screenRatio*.75)
-   {
-        //        lastCrossingX = switchingSIGN;
+            if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingX))
+            {
 
-   }
-   else*/ //if(Math.abs(poz2)<screenRatio*(1.-interpolation*.25))
-     if((Math.abs(switchingSIGN))>screenRatio)
-   {
-    trailCrossedTheBorder=true
-            lastCrossingX = switchingSIGN;
+                    if((Math.abs(switchingSIGN))>.25&&RW!=-1) trailCrossedTheBorder=true
 
+                    lastCrossingX = switchingSIGN;
 
+        //console.log(switchingSIGN)
 
-   }
-   activatedOnce=true
-   boolCrossed++
-     }
+                    activatedOnce=true
+                    boolCrossed++
+            }
 
     }
     else
-        {
+            {
+            newPoz=  (2-(2-newPoz%2)%2)-1.
 
-        newPoz=  (2-(2-newPoz%2)%2)-1.
+            let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
+            if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
+            {
 
+            if((Math.abs(switchingSIGN))>.125&&RW!=-1)trailCrossedTheBorder=true;
+            lastCrossingY = switchingSIGN;
 
-  
-  let switchingSIGN = Math.abs(2-Math.abs(2-newPoz-(crossingGuard+2)%2))-1;
-     if(Math.sign(switchingSIGN)!=Math.sign(lastCrossingY))
-     {
-        
-  /*     if(Math.abs(poz2)>.75)
-   {
-               // lastCrossingY = poz2;
+            activatedOnce=true
+            boolCrossed++
+            }
+            }
 
-   }
-else*/ 
-  // if(Math.abs(poz2)<1.-interpolation*.25)
-     if((Math.abs(switchingSIGN))>1.)
-
-    {
-                lastCrossingY = switchingSIGN;
-
-    trailCrossedTheBorder=true
-
-    }
-   
-   activatedOnce=true
-   boolCrossed++
-     }
-        }
-
-     //else if(!activatedOnce)trailCrossedTheBorder=false
-    
-    return newPoz
+return newPoz;
 }
-else return poz2
+else return poz2;
 }
 
 
