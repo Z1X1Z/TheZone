@@ -4609,6 +4609,13 @@ sevMargin/=8./SEVEYEPush;
  float lfcOverzoomB = lfc/zoomB;
 
 int swapped=swap;
+
+if((p.x)*(p.y)<0.)
+{
+if(swapped==3)swapped=0;
+else if (swapped==0)swapped=3;
+}
+
 int flopped=oppositionalCoreFlop;
 
 //goes with swapSettingsForJubileyes() in hotkey for jubileyes
@@ -4909,13 +4916,13 @@ p*=interSection*2.;
                         
                         
           
-/*  if(p.x>0.&&!wheel)
+  if(p.x>0.&&!wheel)
     {
      if(externalCores!=0.)   p*=-1.;
     unSwitch=!unSwitch;
 
  }
-      */                  
+      
                float distributorFACTOR=PI/gr;
                          float distributorFACTORlove= distributorFACTOR/leaf;//*sqrt(2)
                         
@@ -6973,6 +6980,11 @@ oneOf=pow(oneOf,1.);
 
         }
    // if(distributor)s=spin2(s,distributorFACTOR);
+   if(swap==3&&(s.x)*(s.y)<0.){
+if(swapped==3)swapped=0;
+else if (swapped==0)swapped=3;
+}
+
    vec2 angleSs = s;
    if (swapped==1)angleSs*=-1.;
        float angleS = -atan(angleSs.y,angleSs.x);

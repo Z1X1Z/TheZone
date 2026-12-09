@@ -3620,7 +3620,7 @@ else{
 p.y*=-1.;
 spinbuffer=spin2(spinbuffer,PI);
 p.y=spinbuffer.y;
-                }
+                }   
 if(p.x>0.&&!wheel)
 {
 p*=-1.;
@@ -3704,6 +3704,13 @@ float loops=0.;
 
 
 int swapped=swap;
+
+if(swap==3&&p.x*p.y<0.)
+{
+if(swapped==3)swapped=0;
+else if (swapped==0)swapped=3;
+}
+
 int flopped=oppositionalCoreFlop;
 
        bool seventhEYEandJubileye = true;
@@ -4939,7 +4946,11 @@ oneOf=pow(oneOf,1.);
        dstnce=length(s);
 
 
-
+//swapped=int(mod(float(swapped+4-1),4.));
+if(swap==3&&(s.x)*(s.y)<0.){
+if(swapped==3)swapped=0;
+else if (swapped==0)swapped=3;
+}
 
    vec2 angleSs = s;
    if (swapped==1)angleSs*=-1.;
@@ -6059,7 +6070,7 @@ if(oneEye.r!=0.)zoomer=-oneEye;
       */
 
 
-                                                  vec4 layeredOUT =vec4(0.0);
+                                                  vec4 layeredOUT =vec4(5.0);
                             vec4 treeCache = vec4(0.);                      
 
 vec3 hypnoticHarmonicCircles = vec3(0.);
