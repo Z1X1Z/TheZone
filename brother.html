@@ -5238,15 +5238,16 @@ vec3 o = vec3(abs(s.x)/s.y*sign(s.x*s.y));
                                              /*  o.g*=1.2;//seems to need more green
                                                o.r/=1.05;*/
 
-                                               
+                                      
+       if(lengthB<SEVEYEStartAdj&&lengthB>2./3.)
+  {             
+
+             
 float color2try=0.;
                 float ngl = -atan(-pABSOLUTE.x*s.y,pABSOLUTE.y*s.x);
 
                float nglIND=6.-(floor(mod(ngl/PI2+8.,1.)*6.));
               //   ngl=nglIND/6.*PI;
-       if(lengthB<SEVEYEStartAdj&&lengthB>2./3.)
-  {             
-
 if((nglIND)==1.)
 {
     color2try=3.;
@@ -5274,7 +5275,7 @@ else if((nglIND)==6.)
 }
 else s*=0.;
 
-  }
+  
 
 
 
@@ -5316,7 +5317,7 @@ o.r*=l3/logStabilizationConstant;
 }
 
 o=o/logStabilizationConstant;
-                                
+}                  
                                                
                                                o*=1.-colorAccumulator.x/colorAccumulator.y*3.;
           
