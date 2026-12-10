@@ -6603,47 +6603,40 @@ tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))
 tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
 tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
 
-let abTol = Math.abs(tol);
-let toleranceA = (//Math.pow
+let abTol = Math.abs(tolerance);
+let toleranceA = 1.;(//Math.pow
     ((abTol/abTol)**(-1./abTol+1.)))
 let toleranceB =(//Math.pow
     ((abTol/abTol)**(-1.+abTol)))
     let toleranceAttached = Math.abs(abTol**.5-abTol**2);
     let tolrooted =abTol**.5;   
     let tolsquared =abTol**2.;
+let expression1 = ((abTol*abTol)/abTol)
+let expression2 =(abTol*(abTol/abTol))
+
+let one1 = expression1 / expression2
+//one1=1.;
+let one2 =expression2/ expression1
+
+let tolsign = Math.sign(tolerance)
+tolerance = Math.abs(tolerance)
 
 
-let one1 = ((abTol*abTol)/abTol)/(abTol*(abTol/abTol))
-let one2 = (abTol*(abTol/abTol))/((abTol*abTol)/abTol)
-
-
-        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
+  tolerance = tolerance**one1
 for (let vv = 0.; vv<toleranceAttached;vv++)
 {
 if(takingToLong())break;
-                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
-
-for (let ss = 0.; ss<tolrooted;ss++)
-{
-if(takingToLong())break;
-tolerance=tolerance*toleranceA
-        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
-                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
+for (let ss = 0.; ss<tolrooted;ss++)tolerance=tolerance*toleranceA
+for (let ss = 0.; ss<tolsquared;ss++)tolerance/=toleranceB
 }
+    
 
-for (let ss = 0.; ss<tolsquared;ss++)
-{
-if(takingToLong())break;
-tolerance/=toleranceB
-        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
-            tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
-}
-        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
+           tolerance = tolerance**one2
 
-}
-                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
 
-//0=1^-(0)
+                    tolerance = Math.sign(tolsign)*(tolerance)
+                    tolerance -= 1
+                    //tolerance-=Math.sign(tolerance)-1;
     }        //end highORlow 3
 
 console.log(tolerance)
