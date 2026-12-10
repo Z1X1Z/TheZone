@@ -6622,20 +6622,22 @@ let tolsign = Math.sign(tolerance)
 tolerance = Math.abs(tolerance)
 
 
-  tolerance = tolerance**one1
+tolerance = tolerance**one1
+
 for (let vv = 0.; vv<toleranceAttached;vv++)
 {
 if(takingToLong())break;
-for (let ss = 0.; ss<tolrooted;ss++)tolerance=tolerance*toleranceA
-for (let ss = 0.; ss<tolsquared;ss++)tolerance/=toleranceB
-}
-    
 
-           tolerance = tolerance**one2
+for (let ss = 0.; ss<tolrooted;ss++)tolerance=tolerance*toleranceA
+
+for (let ss = 0.; ss<tolsquared;ss++)tolerance/=toleranceB
+
+}
+tolerance = tolerance**one2
 
 
                     tolerance = Math.sign(tolsign)*(tolerance)
-                    tolerance -= 1
+                tolerance -= tolsign
                     //tolerance-=Math.sign(tolerance)-1;
     }        //end highORlow 3
 
