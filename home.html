@@ -258,7 +258,7 @@ beginningBeforeFirstExtendedComma =metaCleaned.slice(s+1,metaCleaned.length);
  document.getElementById('Fast').checked = false;
  document.getElementById('Full').checked = true;
  }
- 
+ console.log(localStorage.getItem('Fast'))
            if (localStorage.getItem('Fast')==null) 
            {
             localStorage.setItem('Fast',String(true))
@@ -716,13 +716,13 @@ For musicXML scores visit<a href = "https://hymnary.org/browse/popular/tunes"> h
 
 
 
-<h1>
+<h2>
 <div id = "iaue" style=" text-align: center;transform-origin: 50% 50%">
 <div id = "I2">i</div><div id = "SE"><div  id = "E">e<div id="dot" style = "display:inline-block;">.</div></div><div id = "S">s</div></div><div  id = "U">u</div><div  id = "A">a</div><div id = "I" style="display: inline-block;">i</div>
 </div>
-</h1>
+</h2>
       
-
+.
 <script>
     let lastFlip = -1.
     let totalRotation = .5;
@@ -760,18 +760,21 @@ For musicXML scores visit<a href = "https://hymnary.org/browse/popular/tunes"> h
        var rotationString3 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
        var rotationStringDOT =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(totalRotation+180)+"deg)"
        var rotationString5 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
-        //totalRotation/=360
+             var rotationStringFLIP =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(180)+"deg)"
+       var rotationStringDOUBLE =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*3)+"deg)"
+
+       //totalRotation/=360
 
      document.getElementById("iaue").setAttribute("style",
      
  "margin-left:10%;margin-right:15%;width:75%;display:flex;color:aquamarine;font-size:"+String(window.innerWidth/9.)+"px;text-align: center;transform-origin: 50% 50%;transform:rotate(-"+String(totalRotation)+"deg)"      )        
      document.getElementById("SE").setAttribute("style",rotationString2)        
-     document.getElementById("I").setAttribute("style",rotationString)        
+     document.getElementById("I").setAttribute("style",rotationStringFLIP)        
      document.getElementById("A").setAttribute("style",rotationString4)        
      document.getElementById("U").setAttribute("style",rotationString)        
       document.getElementById("E").setAttribute("style",rotationString3)      
       document.getElementById("S").setAttribute("style",rotationString5)      
-           document.getElementById("I2").setAttribute("style",rotationString)        
+           document.getElementById("I2").setAttribute("style",rotationStringDOUBLE)        
   
      document.getElementById("dot").setAttribute("style",rotationStringDOT)        
     setTimeout(solveout,10)

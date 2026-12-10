@@ -79,18 +79,20 @@
        var rotationString3 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
        var rotationStringDOT =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(totalRotation+180)+"deg)"
        var rotationString5 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
+       var rotationStringFLIP =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(180)+"deg)"
+       var rotationStringDOUBLE =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*3)+"deg)"
         //totalRotation/=360
-
+rotationStringDOUBLE
      document.getElementById("iaue").setAttribute("style",
      
  "margin-left:10%;margin-right:15%;width:75%;display:flex;color:aquamarine;font-size:"+String(window.innerWidth/9.)+"px;text-align: center;transform-origin: 50% 50%;transform:rotate(-"+String(totalRotation)+"deg)"      )        
      document.getElementById("SE").setAttribute("style",rotationString2)        
-     document.getElementById("I").setAttribute("style",rotationString)        
-     document.getElementById("A").setAttribute("style",rotationString4)        
-     document.getElementById("U").setAttribute("style",rotationString)        
+     document.getElementById("I").setAttribute("style",rotationStringFLIP)        
+     document.getElementById("A").setAttribute("style",rotationString)        
+     document.getElementById("U").setAttribute("style",rotationString4)        
       document.getElementById("E").setAttribute("style",rotationString3)      
       document.getElementById("S").setAttribute("style",rotationString5)      
-           document.getElementById("I2").setAttribute("style",rotationString)        
+           document.getElementById("I2").setAttribute("style",rotationStringDOUBLE)        
   
      document.getElementById("dot").setAttribute("style",rotationStringDOT)        
     setTimeout(solveout,10)
@@ -130,8 +132,8 @@
 
 
        <script>
-        if (!window.location.href.match(/z1z.fly/i))document.getElementById("seasons greeting").innerHTML=""
-       if (!window.location.href.match(/iaue.si/i))document.getElementById("iaue").innerHTML=""
+       if (!window.location.href.match(/z1z.fly/i))document.getElementById("seasons greeting").innerHTML=""
+     //  if (!window.location.href.match(/iaue.si/i))document.getElementById("iaue").innerHTML=""
         if (!window.location.href.match(/zonex.space/i)&&!window.location.href.match(/z1z.fly/i))document.getElementById("weeks").innerHTML=""
        </script>
 
