@@ -6603,13 +6603,15 @@ tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))
 tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
 tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
 
+let abTol = Math.abs(tol);
 let toleranceA = (//Math.pow
-    ((tolerance/tolerance)**(-1./tolerance+1.)))
+    ((abTol/abTol)**(-1./abTol+1.)))
 let toleranceB =(//Math.pow
-    ((tolerance/tolerance)**(-1.+tolerance)))
-    let toleranceAttached = Math.abs(tolerance**.5-tolerance**2);
-    let tolrooted =tolerance**.5;
-    let tolsquared =tolerance**2.;
+    ((abTol/abTol)**(-1.+abTol)))
+    let toleranceAttached = Math.abs(abTol**.5-abTol**2);
+    let tolrooted =abTol**.5;
+    let tolsquared =abTol**2.;
+
 for (let vv = 0.; vv<toleranceAttached;vv++)
 {
 if(takingToLong())break;
