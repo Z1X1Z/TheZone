@@ -6609,62 +6609,71 @@ let toleranceA = (//Math.pow
 let toleranceB =(//Math.pow
     ((abTol/abTol)**(-1.+abTol)))
     let toleranceAttached = Math.abs(abTol**.5-abTol**2);
-    let tolrooted =abTol**.5;
+    let tolrooted =abTol**.5;   
     let tolsquared =abTol**2.;
+
+
+let one1 = ((abTol*abTol)/abTol)/(abTol*(abTol/abTol))
+let one2 = (abTol*(abTol/abTol))/((abTol*abTol)/abTol)
+
+
+        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
 
 for (let vv = 0.; vv<toleranceAttached;vv++)
 {
 if(takingToLong())break;
+
+
 for (let ss = 0.; ss<tolrooted;ss++)
 {
-    
+                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
+
+
 if(takingToLong())break;
 
 tolerance=tolerance*toleranceA
+
+        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
+                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
+
+
 }
+
+
+
 for (let ss = 0.; ss<tolsquared;ss++)
 {
 if(takingToLong())break;
-
 tolerance/=toleranceB
+
+
+        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
+            tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
+
 }
+
+        tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
+
+
+
 }
+                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
 
 
 
+
+
+
+
+//0=1^-(0)
 
 
 
 
     }        //end highORlow 3
 
-/*THE ONE
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
 
-tolerance+=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance-=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-tolerance-=.5/(((2./Math.sign(tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-
-tolerance+=2./(((.5/Math.sign(tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-*/
-
-
-
-/*really cut's through the noise {base level
-tolerance+=.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(-tolerance))/2.)/.5)
-tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance))/.5)/2.)
-tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
-tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
-
-
-*/
-
-
-//console.log(tolerance)
+console.log(tolerance)
 
 
 
