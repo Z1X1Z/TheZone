@@ -6604,8 +6604,18 @@ tolerance+=2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(-tolerance
 tolerance-=-.5/(((2./Math.sign(-tolerance))/.5)/2.)-2./(((.5/Math.sign(tolerance))/2.)/.5)
 
 tolerance=tolerance*(//Math.pow
-    ((tolerance/tolerance**(-1./tolerance))))
-        }//end highORlow 3
+    ((tolerance/tolerance)**(-1./tolerance+1.)))
+tolerance/=(//Math.pow
+    ((tolerance/tolerance)**(-1.+tolerance)))
+
+
+
+
+
+
+
+
+    }        //end highORlow 3
 
 /*THE ONE
 tolerance-=-2./(((.5/Math.sign(-tolerance))/2.)/.5)-.5/(((2./Math.sign(tolerance))/.5)/2.)
