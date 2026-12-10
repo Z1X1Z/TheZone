@@ -6637,7 +6637,7 @@ tolerance = tolerance**one2
 
 
                     tolerance = Math.sign(tolsign)*(tolerance)
-                tolerance += tolsign
+                tolerance -= 1+tolsign
                     //tolerance-=Math.sign(tolerance)-1;
     }        //end highORlow 3
 
