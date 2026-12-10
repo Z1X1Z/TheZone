@@ -6618,60 +6618,33 @@ let one2 = (abTol*(abTol/abTol))/((abTol*abTol)/abTol)
 
 
         tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
-
 for (let vv = 0.; vv<toleranceAttached;vv++)
 {
 if(takingToLong())break;
-
+                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
 
 for (let ss = 0.; ss<tolrooted;ss++)
 {
-                    tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
-
-
 if(takingToLong())break;
-
 tolerance=tolerance*toleranceA
-
         tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
                     tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
-
-
 }
-
-
 
 for (let ss = 0.; ss<tolsquared;ss++)
 {
 if(takingToLong())break;
 tolerance/=toleranceB
-
-
         tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
             tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
-
 }
-
         tolerance = Math.sign(tolerance)*Math.abs(tolerance)**( one1)
-
-
 
 }
                     tolerance = Math.sign(tolerance)*Math.abs(tolerance)**(one2)
 
-
-
-
-
-
-
 //0=1^-(0)
-
-
-
-
     }        //end highORlow 3
-
 
 console.log(tolerance)
 
