@@ -52,7 +52,7 @@
 var iaueStyle="";
 
 var weekAltitude = 160
-var iaueAltitude=-350
+var iaueAltitude=-300
 
 function weekStyleSet(){
         weekSTYLE = "font-size: 40px; transform: translate(0%, "+ String(weekAltitude)+"%); "
@@ -79,15 +79,15 @@ setSTYLES();
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
-    var circleScale = 150;
+    var circleScale = 100;
 var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
         let firstCircleStyle="color:goldenrod; text-align: center;margin-right:5%;z-index: 3; font-size:"+sizeOfCircle1*2+"px;"+
-                      "  transform: translate(0%, -125%) rotate(0deg) ;"
+                      "  transform: translate(0%, -100%) rotate(0deg) ;"
 
             let    secondCircleStyle = "color:goldenrod;text-align: center;margin-right:5%;z-index: 3;font-size:"+sizeOfCircle2+"px;"+
-              "  transform: translate(0%, -250%) rotate(0deg); "
+              "  transform: translate(0%, -200%) rotate(0deg); "
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
@@ -200,9 +200,16 @@ rotationStringDOUBLE
         </script>
 
        <script>
-       if (window.location.href.match(/z1z.fly/i))document.getElementById("seasons greeting").innerHTML="♥ ❣︎ ♥ Merry ✶ Christmas  ♥ ❣︎ ♥"
-     /*  if (!window.location.href.match(/o.iaue.si/i))
-       
+       if (true||window.location.href.match(/z1z.fly/i))
+       {
+         weekAltitude = 50
+        document.getElementById("iaue").innerHTML=""
+
+ setSTYLES();
+
+        document.getElementById("seasons greeting").innerHTML="♥ ❣︎ ♥ Merry ✶ Christmas  ♥ ❣︎ ♥"
+       }
+       else if (!window.location.href.match(/o.iaue.si/i))
 {
  weekAltitude = 100
  iaueAltitude=-210  
@@ -211,7 +218,7 @@ rotationStringDOUBLE
  document.getElementById("firstCircle").innerHTML=""
         document.getElementById("secondCircle").innerHTML=""
        }
-        if (!window.location.href.match(/iaue.si/i))
+   else     if (!window.location.href.match(/iaue.si/i))
        {
          weekAltitude = 30
 
@@ -221,7 +228,7 @@ rotationStringDOUBLE
 
     }
 
-*/
+
 
 
 
