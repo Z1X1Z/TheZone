@@ -52,8 +52,7 @@ function shutdown(){
   toRemove();
             source.disconnect(analyser);
     source.disconnect();
-    audioX.close();
-    audioX=null
+    audioX.close().then(audioX=null);
     micOn = false;
    window.touchOnlyMode = false;
      renderer.setAnimationLoop(null)
