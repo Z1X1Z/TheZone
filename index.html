@@ -96,35 +96,35 @@ var sizeOfCircle2 = sizeOfCircle1/2.
           //          +"font-size:25px;"
 //+"font-size:"+sizeOfCircle1*2+"px;"
        +"color:blue;"
-    +"font-size:"+ String(fsc1*25 )+"px;"
 
         +"transform-origin: 50% 50%;"
              + "  transform: translate(0%, -100%) scale("+String(sizeOfCircle1*fsc2)+", "+String(sizeOfCircle1*fsc2   )+") rotate(0deg); "
+    +"font-size:"+ String(fsc1*25 )+"px;"
 
 
             let    secondCircleStyle = circleSTYLE
            // +"font-size:25px;"
-    +"font-size:"+ String(fsc2*25)+"px;"
 
        // +"font-size:"+sizeOfCircle2+"px;"
        +"color:red;"
             +"transform-origin: 50% 50%;"
              + "  transform: translate(0%, -200%) scale("+String(sizeOfCircle2*fsc1)+", "+String(sizeOfCircle2*fsc1    )+") rotate(0deg); "
-           
+               +"font-size:"+ String(fsc2*25)+"px;"
+
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
         if(sizeOfCircle1>=Math.log(2)*5)
         {sizeOfCircle1=sizeOfCircle2/2;
-            fsc2=fontsize       
-                fsc1=fontsize*2. 
+            fsc2=fontsize*2.        
+                fsc1=fontsize
 
         }
         if(sizeOfCircle2>=Math.log(2)*5)
         {
             sizeOfCircle2=sizeOfCircle1/2;
-              fsc1=fontsize       
-                fsc2=fontsize*2. 
+              fsc1=fontsize*2.        
+                fsc2=fontsize
         }
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
