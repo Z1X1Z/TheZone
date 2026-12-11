@@ -87,7 +87,7 @@ var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
         let firstCircleStyle=circleSTYLE
-                    +"font-size:300px;"
+                    +"font-size:50px;"
 +"margin-right:5%;"
 //+"font-size:"+sizeOfCircle1*2+"px;"
 
@@ -96,19 +96,19 @@ var sizeOfCircle2 = sizeOfCircle1/2.
 
 
             let    secondCircleStyle = circleSTYLE
-            +"font-size:300px;"
+            +"font-size:50px;"
             +"margin-right:5%;"
 
        // +"font-size:"+sizeOfCircle2+"px;"
       // +"color:blue;"
             +"transform-origin: 50% 50%;"
-             + "  transform: translate(0%, -200%) scale("+String(sizeOfCircle2)+", "+String(sizeOfCircle2    )+") rotate(0deg); "
+             + "  transform: translate(0%, -200%) scale("+String(sizeOfCircle2*2)+", "+String(sizeOfCircle2*2    )+") rotate(0deg); "
            
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
-        if(sizeOfCircle1>=Math.log(2))sizeOfCircle1=sizeOfCircle2/2;
-        if(sizeOfCircle2>=Math.log(2))sizeOfCircle2=sizeOfCircle1/2.;
+        if(sizeOfCircle1>=Math.log(2)*5)sizeOfCircle1=sizeOfCircle2/2;
+        if(sizeOfCircle2>=Math.log(2)*5)sizeOfCircle2=sizeOfCircle1/2.;
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
         setTimeout(coreThem,100)
