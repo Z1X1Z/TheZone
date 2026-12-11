@@ -5210,8 +5210,8 @@ vec2 s=p;
   if(zoomB<.25)edgeBoost*=sqrt(zoomB*4.);
   hyperCore-=edgeBoost;
 //    if(lengthP<81.) hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)-1./3.;
- //  hyperCore+=log2*2.*((27.-lengthP)/27.);
- if(inJesusJets) hyperCore-=log2*4.;
+ if(!inJesusJets) hyperCore+=log2*((27.-lengthP)/27.)/3.;
+ //if(inJesusJets) hyperCore-=log2*4.;
       if(abs(lfc)-zoomB<1.)hyperCore-=lfc/(lfc-zoomB);
 
   }

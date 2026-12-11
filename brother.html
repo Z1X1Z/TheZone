@@ -3899,9 +3899,10 @@ c = length(s);
 
  
   // if(lengthP<81.)
-  //if(inJesusJets)  hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)-1./3.;//should probably be lengthB
+ // if(inJesusJets)  hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)*log2*4.;//should probably be lengthB
    //else 
- // if(!inJesusJets) hyperCore+=log2*2.*((27.-lengthP)/27.);
+  if(!inJesusJets) hyperCore+=log2*((27.-lengthP)/27.)/3.;
+  
 // if(inJesusJets) hyperCore-=log2*4.;
 
   if(abs(lfc)-zoomB<1.)hyperCore-=lfc/(lfc-zoomB);
@@ -4002,7 +4003,7 @@ if(pollen&&!BURSTING)
      hyperCore+=.5;
 }
 
-if(lengthB<2./3.&&lengthB>1./3.)hyperCore+=1./3.;//log2;//udjust upper (top) core(s)
+//if(lengthB<2./3.&&lengthB>1./3.)hyperCore+=1./3.;//log2;//udjust upper (top) core(s)
 //else if (lengthB<SEVEYEStartAdj&&lengthB>2./3.//-sevMargin
 //);
 float LFCoverZoom =     lfc/zoom;
