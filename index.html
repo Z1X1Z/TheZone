@@ -127,20 +127,19 @@ coreThem()
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
-    var circleScale = 100;
+    var circleScale = 250;
 var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
-var scaleCorrection = 2;
     function coreThem(){
         let firstCircleStyle="color:goldenrod; text-align: center;"
                       + "display:grid; "
                       +"margin-right:5%;"
-+"font-size:"+sizeOfCircle1*scaleCorrection/2.+"px;"
++"font-size:"+sizeOfCircle1+"px;"
 
         +"transform-origin: 50% 50%;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
 
-            let    secondCircleStyle = "color:goldenrod;text-align: center;"
+            let    secondCircleStyle = "color:purple;text-align: center;"
               + "display:grid;"
                                     +"margin-right:5%;"
 
@@ -151,8 +150,8 @@ var scaleCorrection = 2;
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
-        if(sizeOfCircle1>=circleScale*scaleCorrection)sizeOfCircle1=sizeOfCircle2;
-        if(sizeOfCircle2>=circleScale)sizeOfCircle2=sizeOfCircle1/scaleCorrection;
+        if(sizeOfCircle1>=circleScale)sizeOfCircle1=sizeOfCircle2/2.;
+        if(sizeOfCircle2>=circleScale)sizeOfCircle2=sizeOfCircle1/2.;
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
         setTimeout(coreThem,100)
