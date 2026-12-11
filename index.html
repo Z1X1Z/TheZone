@@ -139,18 +139,18 @@ var sizeOfCircle2 = sizeOfCircle1/2.
         +"transform-origin: 50% 50%;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
 
-            let    secondCircleStyle = "color:gold;text-align: center;"
+            let    secondCircleStyle = "color:goldenrod;text-align: center;"
               + "display:grid;"
                                     +"margin-right:5%;"
 
-        +"font-size:"+sizeOfCircle2/2.+"px;"
+        +"font-size:"+sizeOfCircle2+"px;"
             +"transform-origin: 50% 50%;"
-             + "  transform: translate(0%, -200%)  scale(2,2) rotate(0deg); "
+             + "  transform: translate(0%, -200%) rotate(0deg); "
            
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
-        if(sizeOfCircle1>=circleScale)sizeOfCircle1=sizeOfCircle2/2;
+        if(sizeOfCircle1>=circleScale*2)sizeOfCircle1=sizeOfCircle2;
         if(sizeOfCircle2>=circleScale)sizeOfCircle2=sizeOfCircle1/2.;
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
