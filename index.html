@@ -79,6 +79,8 @@ setSTYLES();
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
+
+    /*
     var circleSTYLE = //"color:goldenrod;
     "text-align: center;"
           "vertical-align: top;"+//text-top
@@ -117,6 +119,46 @@ var sizeOfCircle2 = sizeOfCircle1/2.
         setTimeout(coreThem,100)
     }
 coreThem()
+*/
+
+
+
+
+
+    var circle1 = document.getElementById("firstCircle");
+    var circle2 = document.getElementById("secondCircle");
+    var circleScale = 100;
+var sizeOfCircle1 =circleScale
+var sizeOfCircle2 = sizeOfCircle1/2.
+    function coreThem(){
+        let firstCircleStyle="color:goldenrod; text-align: center;"
+                      + "display:block; "
+                      +"margin-right:5%;"
++"font-size:"+sizeOfCircle1*2+"px;"
+
+        +"transform-origin: 50% 50%;"
+                    +  "  transform: translate(0%, -100%) rotate(0deg) ;"
+
+            let    secondCircleStyle = "color:goldenrod;text-align: center;"
+              + "display:block;"
+                                    +"margin-right:5%;"
+
+        +"font-size:"+sizeOfCircle2+"px;"
+            +"transform-origin: 50% 50%;"
+             + "  transform: translate(0%, -200%) rotate(0deg); "
+           
+
+        sizeOfCircle1 *=Math.log(3);
+        sizeOfCircle2 *=Math.log(3);
+        if(sizeOfCircle1>=circleScale)sizeOfCircle1=sizeOfCircle2/2;
+        if(sizeOfCircle2>=circleScale)sizeOfCircle2=sizeOfCircle1/2.;
+        circle2.setAttribute("style",secondCircleStyle)
+        circle1.setAttribute("style",firstCircleStyle)
+        setTimeout(coreThem,100)
+    }
+coreThem()
+
+
 </script>
 </h1>
       
