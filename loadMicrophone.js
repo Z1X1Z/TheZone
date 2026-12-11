@@ -132,7 +132,6 @@ acl.start();
 
 if(!window.soundPermanentlyMuted&&window.notbooted){audioX=new AudioContext()
   window.notbooted=false;
-
         // engage touch only mode
                         console.log("Touch only mode!")
                         window.touchOnlyMode=true;
@@ -216,7 +215,7 @@ function activateTouchSound(){
 if(!touchonlysoundactive)
     if( (window.touchMode&&!window.muteTouchTouchVolume)
                                                                ||(!window.touchMode&&!window.muteVoiceTouchVolume)
-                                                               ||(window.touchOnlyMode&&!window.muteTouchTouchVolume)
+                                                               ||(window.touchOnlyMode&&window.muteTouchTouchVolume)
     )
     {
       touchonlysoundactive=true

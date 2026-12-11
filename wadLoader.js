@@ -461,7 +461,7 @@ function startSound(e){
     }
      touchMagnitude=Math.sqrt(y*y+x*x)/(Math.min(heightPX,widthPX))*2;
     let volume= window.touchVolume*-touchMagnitude/2.;
-    if(radialOctaveBoost)volume= -window.touchVolume*pressure*.125;
+    if(radialOctaveBoost)volume= window.touchVolume*pressure*.125;
 
     SonicTouchArray[id].initialAngleSound =(-Math.atan2(-x,-y)*flip+2.*pi)%(2*pi)
 
@@ -734,7 +734,7 @@ function followSound(e, SonicTouchArrayK){
                     touchMagnitude=Math.sqrt(y*y+x*x)/(Math.min(heightPX,widthPX))*2.
                     let volume= window.touchVolume*pressure*-touchMagnitude/2.;
 
-                    if(radialOctaveBoost)volume= -window.touchVolume*pressure*.25;
+                    if(radialOctaveBoost)volume= window.touchVolume*pressure*.25;
                     let lastAngleSound=SonicTouchArrayX[id].angleSound;
 
                     if(!window.grabStar) SonicTouchArrayX[id].angleSound=((( SonicTouchArrayX[id].angleSound- SonicTouchArrayX[id].initialAngleSound)+8.*pi+slipConstrainedPI)%(2*pi)+SonicTouchArrayX[id].initialAngleSound);

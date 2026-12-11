@@ -1176,7 +1176,8 @@ uniforms.feedTheLamb.value=!uniforms.feedTheLamb.value;
                      else if(key == "F" && event.altKey)
                      {
                     if(number!="no number")
-                        if(window.touchVolume<=1.)window.touchVolume=number;
+                        if(Math.abs(window.touchVolume)<=1.)window.touchVolume=-number;
+
                      }
 
                      else if(key == "N" && event.altKey)
@@ -1390,7 +1391,14 @@ else window.reframe =1./Math.sqrt(2.);//root2;
                                         else uniforms.upCoreCycler.value=Math.floor(Math.random()*144441)
                                       }
                                     }
-
+                
+                                  else if(key == "R" && event.altKey)
+                                    {
+                                      if (number!="no number")
+                                      {window.ConcertKey=number;
+                                      }
+                                      else window.ConcertKe
+                                    }
                                   else if(key == "M" && event.altKey)
                                     {
                                         uniforms.askyou.value=(uniforms.askyou.value+1)%2;

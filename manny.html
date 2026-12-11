@@ -378,7 +378,7 @@ let maxLetterDepth=-1;
 ">
                <br>
                 -->
-            <label for="ConcertKey">THE A Key Frequency (Should probably be "Concert A" 440 hz):</label>
+            <label for="ConcertKey">THE A Key Frequency (Starts at "Concert A" 440 hz)[.R]:</label>
            <input type="number" id="ConcertKey" name="ConcertKey" class="num" onkeyup="
                 number = 'no number'
 ;
@@ -395,7 +395,7 @@ else {window.ConcertKey=440.;uniforms.concertKeyTuning.value=440.;}
               <input type="number" id="TouchVolume" name="TouchVolume" class="num" onkeyup="
                                    number = 'no number'
 ;
-                   window.touchVolume=document.getElementById('TouchVolume').value
+                   window.touchVolume=-document.getElementById('TouchVolume').value
             if(window.wadLOADED)
                 for(var d = 0;d<DAWSonicTouchArray.length;d++)
                 {
@@ -434,7 +434,7 @@ radialWarp=b;
                       <input type="checkbox" id="StackOctaves" name="t"  onclick= "
                           key  = 'k';
                           callKey(new KeyboardEvent('keydown', {'key': key, 'altKey':true,'keyCode':key.charCodeAt(0)}));">
-                       <label for="StackOctaves">Concentric Octaves![.k]</label><br>
+                       <label for="StackOctaves">Concentric Octaves?![.k]</label><br>
                
                <input type="checkbox" id="Haptic" name="t"  onclick= "window.haptic = !window.haptic; mcphrth();">
                <label for="Haptic">Haptic Song (Android)</label>
