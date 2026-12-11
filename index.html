@@ -83,14 +83,19 @@ setSTYLES();
 var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
-        let firstCircleStyle="color:goldenrod; text-align: center;margin-right:5%;z-index: 3; "
+        let firstCircleStyle="color:goldenrod; text-align: center;"
+                      + "display:block; "
++"font-size:"+sizeOfCircle1*2+"px;"
+
         +"transform-origin: 50% 50%;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
-+"font-size:"+sizeOfCircle1*2+"px;"
-            let    secondCircleStyle = "color:goldenrod;text-align: center;margin-right:5%;z-index: 3;"
+
+            let    secondCircleStyle = "color:goldenrod;text-align: center;"
+              + "display:block;"
+        +"font-size:"+sizeOfCircle2+"px;"
             +"transform-origin: 50% 50%;"
              + "  transform: translate(0%, -200%) rotate(0deg); "
-        +"font-size:"+sizeOfCircle2+"px;"
+           
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
@@ -203,17 +208,8 @@ rotationStringDOUBLE
         </script>
 
        <script>
-        
-       if (window.location.href.match(/z1z.fly/i))
-       {
-         weekAltitude = 50
-        document.getElementById("iaue").innerHTML=""
-
- setSTYLES();
-
-        document.getElementById("seasons greeting").innerHTML="♥ ❣︎ ♥ Merry ✶ Christmas  ♥ ❣︎ ♥"
-       }
-       else if (!window.location.href.match(/o.iaue.si/i))
+       if(true){
+        if (!window.location.href.match(/o.iaue.si/i))
 {
  weekAltitude = 100
  iaueAltitude=-210  
@@ -234,11 +230,21 @@ rotationStringDOUBLE
 
 
 
+       if (window.location.href.match(/z1z.fly/i))
+       {
+         weekAltitude = 25
+        document.getElementById("iaue").innerHTML=""
+
+ setSTYLES();
+
+        document.getElementById("seasons greeting").innerHTML="♥ ❣︎ ♥ Merry ✶ Christmas  ♥ ❣︎ ♥"
+       }
 
 
 
      //   if (!window.location.href.match(/zonex.space/i)&&!window.location.href.match(/z1z.fly/i))document.getElementById("weeks").innerHTML=""
-       </script>
+       }
+     </script>
 
 
 
