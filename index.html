@@ -79,20 +79,20 @@ setSTYLES();
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
-    
+    var circleSTYLE = "color:goldenrod;text-align: center;"
+            "vertical-align: middle;"+
+              + "display:grid;";
     var circleScale = 100;
 var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
-        let firstCircleStyle="color:goldenrod; text-align: center;"
-                      + "display:grid; "
+        let firstCircleStyle=circleSTYLE
 +"font-size:"+sizeOfCircle1*2+"px;"
 
         +"transform-origin: 50% 50%;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
 
-            let    secondCircleStyle = "color:goldenrod;text-align: center;"
-              + "display:grid;"
+            let    secondCircleStyle = circleSTYLE
         +"font-size:"+sizeOfCircle2+"px;"
             +"transform-origin: 50% 50%;"
              + "  transform: translate(0%, -200%) rotate(0deg); "
@@ -209,7 +209,7 @@ rotationStringDOUBLE
         </script>
 
        <script>
-       if(true){
+       if(false){
         if (!window.location.href.match(/o.iaue.si/i))
 {
  weekAltitude = 100
