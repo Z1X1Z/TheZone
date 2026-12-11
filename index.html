@@ -79,9 +79,12 @@ setSTYLES();
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
+    var fontsize = 1;
+    var fsc1 = ""
+    var fsc2 = ""
     var circleSTYLE = //"color:goldenrod;
     "text-align: center;"
-          "vertical-align: top;"+//text-top
+         //s "vertical-align: top;"+//text-top
               + "display:grid;";
               +"margin-right:5%;"
 
@@ -90,27 +93,39 @@ var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
         let firstCircleStyle=circleSTYLE
-                    +"font-size:25px;"
+          //          +"font-size:25px;"
 //+"font-size:"+sizeOfCircle1*2+"px;"
        +"color:blue;"
+    +"font-size:"+ String(fsc1*25 )+"px;"
 
         +"transform-origin: 50% 50%;"
-             + "  transform: translate(0%, -100%) scale("+String(sizeOfCircle1*2)+", "+String(sizeOfCircle1*2   )+") rotate(0deg); "
+             + "  transform: translate(0%, -100%) scale("+String(sizeOfCircle1*fsc2)+", "+String(sizeOfCircle1*fsc2   )+") rotate(0deg); "
 
 
             let    secondCircleStyle = circleSTYLE
-            +"font-size:25px;"
+           // +"font-size:25px;"
+    +"font-size:"+ String(fsc2*25)+"px;"
 
        // +"font-size:"+sizeOfCircle2+"px;"
        +"color:red;"
             +"transform-origin: 50% 50%;"
-             + "  transform: translate(0%, -200%) scale("+String(sizeOfCircle2*2)+", "+String(sizeOfCircle2*2    )+") rotate(0deg); "
+             + "  transform: translate(0%, -200%) scale("+String(sizeOfCircle2*fsc1)+", "+String(sizeOfCircle2*fsc1    )+") rotate(0deg); "
            
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
-        if(sizeOfCircle1>=Math.log(2)*5)sizeOfCircle1=sizeOfCircle2/2;
-        if(sizeOfCircle2>=Math.log(2)*5)sizeOfCircle2=sizeOfCircle1/2.;
+        if(sizeOfCircle1>=Math.log(2)*5)
+        {sizeOfCircle1=sizeOfCircle2/2;
+            fsc2=fontsize*2.        
+                fsc1=fontsize
+
+        }
+        if(sizeOfCircle2>=Math.log(2)*5)
+        {
+            sizeOfCircle2=sizeOfCircle1/2;
+              fsc1=fontsize*2.        
+                fsc2=fontsize
+        }
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
         setTimeout(coreThem,100)
