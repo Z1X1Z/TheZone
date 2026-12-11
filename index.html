@@ -83,13 +83,14 @@ setSTYLES();
 var sizeOfCircle1 =circleScale
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
-        let firstCircleStyle="color:goldenrod; text-align: center;margin-right:5%;z-index: 3; font-size:"+sizeOfCircle1*2+"px;"
+        let firstCircleStyle="color:goldenrod; text-align: center;margin-right:5%;z-index: 3; "
         +"transform-origin: 50% 50%;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
-
-            let    secondCircleStyle = "color:goldenrod;text-align: center;margin-right:5%;z-index: 3;font-size:"+sizeOfCircle2+"px;"
++"font-size:"+sizeOfCircle1*2+"px;"
+            let    secondCircleStyle = "color:goldenrod;text-align: center;margin-right:5%;z-index: 3;"
             +"transform-origin: 50% 50%;"
              + "  transform: translate(0%, -200%) rotate(0deg); "
+        +"font-size:"+sizeOfCircle2+"px;"
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
@@ -202,7 +203,7 @@ rotationStringDOUBLE
         </script>
 
        <script>
-        
+        /*
        if (window.location.href.match(/z1z.fly/i))
        {
          weekAltitude = 50
@@ -231,7 +232,7 @@ rotationStringDOUBLE
 
     }
 
-
+*/
 
 
 
