@@ -127,14 +127,14 @@ coreThem()
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
-    var circleScale = 250;
-var sizeOfCircle1 =circleScale
+    var circleScale = 400;
+var sizeOfCircle1 =1
 var sizeOfCircle2 = sizeOfCircle1/2.
     function coreThem(){
         let firstCircleStyle="color:gold; text-align: center;"
                       + "display:grid; "
                       +"margin-right:5%;"
-+"font-size:"+sizeOfCircle1+"px;"
++"font-size:"+Number(sizeOfCircle1*circleScale)+"px;"
 
         +"transform-origin: 50% 50%;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
@@ -143,15 +143,15 @@ var sizeOfCircle2 = sizeOfCircle1/2.
               + "display:grid;"
                                     +"margin-right:5%;"
 
-        +"font-size:"+sizeOfCircle2+"px;"
+        +"font-size:"+Number(sizeOfCircle2*circleScale)+"px;"
             +"transform-origin: 50% 50%;"
              + "  transform: translate(0%, -200%) rotate(0deg); "
            
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
-        if(sizeOfCircle1>=circleScale)sizeOfCircle1=sizeOfCircle2/2.;
-        if(sizeOfCircle2>=circleScale)sizeOfCircle2=sizeOfCircle1/2.;
+        if(sizeOfCircle1>=Math.log(2))sizeOfCircle1=sizeOfCircle2/2.;
+        if(sizeOfCircle2>=Math.log(2))sizeOfCircle2=sizeOfCircle1/2.;
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
         setTimeout(coreThem,100)
@@ -261,7 +261,7 @@ rotationStringDOUBLE
         </script>
 
        <script>
-       if(false){
+       if(true){
         if (!window.location.href.match(/o.iaue.si/i))
 {
  weekAltitude = 100
