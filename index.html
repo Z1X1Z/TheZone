@@ -127,7 +127,7 @@ coreThem()
 
     var circle1 = document.getElementById("firstCircle");
     var circle2 = document.getElementById("secondCircle");
-    var circleScale = 300;
+    var circleScale = 200;
 var sizeOfCircle1 =1
 var sizeOfCircle2 = sizeOfCircle1/2.
 var circleStyle = "text-align: center;"
@@ -136,12 +136,12 @@ var circleStyle = "text-align: center;"
                               +"transform-origin: 50% 50%;"
     function coreThem(){
         let firstCircleStyle="color:gold; "+circleStyle
-                  +"vertical-align: sub;"
+                  +"vertical-align: text-top;"
 
                     +"font-size:"+Number(sizeOfCircle1*circleScale)+"px;"
                     +  "  transform: translate(0%, -100%) rotate(0deg) ;"
             let    secondCircleStyle = "color:plum;text-align: center;"
-                        +"vertical-align: super;"
+                        +"vertical-align: text-bottom;"
 
                                     +"margin-right:5%;"
 
