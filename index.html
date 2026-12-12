@@ -150,8 +150,8 @@ var sizeOfCircle2 = sizeOfCircle1/2.
 
         sizeOfCircle1 *=Math.log(3);
         sizeOfCircle2 *=Math.log(3);
-        if(sizeOfCircle1>=Math.log(2))sizeOfCircle1=sizeOfCircle2/2.;
-        if(sizeOfCircle2>=Math.log(2))sizeOfCircle2=sizeOfCircle1/2.;
+        if(sizeOfCircle1>=Math.log(2)*2)sizeOfCircle1=sizeOfCircle2/2;
+        if(sizeOfCircle2>=Math.log(2)*2)sizeOfCircle2=sizeOfCircle1/2;
         circle2.setAttribute("style",secondCircleStyle)
         circle1.setAttribute("style",firstCircleStyle)
         setTimeout(coreThem,100)
@@ -261,7 +261,7 @@ rotationStringDOUBLE
         </script>
 
        <script>
-       if(true){
+       if(false){
         if (!window.location.href.match(/o.iaue.si/i))
 {
  weekAltitude = 100
