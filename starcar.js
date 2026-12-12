@@ -6641,7 +6641,7 @@ tolerance = tolerance**one2
                     //tolerance-=Math.sign(tolerance)-1;
     }        //end highORlow 3
 
-console.log(tolerance)
+//console.log(tolerance)
 
 
 
