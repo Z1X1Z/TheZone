@@ -3418,9 +3418,9 @@ sevMargin/=8./SEVEYEPush;
 float lengthP = length(p);
 
     
-      float outer_tinsel_limit = -(sqrt(abs(zoom))-zoom*zoom+pow(zoom,zoom)+zoom)*lfc*2.;//*(lfc+1./zoom);
+      float outer_tinsel_limit = -abs(2.*((sqrt((zoom))-zoom*zoom+pow(zoom,zoom)+zoom))*lfc*(sqrt2));//*(lfc+1./zoom);
    //if(lengthP<2.)outer_tinsel_limit=0.;
-       float tinsel_limit=((sqrt(abs(zoom))-zoom*zoom)*lfc)/wingsOfRighteousness;
+       float tinsel_limit=abs((sqrt((zoom))-abs(zoom*zoom))*lfc)/((wingsOfRighteousness));//the final coefficient on the tinsel_limits is uncertain
      
 
        
