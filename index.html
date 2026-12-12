@@ -9,7 +9,7 @@
     <meta name="og:type" content="Prayer game gem play!">
     <meta name="og:image" content="game.png">
 
-  <link rel="icon" type="image/x-icon" href="/faviclover.ico">
+  <link rel="icon" type="image/x-icon" href="/thunderico.png">
       <link rel="stylesheet" href="STYLER.css">
 </head>
 <body style=" margin: 0;
@@ -17,10 +17,9 @@
    
 
        <div id="seasons greeting" style="font-size: 2em; color:red; background-color: green; text-align: center; width: 100%; margin-left: 0%; 
-    top: 0px;
-    margin-top: 0px;
+    top: 0px;   margin-top: 0px;
 ">
-        ♥ ❣︎ ♥ Merry ✶ Christmas  ♥ ❣︎ ♥</div>
+        </div>
   
  <script src="OFFLINEonlineSwitch.js"></script>
     <div class=onofflineBG id="background_wrap"></div>
@@ -29,12 +28,148 @@
         if(window.online)nf[0].style = "background-image: url('https://cdn.jsdelivr.net/gh/Z1X1Z/zonex_jsdelivr/lionandlamb.png');"
         else nf[0].style = "background-image: url('lionandlamb.png');"
     </script>
-
-
+<b>
+        <div id="weeks" class="weeks" style = "font-size: 40px; transform: translate(0%, 150%) rotate(0deg) ;"
+></div>
+</b>
 <h1>
-<div id = "iaue" style=" text-align: center;transform-origin: 50% 50%">
-<div id = "I2">i</div><div id = "SE"><div  id = "E">e<div id="dot" style = "display:inline-block;">.</div></div><div id = "S">s</div></div><div  id = "U">u</div><div  id = "A">a</div><div id = "I" style="display: inline-block;">i</div>
+
+    
 </div>
+    <div id="firstCircle"style="text-align: center;margin-right:5%;font-size: 200px;">〇</div>
+
+    
+</div>
+    <div id="secondCircle" style="color:gold; text-align: center;margin-right:5%; font-size: 100px;
+    transform: translate(-100%, 50%) rotate(0deg) translate(100%, -150%);">〇</div>
+
+<div id = "iaue" style=" text-align: center;transform-origin: 50% 50%;">
+<div id = "I2">i</div><div id = "SE"><div  id = "E">e<div id="dot" style = "display:inline-block;">.</div></div><div id = "S">s</div></div><div  id = "U">u</div><div  id = "A">a</div><div id = "I" style="display: inline-block;">i</div>
+
+<script>
+
+    var weekSTYLE =""
+var iaueStyle="";
+
+var weekAltitude = 160
+var iaueAltitude=-300
+
+function weekStyleSet(){
+        weekSTYLE = "font-size: 40px; transform: translate(0%, "+ String(weekAltitude)+"%); "
+            document.getElementById("weeks").setAttribute("style",weekSTYLE)
+
+
+}
+ function setIAUEstyle(){
+    
+    iaueStyle="margin-left:10%;margin-right:15%;width:75%;display:flex;color:aquamarine;text-align: center;"
+ +" transform-origin:50%; "
+ +" transform: translate(0%, "+String(iaueAltitude)+"%) "//string appended to here later, this is the end of the string
+}
+
+function setSTYLES(){
+weekStyleSet();
+setIAUEstyle();
+}
+
+setSTYLES();
+
+  //  var weekShiftStyleTOPiaueOFF = "transform: translate(0%, 25%) rotate(0deg) ;"
+
+
+    var circle1 = document.getElementById("firstCircle");
+    var circle2 = document.getElementById("secondCircle");
+
+    /*
+    var circleSTYLE = //"color:goldenrod;
+    "text-align: center;"
+          "vertical-align: top;"+//text-top
+              + "display:grid;";
+    var circleScale = 1;
+var sizeOfCircle1 =circleScale
+var sizeOfCircle2 = sizeOfCircle1/2.
+    function coreThem(){
+        let firstCircleStyle=circleSTYLE
+                    +"font-size:50px;"
++"margin-right:5%;"
+//+"font-size:"+sizeOfCircle1*2+"px;"
+       +"color:lightgrey;"
+
+        +"transform-origin: 50% 50%;"
+             + "  transform: translate(0%, -100%) scale("+String(sizeOfCircle1)+", "+String(sizeOfCircle1   )+") rotate(0deg); "
+
+
+            let    secondCircleStyle = circleSTYLE
+            +"font-size:50px;"
+            +"margin-right:5%;"
+
+       // +"font-size:"+sizeOfCircle2+"px;"
+       +"color:darkgrey;"
+            +"transform-origin: 50% 50%;"
+             + "  transform: translate(0%, -200%) scale("+String(sizeOfCircle2)+", "+String(sizeOfCircle2   )+") rotate(0deg); "
+           
+
+        sizeOfCircle1 *=Math.log(3);
+        sizeOfCircle2 *=Math.log(3);
+         if(sizeOfCircle2>=Math.log(2)*5)sizeOfCircle2=sizeOfCircle1/2.;
+              if(sizeOfCircle1>=Math.log(2)*5)sizeOfCircle1=sizeOfCircle2/2. ;
+
+        circle2.setAttribute("style",secondCircleStyle)
+        circle1.setAttribute("style",firstCircleStyle)
+        setTimeout(coreThem,100)
+    }
+coreThem()
+*/
+
+
+
+
+
+    var circle1 = document.getElementById("firstCircle");
+    var circle2 = document.getElementById("secondCircle");
+    var circleScale = 150;
+var sizeOfCircle1 =0.
+var sizeOfCircle2 = 1
+var circleStyle = "text-align: center;"
+                      + "display:grid; "
+                      +"margin-right:5%;"
+                              +"transform-origin: 50% 50%;"
+    function coreThem(){
+        let firstCircleStyle="color:gold; "+circleStyle
+                  +"vertical-align: bottom;"
+
+                    +"font-size:"+Number(sizeOfCircle1*circleScale)+"px;"
+                    +  "  transform: translate(0%, -100%) rotate(0deg) ;"
+            let    secondCircleStyle = "color:plum;text-align: center;"
+                        +"veritcal-align: top;"
+
+                                    +"margin-right:5%;"
+
+        +"font-size:"+Number(sizeOfCircle2*circleScale)+"px;"
+            +"transform-origin: 50% 50%;"
+             + "  transform: translate(0%, -200%) rotate(0deg); "
+           
+
+        sizeOfCircle1 *=Math.log(3);
+        sizeOfCircle2 *=Math.log(3);
+        if(sizeOfCircle1>=Math.log(2)*2)
+            {
+        if(sizeOfCircle2!=0)sizeOfCircle1=sizeOfCircle2/2;
+        else sizeOfCircle2=Math.log(2);
+    }
+        if(sizeOfCircle2>=Math.log(2)*2)
+    {
+        if(sizeOfCircle1!=0)sizeOfCircle2=sizeOfCircle1/2;
+        else sizeOfCircle1=Math.log(2);
+    }
+        circle2.setAttribute("style",secondCircleStyle)
+        circle1.setAttribute("style",firstCircleStyle)
+        setTimeout(coreThem,100)
+    }
+coreThem()
+
+
+</script>
 </h1>
       
     <div class="textSHADOW" style="
@@ -49,6 +184,9 @@
     let phase = -1
     let justReversed = false;
       function solveout(){
+         if(document.getElementById("iaue").innerHTML!="")
+         {
+
  var criticalValues = Math.abs((.5-Math.abs(1.-((totalRotation+90)%360)*2/360))*2);
       
  totalRotation+=1.*(criticalValues**.5+criticalValues*criticalValues)*phase
@@ -79,27 +217,32 @@
        var rotationString3 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
        var rotationStringDOT =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(totalRotation+180)+"deg)"
        var rotationString5 =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*2)+"deg)"
+       var rotationStringFLIP =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(180)+"deg)"
+       var rotationStringDOUBLE =     "display: inline-block; text-align: center;transform-origin: 50% 50%;transform:rotate("+String(-totalRotation*3)+"deg)"
         //totalRotation/=360
-
+rotationStringDOUBLE
      document.getElementById("iaue").setAttribute("style",
-     
- "margin-left:10%;margin-right:15%;width:75%;display:flex;color:aquamarine;font-size:"+String(window.innerWidth/9.)+"px;text-align: center;transform-origin: 50% 50%;transform:rotate(-"+String(totalRotation)+"deg)"      )        
+    "font-size:"+String(window.innerWidth/9.)+"px;"+
+     iaueStyle
+     +" rotate(-"+String(totalRotation)+"deg);" 
+
+     )        
      document.getElementById("SE").setAttribute("style",rotationString2)        
-     document.getElementById("I").setAttribute("style",rotationString)        
-     document.getElementById("A").setAttribute("style",rotationString4)        
-     document.getElementById("U").setAttribute("style",rotationString)        
+     document.getElementById("I").setAttribute("style",rotationStringFLIP)        
+     document.getElementById("A").setAttribute("style",rotationString)        
+     document.getElementById("U").setAttribute("style",rotationString4)        
       document.getElementById("E").setAttribute("style",rotationString3)      
       document.getElementById("S").setAttribute("style",rotationString5)      
-           document.getElementById("I2").setAttribute("style",rotationString)        
+           document.getElementById("I2").setAttribute("style",rotationStringDOUBLE)        
   
      document.getElementById("dot").setAttribute("style",rotationStringDOT)        
-    setTimeout(solveout,10)
-
+   setTimeout(solveout,10)
+            }
     }
    solveout();
 </script>
     <h2>
-    <div id="weeks" class="weeks"></div>
+
     </h2>
     <script>
 
@@ -127,21 +270,52 @@
 
         </script>
 
-
-
        <script>
-        if (!window.location.href.match(/z1z.fly/i))document.getElementById("seasons greeting").innerHTML=""
-       if (!window.location.href.match(/iaue.si/i))document.getElementById("iaue").innerHTML=""
-        if (!window.location.href.match(/zonex.space/i)&&!window.location.href.match(/z1z.fly/i))document.getElementById("weeks").innerHTML=""
-       </script>
+       if(window.online){
+        if (!window.location.href.match(/o.iaue.si/i))
+{
+ weekAltitude = 100
+ iaueAltitude=-210  
+ setSTYLES();
+
+ document.getElementById("firstCircle").innerHTML=""
+        document.getElementById("secondCircle").innerHTML=""
+       }
+        if (!window.location.href.match(/iaue.si/i))
+       {
+         weekAltitude = 30
+
+        setSTYLES();
+
+        document.getElementById("iaue").innerHTML=""
+
+    }
+
+
+
+       if (window.location.href.match(/z1z.fly/i))
+       {
+         weekAltitude = 25
+        document.getElementById("iaue").innerHTML=""
+
+ setSTYLES();
+
+        document.getElementById("seasons greeting").innerHTML="♥ ❣︎ ♥ Merry ✶ Christmas  ♥ ❣︎ ♥"
+       }
+
+
+
+     //   if (!window.location.href.match(/zonex.space/i)&&!window.location.href.match(/z1z.fly/i))document.getElementById("weeks").innerHTML=""
+       }
+     </script>
 
 
 
 
 <h1>
-<div style="margin-left: 9.876543210%; margin-right:9.876543210%;">
-        Hi! <a href="stretchy.html">This is Manny,</a> short for Immanuel.  He appeared Face (of God) first from the Mandelbrot fractal while I was developing this singing game.  
-This site comes with love from and for Jesus who simply came in the flesh and in the divine blood and in the Holy Spirit.  To play cleave with love to good; play this gem of a game with prayer!
+<div style="margin-left: 9.876543210%; margin-right:9.876543210%; text-align: justify;">
+        Hi! <a href="stretchy.html" >This is Manny,</a> short for Immanuel.  He appeared Face (of God) first from the Mandelbrot fractal while I was developing this singing game.  
+This site comes with love from and for Jesus who came, from Heaven here to Earth, in the flesh and in the divine blood and in the Holy Spirit.  To win, cleave with love to the good God; play this gem of a game with prayer!
 </div>
 <p>
                       <input class="engage" type="checkbox" id="Full Screen"style="color:green" name="t"  onchange= "
@@ -963,7 +1137,7 @@ and they will reign on the earth.”<p></p></i></b>
                 <p><a href="tidbits.html">Tidbits</a></p>
                 <p><a href="fibget.html">Fibgetti Spinner</a></p>
 
-        Email me: zonexenoz@gmail.com<p></p>
+        Email <a href="XKXH.html">me</a>: zonexenoz@gmail.com<p></p>
         <a href="ideas.html">e^2=emc^2=PVnRT=PVNkT</a><p></p>
         <a href="memorizer.html">Memorizer</a><p></p>
         <a href="miscellaneous.html">Miscellaneous</a><p></p>
