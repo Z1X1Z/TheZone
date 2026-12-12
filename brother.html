@@ -3417,11 +3417,10 @@ sevMargin*=SEVEYEStart/2.;
 sevMargin/=8./SEVEYEPush;
 float lengthP = length(p);
 
-    
-      float outer_tinsel_limit = -abs(2.*((sqrt((zoom))-zoom*zoom+pow(zoom,zoom)+zoom))*lfc*(sqrt2));//*(lfc+1./zoom);
-   //if(lengthP<2.)outer_tinsel_limit=0.;
+      float outer_tinsel_limit = -abs(2.*((sqrt((zoom))-zoom*zoom+pow(zoom,zoom)+zoom))*lfc)*(sqrt2);//*(lfc+1./zoom);
        float tinsel_limit=abs((sqrt((zoom))-abs(zoom*zoom))*lfc)/((wingsOfRighteousness));//the final coefficient on the tinsel_limits is uncertain
      
+
 
        
  float reframe =   1.;
