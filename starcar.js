@@ -6640,7 +6640,7 @@ tolerance = tolerance**one2
                 tolerance -= 1+tolsign
                             
                 
-                tolerance = -tolerance
+                tolerance = (-tolerance-1)
 
 
                 //tolerance*=-1
