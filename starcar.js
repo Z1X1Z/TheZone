@@ -2905,11 +2905,20 @@ let ONbypass;
 let lastTIMEUNIFORM = 0.;
 
 let lowAmpFreq = 1;
-
+let meditation = "We love Jesus and God! We love God and Jesus!"
+function SingPraise(meditation){
+      for(let songOfPraise = 0; songOfPraise<meditation.length-1; songOfPraise++)
+    {
+        meditation+=(meditation.slice(0,1))
+        meditation=meditation.slice(1,meditation.length)
+        return meditation
+    }
+}
 function animate(timestamp) {
+  SingPraise(meditation);
 
 
-     if(!window.rezUpgradeBypass&&!window.reZSet) 
+  if(!window.rezUpgradeBypass&&!window.reZSet) 
      {
         var piEslice = piE;
 if(zoom<.5)
@@ -5327,7 +5336,7 @@ if(window.fibgetti) {
 
     //  renderer.forceContextLoss ()
     //  renderer.forceContextRestore ( )
-      
+      meditation=SingPraise(meditation);      
 }
 document.addEventListener("visibilityChange", () => {
     if (document.hidden) {
