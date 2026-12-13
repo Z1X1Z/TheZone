@@ -1997,14 +1997,14 @@ vec3 paddles(vec2 vUvCentered){
 
         float increments = 100.;
         float gabrielsHornTuner=//1./
-        pow(.5/(mod(floor((        mod(-flipStar*note,1.)
+        pow(.5/(mod(floor((        mod(flipStar*note,1.)
 )*increments)*abs(u.y),2.)),2.)
   ;
 
   gabrielsHornTuner=sign(gabrielsHornTuner)*sqrt(abs(gabrielsHornTuner));
         if(gabrielsHornTuner<(.5+abs(u.y)))gabrielsHornTuner=1.;
-        else if (gabrielsHornTuner>-(.5+abs(u.y)))gabrielsHornTuner = -1.;
-        else gabrielsHornTuner=.5;
+        //else if (gabrielsHornTuner>-(.5+abs(u.y)))gabrielsHornTuner = -1.;
+        else gabrielsHornTuner=-1.;
         gabrielsHornTuner*=brelued;
         return vec3(gabrielsHornTuner);
     }

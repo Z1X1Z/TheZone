@@ -6652,13 +6652,19 @@ tolerance = tolerance**one2
 
                 tolerance = (-tolerance)
 
+
+                if(Math.abs(tolerance)>2**15 ||Math.abs(tolerance)<.5**15)
+                    { console.log("tolerance too big or small")
+                        tolerance=.5
+                    }
                 //tolerance*=-1
 
                // tolerance=Math.sign*Math.log(Math.abs(tolerance))
                     //tolerance-=Math.sign(tolerance)-1;
+                    console.log(tolerance)
+
     }        //end highORlow 3
 
-//console.log(tolerance)
 
 
 
