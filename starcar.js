@@ -6646,17 +6646,20 @@ tolerance = tolerance**one2
 
 
                     tolerance = Math.sign(tolsign)*(tolerance)
-                tolerance -= (1+tolsign)*2
+                tolerance -= (1+tolsign)*2.
                             
-                tolerance=(tolsign)*2**((tolerance-1.5))
+                tolerance=(tolsign)*2**(((.25*tolerance)/3.))
 
                 tolerance = (-tolerance)
 
 
-                if(Math.abs(tolerance)>2**15 ||Math.abs(tolerance)<.5**15)
+                if(Math.abs(tolerance)>2**15)
                     { console.log("tolerance too big or small")
-                        tolerance=.5
+                       tolerance=1.
                     }
+                    else if (Math.abs(tolerance)<.5**15)
+                                               tolerance=0.
+
                 //tolerance*=-1
 
                // tolerance=Math.sign*Math.log(Math.abs(tolerance))
