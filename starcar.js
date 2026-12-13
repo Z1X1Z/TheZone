@@ -6648,9 +6648,9 @@ tolerance = tolerance**one2
                     tolerance = Math.sign(tolsign)*(tolerance)
                 tolerance -= (1+tolsign)*2
                             
-                
-                tolerance = (-tolerance)
+                tolerance=(tolsign)*2**((tolerance-1.5))
 
+                tolerance = (-tolerance)
 
                 //tolerance*=-1
 

@@ -1992,9 +1992,24 @@ vec3 paddles(vec2 vUvCentered){
     else ret=vec3(0.);
     return ret;
     }
-   vec4 waveForm(){
+    vec3 tuner(vec2 u)
+    {
+
+        float increments = 100.;
+        float gabrielsHornTuner=//1./
+        pow(.5/(mod(floor((        mod(-flipStar*note,1.)
+)*increments)*abs(u.y),2.)),2.)
+  ;
+
+        if(brelued==1.&&gabrielsHornTuner<(.5+abs(u.y)))gabrielsHornTuner=.5;
+        else if(brelued==-1.&&gabrielsHornTuner>-(.5+abs(u.y)))gabrielsHornTuner=.5;
+        else gabrielsHornTuner=1.;
+        return vec3(gabrielsHornTuner);
+    }
+   vec4 waveForm(float pillarHeight){
+    float vUvADJ = vUv.y+pillarHeight*2.;
        vec4 ret=vec4(0.);//1.,.5,1.,1.);
-       if((1.-vUv.y)<.25){
+       if((1.-vUvADJ)<.25){
            
           // vec2 flatScreen=1.-vUv;
           // flatScreen*=2.;
@@ -2004,7 +2019,7 @@ vec3 paddles(vec2 vUvCentered){
    // float frAmp = texture2D(audioBuffer, vec2(pow(abs(.5-vUv.x)*2.,2.)/2./
                                             //  pow(2.,(note)/12.+4.)*440. ,0.)).r;//adjusted to pitch
 
-   if (log(abs(frAmp)*(1./(1.-vUv.y))*(resolution.x/max(
+   if (log(abs(frAmp)*(1./(1.-vUvADJ))*(resolution.x/max(
                                                      resolution.x,resolution.y)))>1.) ret = vec4(sign(frAmp));
    
    }
@@ -5400,7 +5415,7 @@ if(p.x>0.){if(p.x>.333)b+=vec4(musculature(p,t),0.);}
 return b+vec4(legs(p,t/33.3),0.);}
                         float pillarScale = 25.;
 
-vec3 sevenPillars(vec2 p){
+vec3 sevenPillars(vec2 p,float excentricity){
                       float pillarHeight = pillarScale/max(resolution.x,resolution.y);
 
     float screenBase = pillarHeight;
@@ -5412,8 +5427,8 @@ vec3 ret = vec3(0.);
 
         const float pillarDepth = 3333.;
        float pillars=0.;
-       if (p.x>0.) pillars = totalAmp*pillarDepth;
-       else pillars = (1./totalAmp);
+       if (p.x>0.) pillars = excentricity*pillarDepth;
+       else pillars = (1./excentricity);
     if (pillars<0.) pillars=0.;
       p*=pillars;
       vec2 s=p;
@@ -5927,13 +5942,20 @@ vec3 pongBall = vec3(0.);
 
 
                                  vec3 pillar = vec3(0.);
+                                                float tunerHeight = pillarScale/max(resolution.x,resolution.y)*.8;
+
                                  if(volume!=1.)
                                  {
                                     
                                     vec2 pillarStretch = vec2(vUv.y,(vUv.x-.5-sign(vUv.x-.5)/Ybookishness/2.));//*(bookishness-1.)/bookishness);
                                 if(inseyedOut==0)pillarStretch = vec2(vUv.y,(vUv.x-.5));
 
-                                 pillar = sevenPillars(pillarStretch);
+                                 pillar = sevenPillars(pillarStretch,totalAmp);
+                                    vec2 pillarStretchTOP = vec2(vUv.y,vUv.x-.5);
+                                    if(pillarStretchTOP.x>1.-tunerHeight*2.&&icicle)
+  pillar += tuner(vec2(1.-pillarStretchTOP.x,pillarStretchTOP.y));
+
+                                 
                                                      if(pillar.x!=0.||pillar.y!=0.||pillar.z!=0.)         pillar=   clamp(pillar+(-mny.x-mny.y-mny.z)*40.,0.,1.);
                                  if((pong.x!=0.||pong.y!=0.||pong.z!=0.)&&(pillar.x!=0.||pillar.y!=0.||pillar.z!=0.))pillar=pong;
                                                     }              
@@ -5953,6 +5975,7 @@ vec3 pongBall = vec3(0.);
                                                                                                                                               bookUV.x*bookThickness*.5),-vec2(-moveDynamic.x,moveDynamic.y),false,-2,false,-1.).xyz;
                                                                                                                                               
                  vec2 adjustedvUv=vec2(vUv.x,(vUv.y-sevenPillarShrink)/(1.-sevenPillarShrink));
+                 vec2 adjustedvUvTOP=vec2(vUv.x,(vUv.y-sevenPillarShrink)/(1.-sevenPillarShrink));
                                                                  vec4 GOH =vec4(0.);
                                                                  if(gates)
                                                                  {
@@ -5982,7 +6005,7 @@ vec3 pongBall = vec3(0.);
              }
             // linearFrequency/=2.;
           
-    if ( icicle)icicles = waveForm();
+    if ( icicle)icicles = waveForm(tunerHeight);
           if(icicles.x!=0.&&!(starship.r==starship.g&&starship.r==starship.b))
             starship*=icicles;
              //if(mny.z==mny.y&&mny.y==mny.x&&mny.x!=0.&&pixelStarship.w>0.)
@@ -6367,6 +6390,10 @@ volume!=1.&&
 ))layeredOUT*=pow(1.-(circumscription)/1.5,2.)*7./4.;
 
 if(  starship.w>252./255.&&starship.w<254./255.)layeredOUT=starship;
+
+
+if((pillar.x!=0.||pillar.y!=0.||pillar.z!=0.)&&(bookEyes.x==0.&&bookEyes.y==0.&&bookEyes.z==0.))layeredOUT=vec4(pillar,1.);
+
 
 gl_FragColor=vec4(layeredOUT.xyz,1.);//vec4(movie(characterP),1.);//
 
