@@ -5944,7 +5944,7 @@ vec3 pongBall = vec3(0.);
 
 
                                  vec3 pillar = vec3(0.);
-                                                float tunerHeight = pillarScale/max(resolution.x,resolution.y)*.8;
+                                                float tunerHeight = pillarScale/max(resolution.x,resolution.y)*.5;
 vec3 gabrielstuner = vec3(0.);
                                  if(volume!=1.)
                                  {
@@ -5961,7 +5961,10 @@ vec3 gabrielstuner = vec3(0.);
                                                      if(pillar.x!=0.||pillar.y!=0.||pillar.z!=0.)         pillar=   clamp(pillar+(-mny.x-mny.y-mny.z)*40.,0.,1.);
                                  if((pong.x!=0.||pong.y!=0.||pong.z!=0.)&&(pillar.x!=0.||pillar.y!=0.||pillar.z!=0.))pillar=pong;
                                                     }              
-                                                                 
+                                                             else
+                                                             {
+                                                                tunerHeight=0.;
+                                                             }    
                                                  float sevenPillarShrink = pillarScale*2./max(resolution.x,resolution.y);
 
                                                                  vec3 bookEyes = vec3(0.);
