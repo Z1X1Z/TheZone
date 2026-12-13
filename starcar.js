@@ -5616,7 +5616,7 @@ window.newStartTime = performance.now();
             let truncstuck = trunc
             var loopdido = 0
            //  for(var h=0.;h<1.+totalAMP**.5+trunc;h+=(trunc*trunc)/trunc) 
-             {                      //  if(takingToLong())break;
+             {       
 //loopdido++
 
                 trunc=((trunc)**.5*(Math.pow(leafPermanent,2.)*.5))**((((-leafPermanent)**.5)**(-trunc*trunc))**(((totalAMP)**(totalAMP**1.5))));
@@ -6648,23 +6648,27 @@ tolerance = tolerance**one2
                     tolerance = Math.sign(tolsign)*(tolerance)
                 tolerance -= (1+tolsign)*2.
                             
-                tolerance=(tolsign)*2**(((.25*tolerance)/3.))
+                tolerance=(tolsign)*2**(((.25*tolerance)/3.)+1.)
 
                 tolerance = (-tolerance)
 
-
-                if(Math.abs(tolerance)>2**15)
+/*
+                if(Math.abs(tolerance)>2**17)
                     { console.log("tolerance too big or small")
                        tolerance=1.
                     }
-                    else if (Math.abs(tolerance)<.5**15)
+                    else if (Math.abs(tolerance)<.5**17)
                                                tolerance=0.
-
+*/
                 //tolerance*=-1
 
                // tolerance=Math.sign*Math.log(Math.abs(tolerance))
                     //tolerance-=Math.sign(tolerance)-1;
-                    console.log(tolerance)
+               
+               
+               
+               
+               //     console.log(tolerance)
 
     }        //end highORlow 3
 
@@ -6715,8 +6719,16 @@ tolerance = tolerance**one2
     let delta = 0.0, runningSum = 0.0;
     yinData[0] = 1.0;
     //if (tolerance>.01)
+                     startTime = performance.now();
+
     for (let tau = 1; tau < fractionOfFrame; tau++) {
 
+
+                                if(takingToLong(100))
+                                    
+                                    {   "Yin Method didn't finish"
+                                        break;
+                                    }
         yinData[tau] = 0.0;
         for (let j = 0; j < fractionOfFrame; j++) {
             delta = inputData[j] - inputData[j + tau];
