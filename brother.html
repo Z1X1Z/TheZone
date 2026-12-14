@@ -2149,7 +2149,8 @@ float brightness=0.;
 
 
 
-    float starnSize = PI/120.*53./64.*((1.-l3)/2.+1.)*2.*2.;
+    float starnSize = PI/120.*53./64.*((1.-l3)/2.+1.)*2.*2.
+    /(1.35);
     
     float scalar =1./2.*3./4.;
 
@@ -2553,12 +2554,13 @@ return g;
     vec3 balloons(vec2 p){
         vec3 balloon=vec3(0.);
         vec2 vUvCentered =(vUv-.5)*resolution/min(resolution.x,resolution.y);
-        vUvCentered/=1.5;
+        vUvCentered/=l3;
         if(length(vUvCentered)<.25&&volume!=1.)
         {
-        float sizeReset = 480.;
+            float balloonSize = 500.;
+        float sizeReset = balloonSize;
         if (balloonsONexponential!=0.)
-        sizeReset = 960.;
+        sizeReset = balloonSize*2.;
           float x =  length(vUvCentered);
           float increment =0.;
          // vec2 spinningSpiraloon  =  spin2(vUvCentered,time*PI*4.);
@@ -2569,7 +2571,7 @@ return g;
              else if (balloonsONexponential!=0.)bruedCorrection=4.;
              }
           if(balloonsON!=0.) increment =((-note)*balloonsON//-(-3.+4.*balloonsON)*brelued+bruedCorrection
-                                         +480.  - x*48.);
+                                         +balloonSize  - x*48.);
           else if(balloonsONexponential!=0.)
               increment= (-note)*balloonsONexponential+log(x*24.)/log(pow(2.,1./12.))-.25*balloonsONexponential;
         
@@ -5459,7 +5461,8 @@ vec3 ret = vec3(0.);
                       vec2 aspectRatio = resolution/max(resolution.x,resolution.y);
 
 vec2 r=-(vUv.yx-.5)/aspectRatio;
-vec2 p=r*shaderScale/2.;
+vec2 p=r*shaderScale/2.
+;//*2.;
 
 vec4 oopm = vec4(0.);
 if((volume!=1.&&Pointers)||(volume==1.&&!Pointers))
@@ -5525,12 +5528,12 @@ float circumscription=FullTOL.w;
                                                                  vec3 AM =  vec3(0.);//faceFORWARDTWO(characterOnTrailP/2.,vec2(0.));
                                                                  vec3 clothes=vec3(0.);
                                                                  float elbowed = 0.;
-                       
+                       float resize = 1.5;
                        vec2 morphDance = vec2(0.);
                        if(cloverArms) morphDance = vec2(-sin(-angleOfClover),1.-cos(-angleOfClover));
                        else morphDance=moveDynamic;
-                       vec4 bodyWithArms = bodyPlayer(characterOnTrailP,morphDance);
-                       clothes=robe(characterOnTrailP,morphDance);
+                       vec4 bodyWithArms = bodyPlayer(characterOnTrailP*resize,morphDance);
+                       clothes=robe(characterOnTrailP*resize,morphDance);
 
                        mannyFace = (faceBlackAndWhite(characterOnTrailP*1.221221,vec2(moveDynamic.x*(gr-1.),-moveDynamic.y*-leaf),false,-1,false,-1.));//,0.,1.);
                        

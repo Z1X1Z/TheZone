@@ -70,8 +70,10 @@ b();
 }//setTimeout waits for 10ms then runs stallTillTHREELoaded()
 var occasionToResize = 0;
 const dotSize = starshipSize;
-                    var starWitnessSize = 53. / 64. * ((1. - l3) / 2. + 1.)
-
+   var starWitnessSizeBase = 53. / 64. * ((1. - l3) / 2. + 1.)
+                    //shrinks from fullsize
+                    var starWitnessSize = starWitnessSizeBase /1.35//shrinks from fullsize
+var starWitnessSizeFULL=starWitnessSizeBase/(1+.35**2)
 var coringValue = 1. / -leaf / gr;
 window.pointerZoom = false;
 window.zoomCageSize = window.pixelShaderSize / 4.;//radius of zoom bounding
@@ -3982,7 +3984,7 @@ else
                 if (twoOr1) { maxTestar = 1; minTestar = 0; }
                 let bottomNote = Math.round(-twist + 24) % 24;
                 let topNote = Math.round(-twist + 60) % 24;
-                let bigness = .5;
+                let bigness = 1./3.;
                 let centerDisplacement = 1. / 2 * bigness;//4./7.;//9./14.;
 
                 var TransparencyStar = 1.;//.5?
@@ -4431,7 +4433,7 @@ let fulcrum = .8
                 for (var t = 0; t < xenOctaveFactor; t++) {
                     for (var g = 0; g < 12; g++) {
                         const circumscription = 8.
-                        const widt = (2.-starWitnessSize)/(circumscription*2);
+                        const widt = (2.-starWitnessSizeFULL)/(circumscription*2);
                         //const lengt =starshipSize/(t+(g+1.)/12)**.5/7.;
                         var vop;
     let wisdom;
@@ -4483,7 +4485,7 @@ let fulcrum = .8
                       //  if (g == 0) hollowCenterSize = 1.75;
 
                         var hollowCenterSize = 2.;
-                        hollowCenterSize *= starWitnessSize*(23/24.)*circumscription;
+                        hollowCenterSize *= starWitnessSizeFULL*(23/24.)*circumscription;
                        // if (g == 0)hollowCenterSize*
 
                         const outSetX = xr * hollowCenterSize;
