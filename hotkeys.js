@@ -1397,7 +1397,7 @@ else window.reframe =1./Math.sqrt(2.);//root2;
                                       if (number!="no number")
                                       {window.ConcertKey=number;
                                       }
-                                      else window.ConcertKe
+                                      else window.ConcertKey=888.444444/(Math.log(3)) 
                                     }
                                   else if(key == "M" && event.altKey)
                                     {

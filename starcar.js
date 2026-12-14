@@ -1896,21 +1896,24 @@ function loadFrequencyTextures() {
     let radialAMP = new Float32Array(radialIncrements).fill(0.);
     let bin;
     // console.log(radialIncrements)
-    if (numberOfBins > 0) {
+    let shrunKey = ConcertKey
+    if(isFinite(shrunKey))while(shrunKey>2)shrunKey/=2.;
+    if (numberOfBins > 5) {
         for (var ts = 0.; ts < radialIncrements; ts++) {
             let angleb = ts * 1. / radialIncrements;
             // if(Math.round(angleb*12.)==0.)
-            for (var y = -5; y < 8; y++) {
+            for (var y = 0; y < 15; y++) {
 
-                let frequency = 2 ** (angleb + y) * window.ConcertKey;
+                let frequency = 2 ** (angleb + y) * shrunKey;
                 bin = Math.round(frequency * numberOfBins / audioX.sampleRate);
                 //             freq =((( audioX.sampleRate)*(nAdj))/numberOfBins);
                // if(Math.round(angleb)%12==1)
+            //    if(y==5)console.log(bin)
 
                 if (bin < numberOfBins ) {
                     if (isFinite(dataArray[bin])) radialAMP[ts] += dataArray[bin]*(bin/numberOfBins)**(1./3.)*6.421;
                 }
-                // else console.log(y)
+                else console.log(y)
             }
         }
         for (var ts = 0; ts < radialIncrements; ts++)radialAMP[ts] /= 255.;
@@ -6648,9 +6651,9 @@ tolerance = tolerance**one2
                     tolerance = Math.sign(tolsign)*(tolerance)
                 tolerance -= (1+tolsign)*2.
                             
-                tolerance=(tolsign)*2**(((.25*tolerance)/3.)+1.)
+                tolerance=(tolsign)*2**(((.25*tolerance)/3.)-1.)
 
-                tolerance = (-tolerance)
+              //  tolerance = (-tolerance)
 
 /*
                 if(Math.abs(tolerance)>2**17)
