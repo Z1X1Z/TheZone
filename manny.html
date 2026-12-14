@@ -9727,7 +9727,11 @@ vec3 gabrielstuner = vec3(0.);
                                                                 +gatesOfHeaven(vec2(1.-tt.x,tt.y),3.)
                                                                  ;
                                                                  }
-                                                                 
+                                                          
+                                                      if(bodyWithArms.r>0.&&GOH.r!=0.) 
+                                                      {
+                                                      GOH=bodyWithArms/2.;                
+                                                    }           
                                                                  
                                                                  
                                                                  vec2 uVu=-(vUvCentered)/aspectRatio;

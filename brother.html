@@ -6007,15 +6007,12 @@ vec3 gabrielstuner = vec3(0.);
                                                                 +gatesOfHeaven(vec2(1.-tt.x,tt.y),3.)
                                                                  ;
                                                                  }
-                                                                 /*
                                                                  
-                                                      if(bodyWithArms.r!=0.&&GOH.r!=0.)  
+                                                                 
+                                                      if(bodyWithArms.r>0.&&GOH.r!=0.) 
                                                       {
-
-                                                      GOH=vec4(.0125);
-                                                      bodyWithArms=vec4(.0125);
-                                                      }     
-                                                      */
+                                                      GOH=bodyWithArms/2.;                
+                                                    }
                                                                  vec2 uVu=-(vUvCentered)/aspectRatio;
                                                                  vec2 uVuMinCenter=-vUvCentered/(min(resolution.x,resolution.y)/resolution.yx);
                          
