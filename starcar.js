@@ -72,8 +72,9 @@ var occasionToResize = 0;
 const dotSize = starshipSize;
    var starWitnessSizeBase = 53. / 64. * ((1. - l3) / 2. + 1.)
                     //shrinks from fullsize
+                    var starnShrink = 4./3.;
                     var starWitnessSize = starWitnessSizeBase /1.35//shrinks from fullsize
-var starWitnessSizeFULL=starWitnessSizeBase/(1+.35**2)
+var starWitnessSizeFULL=starWitnessSizeBase/(1+(starnShrink-1.)**2)
 var coringValue = 1. / -leaf / gr;
 window.pointerZoom = false;
 window.zoomCageSize = window.pixelShaderSize / 4.;//radius of zoom bounding

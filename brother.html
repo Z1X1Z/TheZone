@@ -2150,7 +2150,7 @@ float brightness=0.;
 
 
     float starnSize = PI/120.*53./64.*((1.-l3)/2.+1.)*2.*2.
-    /(1.35);
+    /(4./3.);
     
     float scalar =1./2.*3./4.;
 
@@ -6007,9 +6007,15 @@ vec3 gabrielstuner = vec3(0.);
                                                                 +gatesOfHeaven(vec2(1.-tt.x,tt.y),3.)
                                                                  ;
                                                                  }
+                                                                 /*
                                                                  
-                                                                 
-                                                                 
+                                                      if(bodyWithArms.r!=0.&&GOH.r!=0.)  
+                                                      {
+
+                                                      GOH=vec4(.0125);
+                                                      bodyWithArms=vec4(.0125);
+                                                      }     
+                                                      */
                                                                  vec2 uVu=-(vUvCentered)/aspectRatio;
                                                                  vec2 uVuMinCenter=-vUvCentered/(min(resolution.x,resolution.y)/resolution.yx);
                          
