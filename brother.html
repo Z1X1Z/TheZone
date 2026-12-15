@@ -3671,6 +3671,10 @@ else{
                 //if(!NightAndDay)
                 {
 
+
+
+
+
 p.y*=-1.;
 spinbuffer=spin2(spinbuffer,PI);
 p.y=spinbuffer.y;
@@ -3680,6 +3684,20 @@ if(p.x>0.&&!wheel)
 p*=-1.;
 unSwitch=!unSwitch;
 }
+
+
+if(SEVEYEStartAdj>lengthB&&lengthB>1./3.){
+                float nglStart = -atan(-p.x,p.y);
+
+               float nglIND=6.-(floor(mod(nglStart/PI2+8.,1.)*6.))-3.;
+
+//if(nglIND==0.)p*=0.;
+p=spin2(p,-(nglIND/6.)*PI2);
+}
+
+
+
+
                                             p/=1.25;
                    
                          vec2 pWithoutChiralizer = p;
@@ -5326,7 +5344,7 @@ float color2try=0.;
                 float ngl = -atan(-pABSOLUTE.x*s.y,pABSOLUTE.y*s.x);
 
                float nglIND=6.-(floor(mod(ngl/PI2+8.,1.)*6.));
-              //   ngl=nglIND/6.*PI;
+     //         //   ngl=nglIND/6.*PI;
 if((nglIND)==1.)
 {
     color2try=3.;
@@ -6309,7 +6327,7 @@ float treeBrightner = 1.;
 //treeBrightner=logStabilizationConstant*(l3*((8./3.+(leaf))));
 
 treeBrightner=(l3*((8./3.+(leaf))))*logStabilizationConstant;
-
+treeBrightner=pow(treeBrightner,1./treeBrightner);
 vec4 tree = vec4( clamp(
                           ( zoomer
                            +awayFromTree)*treeBrightner
