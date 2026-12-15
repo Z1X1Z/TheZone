@@ -7837,7 +7837,11 @@ o.r*=l3/logStabilizationConstant;
   }
 o=o/logStabilizationConstant;
                                 
-
+/*
+if(lengthB>2.)
+    o*=(1.-colorAccumulator.x/colorAccumulator.y*3.);//(ia/length(s));
+else o *=(1.-colorAccumulator.x/colorAccumulator.y*(-leaf+gr+sqrt2-3.));//(ia/length(s));
+*/
 
 
 
@@ -7912,6 +7916,13 @@ o=o/logStabilizationConstant;
                                 o/= max(max(o.r,o.g),o.b);
                                  o=o*.5+.5;
                                  }
+
+
+/*
+if(lengthB>2.)
+    o*=(1.-colorAccumulator.x/colorAccumulator.y*3.);//(ia/length(s));
+else o *=(1.-colorAccumulator.x/colorAccumulator.y*(.5-leaf));//(ia/length(s));
+*/
                       o=beta*o;
 
                     if(Inherited&& !Inherited&& bubble<twoThirds)
@@ -8916,8 +8927,8 @@ vec2 dance = vec2(0.);
                     vec3 mnyX = vec3(0.);
                     vec3 overchargeCharacter = vec3(0.);
                                  float angelSize = 1.221221;
-float resizeBody = 1.5;
-                                 vec4 mannyFace = vec4(0.);//.w is a flag for the face layers set to .5 for eyes, 1 for face, and 0 for background
+ float resize = 1.;
+                       if(volume!=1.)resize=1.5;                                 vec4 mannyFace = vec4(0.);//.w is a flag for the face layers set to .5 for eyes, 1 for face, and 0 for background
                                                                  vec3 AM =  vec3(0.);//faceFORWARDTWO(characterOnTrailP/2.,vec2(0.));
                                                                  vec3 clothes=vec3(0.);
                                                                  float elbowed = 0.;
@@ -8931,7 +8942,7 @@ if(Character==2)clothes=dress(characterOnTrailP*1.5,-moveDynamic/7.);
                         elbowed = -lerper.y*lerper.y+(-1.+lerper.y*lerper.y)*abs(characterOnTrailP.y*characterOnTrailP.y)*twoThirds;
                        if (elbowed<-1.)elbowed=-1.;
                        
-                       clothes=robeL(characterOnTrailP*resizeBody,vec2(elbowed),move/5.)*.84;}
+                       clothes=robeL(characterOnTrailP*resize,vec2(elbowed),move/5.)*.84;}
                                             else if(Character<=10)
                                                                  {
                        vec2 morphDance = vec2(0.);
@@ -8939,7 +8950,7 @@ if(Character==2)clothes=dress(characterOnTrailP*1.5,-moveDynamic/7.);
                       // else 
                        morphDance=moveDynamic;
                        
-                       bodyWithArms = bodyPlayer(characterOnTrailP*resizeBody,morphDance);
+                       bodyWithArms = bodyPlayer(characterOnTrailP*resize,morphDance);
                        clothes=robe(characterOnTrailP,morphDance);
                                                                 }
             if(colorCombo!=17&&colorCombo!=20){
