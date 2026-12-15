@@ -1916,7 +1916,7 @@ function loadFrequencyTextures() {
                 if (bin < numberOfBins ) {
                     if (isFinite(dataArray[bin])) radialAMP[ts] += dataArray[bin]*(bin/numberOfBins)**(1./3.)*6.421;
                 }
-                else console.log(y)
+              //  else console.log(y)
             }
         }
         for (var ts = 0; ts < radialIncrements; ts++)radialAMP[ts] /= 255.;
