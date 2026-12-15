@@ -1881,7 +1881,7 @@ for(let rf = 0.; rf<watershed.length; rf++)
     else        renderer.render(scene, camera);
      if(!window.rezUpgradeBypass&&!window.reZSet) 
      {
-            renderer.setPixelRatio(window.devicePixelRatio/Number(piE));
+            renderer.setPixelRatio(window.devicePixelRatio/Number(piE)*root2);
         }
     }
     renderer.clear();
@@ -6666,7 +6666,7 @@ tolerance = tolerance**one2
                     else if (Math.abs(tolerance)<.5**17)
                                                tolerance=0.
 */
-                //tolerance*=-1
+                tolerance=-1/tolerance//i
 
                // tolerance=Math.sign*Math.log(Math.abs(tolerance))
                     //tolerance-=Math.sign(tolerance)-1;
@@ -6674,7 +6674,7 @@ tolerance = tolerance**one2
                
                
                
-               //     console.log(tolerance)
+                   console.log(tolerance)
 
     }        //end highORlow 3
 
