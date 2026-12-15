@@ -9743,9 +9743,8 @@ vec3 gabrielstuner = vec3(0.);
                                                           
                                                       if(bodyWithArms.r>0.&&GOH.r!=0.) 
                                                       {
-                                                      GOH=bodyWithArms/2.;                
-                                                    }           
-                                                                 
+                                                      GOH=vec4(.25);                
+                                                    }   
                                                                  
                                                                  vec2 uVu=-(vUvCentered)/aspectRatio;
                                                                  vec2 uVuMinCenter=-vUvCentered/(min(resolution.x,resolution.y)/resolution.yx);
