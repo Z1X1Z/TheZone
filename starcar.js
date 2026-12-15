@@ -1304,7 +1304,7 @@ let eldersBoundUp =    (EldersLeg > 0) ? EldersLeg : 0.
     crownBarColors = new Float32Array( eldersBoundUp * 6 * 4 *3);
     
     starArms = numberOfBins;
-    window.starCount = Math.ceil(starArms * 60 * secondsToEdge//*shellBoost*2.
+    window.starCount = Math.ceil(starArms * 60 * secondsToEdge*1.5//*shellBoost*2.
         );
     xyStarParticleArray = Array(starCount).fill(null)
     starStreamPoints = new Float32Array(starCount * 3 * 6);
@@ -3821,42 +3821,25 @@ for(let jkl = 0.; jkl<starCount*2; jkl++)
 let speed = 2.
                     if (xyStarParticleArray[loopOfCulling] != null) 
 while (loopsToCull >0) {
-                        // xyStarParticleArray.shift();
-                        if ((
-                            (uniforms["time"].value - xyStarParticleArray[loopOfCulling].time)
-                            >secondsToEdge*1.5*speed&&RockInTheWater == 3) || 
-                                 ((RockInTheWater == 1||RockInTheWater==2.)&&uniforms["time"].value - xyStarParticleArray[loopOfCulling].time > maxToMin * secondsToEdge * shellBoost)
-                    )
+if ((
+(uniforms["time"].value - xyStarParticleArray[loopOfCulling].time)
+>secondsToEdge*1.5*speed&&RockInTheWater == 3) || 
+((RockInTheWater == 1||RockInTheWater==2.)&&
+uniforms["time"].value - xyStarParticleArray[loopOfCulling].time > maxToMin * secondsToEdge * shellBoost)
+)
 {
- // console.log("val :" + (uniforms["time"].value - xyStarParticleArray[loopOfCulling].time))
-                        xyStarParticleArray[loopOfCulling] = null;
-                        /*
-                            starStreamPositionAttribute.setXYZ(loopOfCulling * 6 , 0, 0, 0)
-                            starStreamColorAttribute.setXYZW(loopOfCulling * 6 + 1, 0, 0, 0, 0)
+xyStarParticleArray[loopOfCulling] = null;
 
-                            starStreamPositionAttribute.setXYZ(loopOfCulling * 6 + 2, 0, 0, 0)
-                            starStreamColorAttribute.setXYZW(loopOfCulling * 6 + 3, 0, 0, 0, 0)
-
-                            starStreamPositionAttribute.setXYZ(loopOfCulling * 6 + 4, 0, 0, 0)
-                            starStreamColorAttribute.setXYZW(loopOfCulling * 6 + 5, 0, 0, 0, 0)
-                            */
-                            /*
-                        for (var e = 0; e < 3; e+=2) {
-                            starStreamPositionAttribute.setXYZ(loopOfCulling * 3 + e, 0, 0, 0)
-                            starStreamColorAttribute.setXYZW(loopOfCulling * 3 + e, 0, 0, 0, 0)
-                        }
-                        */
-                    }   if (xyStarParticleArray[(loopOfCulling-1+starCount)%starCount] == null) break ;
-
-                   // else if (xyStarParticleArray[loopOfCulling] != null) break ;
+}   if (xyStarParticleArray[(loopOfCulling-1+starCount)%starCount] == null) break ;
 
 
-                        loopOfCulling = (loopOfCulling -1+ starCount) % starCount;
+
+loopOfCulling = (loopOfCulling -1+ starCount) % starCount;
 //console.log("HERE")
 
-                        loopsToCull--
+loopsToCull--
 
-                    }
+}
 //console.log("loopOfCullin+ "+loopOfCulling)
                     let OUTERSHELL = maxToMin * secondsToEdge;
                     let m = xyStarParticleArray[starStreamIndex];
@@ -3873,7 +3856,7 @@ let fitin =l3/logStabilizationConstant/logStabilizationConstant
                         let sizeSpeed =1./3.*logStabilizationConstant;//theres no way this math is right! Yet it's so close to exactly right that I don't want to strive against the wind
 
                         while (xyStarParticleArray[starMoment] != null && starMoment != (starStreamIndex + 1) % starCount) {
-                   if(takingToLong(100))break;
+                 //  if(takingToLong(100))break;
                             m = xyStarParticleArray[starMoment];
                             if (lastLoopTime != m.time) {
                               if(RockInTheWater == 1||RockInTheWater==2.)
@@ -4445,26 +4428,27 @@ let fulcrum = .8
                         if(wisdom == uniforms.brelued.value)
                         {
                         if(g%2==0)
-                         vop = new THREE.Color("black");
+                         vop = 0;
                         else if(g%2==1)
-                         vop = new THREE.Color("white");
+                         vop = 1;
                     }
                     else 
                     {
 
                         if(g%2==0)
-                         vop = new THREE.Color("white");
+                         vop = 1;
                         else if(g%2==1)
-                         vop = new THREE.Color("black");
+                         vop = 0;
                     }
 
+                    let transpzygthe = 1.;
                         //   for(var yy=0;yy<6;yy++)   harmonicColorAttribute.setXYZW(hpStride+yy,vop.r,vop.g,vop.b,1.)
-                        harmonicColorAttribute.setXYZW(hpStride + 0, vop.r, vop.g, vop.b, 1)
-                        harmonicColorAttribute.setXYZW(hpStride + 1, vop.r, vop.g, vop.b, 1)
-                        harmonicColorAttribute.setXYZW(hpStride + 2, vop.r, vop.g, vop.b, 1.)
-                        harmonicColorAttribute.setXYZW(hpStride + 3, vop.r, vop.g, vop.b, 1)
-                        harmonicColorAttribute.setXYZW(hpStride + 4, vop.r, vop.g, vop.b, 1.)
-                        harmonicColorAttribute.setXYZW(hpStride + 5, vop.r, vop.g, vop.b, 1.)
+                        harmonicColorAttribute.setXYZW(hpStride + 0, vop, vop, vop, transpzygthe)
+                        harmonicColorAttribute.setXYZW(hpStride + 1, vop, vop, vop, transpzygthe)
+                        harmonicColorAttribute.setXYZW(hpStride + 2, vop, vop, vop, transpzygthe)
+                        harmonicColorAttribute.setXYZW(hpStride + 3, vop, vop, vop, transpzygthe)
+                        harmonicColorAttribute.setXYZW(hpStride + 4, vop, vop, vop, transpzygthe)
+                        harmonicColorAttribute.setXYZW(hpStride + 5, vop, vop, vop, transpzygthe)
                     
                         let intervalCount = 4;
                         let radialHarmonicInterval = Math.PI*intervalCount*(1/(1.+g+t*12))*1.5/2**(7/12.)*wisdom
@@ -6674,7 +6658,7 @@ tolerance = tolerance**one2
                
                
                
-                   console.log(tolerance)
+                //   console.log(tolerance)
 
     }        //end highORlow 3
 
