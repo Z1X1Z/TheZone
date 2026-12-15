@@ -133,6 +133,8 @@ var circleStyle = "text-align: center;"
                       + "display:grid; "
                       +"margin-right:5%;"
                               +"transform-origin: 50% 50%;"
+                              let circle1Adendum = ""
+                              let circle2Adendum = ""
     function coreThem(){
 
         let firstCircleStyle=
@@ -154,16 +156,22 @@ var circleStyle = "text-align: center;"
         sizeOfCircle2 *=Math.log(3);
         if(sizeOfCircle1>=Math.log(2)*2)
             {
+circle1Adendum="  veritcal-align: super;"
+circle2Adendum="veritcal-align: sub;"
         if(sizeOfCircle2!=0)sizeOfCircle1=sizeOfCircle2/2;
         else sizeOfCircle2=Math.log(2);
     }
         if(sizeOfCircle2>=Math.log(2)*2)
     {
-        if(sizeOfCircle1!=0)sizeOfCircle2=sizeOfCircle1/2;
+
+circle2Adendum="  veritcal-align: super;"
+circle1Adendum="veritcal-align: sub;"
+        if(sizeOfCircle1!=0)
+        sizeOfCircle2=sizeOfCircle1/2;
         else sizeOfCircle1=Math.log(2);
     }
-        circle2.setAttribute("style",secondCircleStyle)
-        circle1.setAttribute("style",firstCircleStyle)
+        circle2.setAttribute("style",secondCircleStyle+circle2Adendum)
+        circle1.setAttribute("style",firstCircleStyle+circle1Adendum)
         setTimeout(coreThem,100)
     }
 coreThem()
