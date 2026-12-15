@@ -189,6 +189,7 @@ iso_engine:{value:false},
 coreDilation:{value:0.},
 fftSize:{value:2048.},sampleRate:{value:44100.}, nyq:{value:44100./1024.},
     
+fretCount:{value:12.},
 movieTime:{value:-1.},
 zoomOutRatchetThreshold:{value:1.},
 eyeSingle:{value:true},
@@ -429,7 +430,7 @@ window.settingsSet = false
 const starSHIPVOLUMEdefaultLowVolume = 1./4096;//used in starshipmod
 
 const wingsOfRighteousness2 =(-Number(".2508742365242187487777776975555422424429370377"//+".25087423652421"+"874869"
-    )+(grPermanent-leafPermanent-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149709993583141322266592750559275579995050123421188800011002200444158132480000000126621881244215009878888284))*2;
+    )+(grPermanent-leafPermanent-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149709993583141322266592750559275579995050123421188800011002200444158132480000000126621881244215009878888284))*2.;
 function resetAll(){
     window.eloquence=100
     if(!("instrument1" in window))
@@ -1243,6 +1244,7 @@ else window.reframe =1./Math.sqrt(2.);//root2;
             stackPositionAttribute.needsUpdate = true;
 
                         }
+                        uniforms.fretCount.value=window.EldersLeg/2.
                     }
                                     else if(key == "J" && event.altKey)
                                         {

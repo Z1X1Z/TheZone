@@ -1736,6 +1736,7 @@ uniform float askyou;
                                   
     uniform bool spinner;
         uniform float carousel;
+        uniform int fretCount;
 
 
                                   const float twoThirds = 2./3.;
@@ -1996,7 +1997,8 @@ vec3 paddles(vec2 vUvCentered){
     {
 
         float increments = 100.;
-        float cents = mod(flipStar*note,1.);
+        float cents = mod(flipStar*note*(float(fretCount)/12.)
+        ,1.);
         float upOrDown = sign(cents-.5);
         float gabrielsHornTuner=//1./
         pow(.5/(mod(floor((       cents
@@ -4336,7 +4338,7 @@ float hyperCoreOUTPUT =hyperCore*log2/log(metaCoreDriveFactor)+loops;
    
 
                             float initialHyperCoreBoosted = hyperCoreBoosted;
-                                       float colorComputationBoost =7.;//increasing number decreases processing and clarity
+                                       float colorComputationBoost =(7.);//increasing number decreases processing and clarity
                                        float baseDelimiter =50.;//colorComputationBoost=7 and baseDelimiter=50
        float delimiter = baseDelimiter;
       delimiter=baseDelimiter/colorComputationBoost;
@@ -5416,11 +5418,13 @@ o.r*=l3/logStabilizationConstant;
 o=o/logStabilizationConstant;
 }                  
 float berryAvalanche=(1.-colorAccumulator.x/colorAccumulator.y*(-leaf+gr+sqrt2-2.5));
-
 //berryAvalanche=irrationalAscension(berryAvalanche);
 
     berryAvalanche=-(-sign(berryAvalanche)*berryAvalanche*berryAvalanche-sign(berryAvalanche)*sqrt(abs(berryAvalanche)) +(berryAvalanche)   );
-//berryAvalanche=-(sign(berryAvalanche)*sqrt(abs(berryAvalanche))-sign(berryAvalanche)*berryAvalanche*berryAvalanche-(berryAvalanche));
+/*for(float gx=2.;gx<100.;gx++)
+berryAvalanche+=sign(berryAvalanche)*sign(mod(gx,2.)-.5)*pow(abs(berryAvalanche),pow(.5,gx));
+*/
+    //berryAvalanche=-(sign(berryAvalanche)*sqrt(abs(berryAvalanche))-sign(berryAvalanche)*berryAvalanche*berryAvalanche-(berryAvalanche));
 //berryAvalanche=-sign(berryAvalanche)*(sqrt(abs(berryAvalanche))-berryAvalanche*berryAvalanche-abs(berryAvalanche));
 
 
