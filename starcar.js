@@ -4620,8 +4620,10 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
                         else
                         {transparencyOfTrail=254./255.;
                              z =-1.;}
-                            if( runningwater==1)z=-1.;
+                        //    if( runningwater==1)z=-1.;
                     }
+                                                if( runningwater==1)z=-1.;
+
                                         else transparencyOfTrail =transparencyOfTrail**((1-transparencyOfTrail**2)**.5)
 
 
