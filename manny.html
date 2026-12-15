@@ -2831,7 +2831,7 @@ float brightness=0.;
 
 
     float starnSize = PI/120.*53./64.*((1.-l3)/2.+1.)*2.*2.
-    /(4./3.);
+    /(l3*l3*logStabilizationConstant);
     
     float scalar =1./2.*3./4.;
     
