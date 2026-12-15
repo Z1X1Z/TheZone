@@ -5415,10 +5415,18 @@ o.r*=l3/logStabilizationConstant;
 
 o=o/logStabilizationConstant;
 }                  
+float berryAvalanche=(1.-colorAccumulator.x/colorAccumulator.y*(-leaf+gr+sqrt2-2.5));
+
+//berryAvalanche=irrationalAscension(berryAvalanche);
+
+    berryAvalanche=-(-sign(berryAvalanche)*berryAvalanche*berryAvalanche-sign(berryAvalanche)*sqrt(abs(berryAvalanche)) +(berryAvalanche)   );
+//berryAvalanche=-(sign(berryAvalanche)*sqrt(abs(berryAvalanche))-sign(berryAvalanche)*berryAvalanche*berryAvalanche-(berryAvalanche));
+//berryAvalanche=-sign(berryAvalanche)*(sqrt(abs(berryAvalanche))-berryAvalanche*berryAvalanche-abs(berryAvalanche));
+
 
 if(lengthB>2.)
     o*=(1.-colorAccumulator.x/colorAccumulator.y*3.);//(ia/length(s));
-else o *=(1.-colorAccumulator.x/colorAccumulator.y*(-leaf+gr+sqrt2-2.5));//(ia/length(s));
+else o *=berryAvalanche;//(ia/length(s));
 
                       o=beta*o;
 
@@ -6327,7 +6335,7 @@ float treeBrightner = 1.;
 //treeBrightner=logStabilizationConstant*(l3*((8./3.+(leaf))));
 
 treeBrightner=(l3*((8./3.+(leaf))))*logStabilizationConstant;
-treeBrightner=pow(treeBrightner,1./treeBrightner);
+treeBrightner=pow(treeBrightner,gr-sqrt2);
 vec4 tree = vec4( clamp(
                           ( zoomer
                            +awayFromTree)*treeBrightner
