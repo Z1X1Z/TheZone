@@ -6689,14 +6689,14 @@ tolerance = tolerance**one2
    tolerance=Math.sign(tolerance)/(tolerance*tolerance)
    tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-((tolerance)**(-1.)));
 
-   tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance**(-1)));
-tolerance=1./tolerance;
+   tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance**(-1)));
+tolerance=-1./tolerance;
 
-tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
+tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
 
 
 tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
-tolerance=-Math.sqrt(Math.abs(tolerance))
+tolerance=Math.sqrt(Math.abs(tolerance))
 
 
 
