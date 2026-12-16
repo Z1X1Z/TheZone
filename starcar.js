@@ -4636,13 +4636,23 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
                     
                     let transparencyOfTrailLast = transparencyOfTrail;
                     transparencyOfTrail = (1. - seg*2);
+
+
+                                                if( runningwater==1)
+                                                {   let miniscus = .875;
+
+                                                                        z = (-miniscus + seg * (1.-miniscus));
+
+                                                }
+
+
                     if (runningwater==0&&transparencyOfTrail >= 254.5 / 255.) transparencyOfTrail = 254.49 / 255.;
                     /* if (movementRate*timeElapsedSinceRecording>.5);//z=.01*(-1.+timeElapsedSinceRecording/trailSecondsLong);
                      else {
                          transparencyOfTrail=254./255.;
                          transparencyOfTrailLast=transparencyOfTrail;
                      }*/
- if(runningwater==0&&timeElapsedSinceRecording<1./3./window.movementRate)
+ if(timeElapsedSinceRecording<1./3./window.movementRate)
                     {if(!window.flame)
                         {transparencyOfTrail=253./255.;
                              z =-1.;
@@ -4650,10 +4660,8 @@ for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(ru
                         else
                         {transparencyOfTrail=254./255.;
                              z =-1.;}
-                        //    if( runningwater==1)z=-1.;
+                           if( runningwater==1)z=-1.;
                     }
-                                                if( runningwater==1)z=-1.;
-
                                         else transparencyOfTrail =transparencyOfTrail**((1-transparencyOfTrail**2)**.5)
 
 
@@ -6750,7 +6758,7 @@ tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
                
                
                
-                //   console.log(tolerance)
+            //      console.log(tolerance)
 
     }        //end highORlow 3
 
