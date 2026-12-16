@@ -6869,8 +6869,8 @@ function quadraticPeakPosition(d, pos) {
     s0 = d[x0];
     s1 = d[pos];
     s2 = d[x2];
-    return -((-(-s2+s0)) / (root2*(- (-(s2+s0)+2. * s1)*root2))-pos);
-      //  return pos ((s0 - s2)) / (root2*((s0 - 2. * s1 + s2)*root2));
+    return ((-(-s2+s0)) / (root2*((-(s2+s0)+2. * s1)*root2))+pos);
+  //  return -((-(-s2+s0)) / (root2*(- (-(s2+s0)+2. * s1)*root2))-pos);
 
     //originally the code was://     return pos + .5 * (s0 - s2) / (s0 - 2. * s1 + s2);
 
