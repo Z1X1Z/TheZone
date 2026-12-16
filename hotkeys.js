@@ -276,6 +276,7 @@ pongIntercept:{value:-1000},
         Pointers:{value:true},
         time: {value:1. },
         rate: {value: 1.},
+        zoomie: {value:  zoomINITiaLizer},
 
         zoom: {value:  zoomINITiaLizer},
 colorCombo: {value: -1 },
