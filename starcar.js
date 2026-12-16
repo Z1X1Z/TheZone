@@ -1071,8 +1071,8 @@ letterIndex=letterIndex%wordPile.length
     }
     }
 
-    const bx = coordX + d_xS * MR * zoom * wrapMovementBoost;
-    const by = coordY + d_yS * MR * zoom * wrapMovementBoost;
+    const bx = coordX + d_xS * MR * zoomee * wrapMovementBoost;
+    const by = coordY + d_yS * MR * zoomee * wrapMovementBoost;
 
     preFromCenter = Math.sqrt(bx * bx + by * by);
 
@@ -2280,6 +2280,10 @@ const jesusJetsThresholdX =3*3*3;
 const jesusJetsThresholdY = 3*3*3/logStabilizationConstant;
 const jesusJetsThreshold = 3*3*3*Math.log(3);
 const upperJesusJets = 2**61/3.;
+    var magnifier = 2;
+    var unreDilate=false
+     if(unreDilate)zoomRate*=magnifier
+    var zoomee = 1
 function zoomRoutine() {
     /*
     let sealBoost = 0.
@@ -2314,7 +2318,23 @@ if(zoom>2**64)
     if (zoom >= 1.&&(fromCenter<skyInterSection||zoom>=fromCenter*.5)&&(fromCenter<upperJesusJets&&("brother" in window)||zoom>=fromCenter/4))//could work as one (also below) but my phone was partially crashing on continuum clover zoomout
         zoomOutEngage = false;
     ZR=setZoomRate();
-    if (!isFinite(ZR)) ZR = 1;
+ 
+    // ZR=ZR**(zoom/(magnifier))
+
+ 
+ 
+   // ZR=ZR**(zoom**magnifier*magnifier)//really rather stable!
+ 
+ 
+ 
+    // ZR=ZR**(zoom/((magnifier-1)**2+1))
+
+if(unreDilate)ZR=ZR**(zoom**((magnifier-1.)**(magnifier-1))/magnifier)
+ //  ZR=ZR**(zoom/(magnifier**2/2)) works pretty well at magnifier 4
+//    ZR=ZR**(zoom/2.**((magnifier-1)))
+
+
+   if (!isFinite(ZR)) ZR = 1;
     if (!zoomAtl41 && !zoomOutEngage && zoomRate > 0.) {
         if ((zoom > zoomCone && ampThresh > zoomOutRatchetThreshold && (on && !window.touchMode)) || xTouch + yTouch != 0) zoom *= ZR ** ((1. + INcreaseBoost) * zoomBoost);
       else   if (fromCenter>upperJesusJets&&("brother" in window)&&zoom>fromCenter*16){
@@ -2378,6 +2398,13 @@ if(zoom>2**64)
         ;
 
     }
+//if(on)zoom*=setZoomRate()
+
+    zoomee = zoom;
+  
+if(unreDilate)  zoomee=Math.pow(.5,(Math.log(zoomee)/Math.log(2.))**(magnifier));
+uniforms.zoomie.value=zoomee;
+
 
 }
 
@@ -2757,13 +2784,13 @@ function executeTouchRegime() {
 
     }
     if ( !zoomAtl41) {
-        lastZoom = zoom;
+        lastZoom = zoomee;
           if(TaS||!window.touchAndSing)  zoomRoutine();
         if (((((coordX ** 2 + coordY ** 2) ** .5 / zoom ** .5< uniforms.SEVEYEStart.value || fromCenter == 0.) && uniforms.seventhOUTside.value ) || !uniforms.seventhOUTside.value|| uniforms.colorCombo.value > 0))
             infinicore();
 
     }
-    else lastZoom = zoom;
+    else lastZoom = zoomee;
 ;
 
     //if(pointerZoom)
@@ -2772,8 +2799,9 @@ function executeTouchRegime() {
         //uniforms.d.value.x = 0.;
         //uniforms.d.value.y = 0.;
         let touchMovement = [0, 0];
-        if (zoomRate != 0 && !zoomAtl41) touchMovement = [-Math.abs(zoom - lastZoom) * xTouch, Math.abs(zoom - lastZoom) * yTouch];
-        else touchMovement = [-xTouch / zoomFrames * zoom * interpolation, yTouch / zoomFrames * zoom * interpolation]
+        let speedy = zoom;
+        if (zoomRate != 0 && !zoomAtl41) touchMovement = [-Math.abs(zoomee - lastZoom) * xTouch, Math.abs(zoomee - lastZoom) * yTouch];
+        else touchMovement = [-xTouch / zoomFrames * zoomee * interpolation, yTouch / zoomFrames * zoomee * interpolation]
         if (!window.shouldShowStar || window.touchOnlyMode||TaS) {
             uniforms["volume"].value = 1.;
             uniforms["zoomOutRatchetThreshold"].value = 0.;
@@ -2861,9 +2889,11 @@ wrapMovementBoost=2.-Math.log(3);
         //else  uniforms.coordSHIFT.value=new THREE.Vector2(0,0);
 
     }
-    
     uniforms["zoom"].value = zoom/reframe;
-    uniforms.coords.value = new THREE.Vector2(coordX/reframe, coordY/reframe);
+    uniforms.coords.value = new THREE.Vector2(coordX//*fromCenter
+        /reframe, coordY
+        //*fromCenter
+        /reframe);
     constellationCoordFind();
     uniforms.STAR.value = null;
     uniforms.EDEN.value = null;
@@ -6651,8 +6681,13 @@ tolerance = tolerance**one2
                     }
                     else if (Math.abs(tolerance)<.5**17)
                                                tolerance=0.
-*/
-                tolerance=-1/tolerance//i
+    */
+                    
+                        tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),Math.abs(tolerance)**-1);
+                        tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),Math.abs(tolerance));
+
+                        tolerance=-1/tolerance//i
+                            
 
                // tolerance=Math.sign*Math.log(Math.abs(tolerance))
                     //tolerance-=Math.sign(tolerance)-1;
