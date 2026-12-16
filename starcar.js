@@ -3998,7 +3998,7 @@ else
                 if (twoOr1) { maxTestar = 1; minTestar = 0; }
                 let bottomNote = Math.round(-twist + 24) % 24;
                 let topNote = Math.round(-twist + 60) % 24;
-                let bigness = 1./3.;
+                let bigness = 4./9.;//3./7.;
                 let centerDisplacement = 1. / 2 * bigness;//4./7.;//9./14.;
 
                 var TransparencyStar = 1.;//.5?
@@ -6695,7 +6695,7 @@ tolerance = tolerance**one2
 
 
    tolerance=Math.sign(tolerance)/(tolerance*tolerance)
-   tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-((tolerance)**(-1.)));
+   tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-((tolerance)**(-1.)));
 
    tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance**(-1)));
 tolerance=-1./tolerance;
@@ -6703,7 +6703,7 @@ tolerance=-1./tolerance;
 tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
 
 
-tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
+tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
 tolerance=Math.sqrt(Math.abs(tolerance))
 
 
