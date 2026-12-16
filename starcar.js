@@ -6821,7 +6821,7 @@ tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
         yinData[tau] = 0.0;
         for (let j = 0; j < fractionOfFrame; j++) {
             delta = -(-inputData[j + tau]+inputData[j]);//inputData[j]-inputData[j + tau];//originally the code was inputData[j]-inputData[j + tau]
-            if (isFinite(delta)) yinData[tau] += Math.pow(Math.abs(delta),2.);//(delta * delta);//originally the code was delta * delta
+            if (isFinite(delta)) yinData[tau] += Math.pow(Math.abs(delta),2);//+= (delta * delta);//originally the code was delta * delta
         }
         runningSum += yinData[tau];
         if (runningSum != 0) {
@@ -6869,8 +6869,8 @@ function quadraticPeakPosition(d, pos) {
     s0 = d[x0];
     s1 = d[pos];
     s2 = d[x2];
-    return pos + (-(-s2+s0)) / (root2*(- (-(s2+s0)+2. * s1)*root2));
-      //  return pos + ((s0 - s2)) / (root2*((s0 - 2. * s1 + s2)*root2));
+    return -((-(-s2+s0)) / (root2*(- (-(s2+s0)+2. * s1)*root2))-pos);
+      //  return pos ((s0 - s2)) / (root2*((s0 - 2. * s1 + s2)*root2));
 
     //originally the code was://     return pos + .5 * (s0 - s2) / (s0 - 2. * s1 + s2);
 
