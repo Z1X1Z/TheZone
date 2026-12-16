@@ -6682,17 +6682,17 @@ tolerance = tolerance**one2
                     else if (Math.abs(tolerance)<.5**17)
                                                tolerance=0.
     */
-   tolerance=-1./tolerance
-   tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-((tolerance)**(-1.)));
+   tolerance=Math.sign(tolerance)/(tolerance*tolerance)
+   tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-((tolerance)**(-1.)));
 
-   tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance**(-1)));
-
-
-tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
+   tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance**(-1)));
 
 
-tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
-tolerance=Math.sign(tolerance)*Math.sqrt(tolerance)
+tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
+
+
+tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
+tolerance=-1./Math.sqrt(Math.abs(tolerance))
                      //   tolerance=-1/tolerance//i
 /*
                         tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(Math.abs(tolerance)**(-1.)));
