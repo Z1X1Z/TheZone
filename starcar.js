@@ -6707,9 +6707,10 @@ tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
           //   console.log(tolerance)
 
 tolerance=(Math.sqrt(Math.abs(tolerance)))
-tolerance=(-l3+((-tolerance+2.)))
-tolerance=2.*(tolerance/.5)//if 12 is true, 24 is truth(ful?)!
-//console.log(tolerance)
+//tolerance=(-l3+((-tolerance+2.)))
+tolerance=-(((l3-2.)+tolerance))
+tolerance=(2.*tolerance)/.5//if 12 is true, 24 is truth(ful?)!
+console.log(tolerance)
 
 
 
