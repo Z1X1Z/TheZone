@@ -3528,29 +3528,6 @@ vec2 pABSOLUTE = p;
 
 
 
-//if(abs(p.x)<0.||abs(p.y)<0.)
-if(//cornerstones
- //   (abs(p.x)>2.||abs(p.y)>2.)&&
-  lengthP>SEVEYEStartAdj*8.&&
-    
-  //  &&
-    (
-abs(p.y)<jjBigness*2./logStabilizationConstant&&
-abs(p.x)<jjBigness*2.&&
-abs(p.y)<jjBigness*2./logStabilizationConstant&&
-abs(p.x)<jjBigness*2.)
-
-    )
-{
-    
-        p/=2.5;
-
-   // p*=0.;
-  //  p*=sqrt(24.)/2.;
-    p=1.-1./(1./abs(vec2((p.x),p.y)));
-}
-
-
 
 if(!(lengthB<1./3.&&lengthB>1./3.-SEVEYEStartAdj))//Identifies 7thEye
 if(lengthB<SEVEYEStartAdj/eConstant)
@@ -3697,6 +3674,43 @@ else{
             }
 
                 
+
+
+
+
+
+
+
+
+
+//if(abs(p.x)<0.||abs(p.y)<0.)
+if(
+  lengthB>SEVEYEStartAdj*8.&&
+
+abs(pABSOLUTE.y)<jjBigness*2./logStabilizationConstant&&
+abs(pABSOLUTE.x)<jjBigness*2.&&
+abs(pABSOLUTE.y)<jjBigness*2./logStabilizationConstant&&
+abs(pABSOLUTE.x)<jjBigness*2.)
+
+{
+    
+        p/=2.5;
+
+    p=1.-1./(1./abs(vec2((p.x),p.y)));
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
                 
