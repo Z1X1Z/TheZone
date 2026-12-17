@@ -3596,20 +3596,10 @@ abs(pABSOLUTE.x/2.)>=jjBigness
 
 
 
-if(lengthP<interSection*6.)
-{/*
-  if(lengthP>interSection/2.)
-  {
-    p*=4.;//removes static coreless clovers
-    hyperCore-=log2*2.;
-  }
-   else  */if(lengthP>interSection/4.){
+if(lengthP<interSection*6.&&lengthP>interSection/4.)//removes coreless clovers
+{
         p*=6.;
-            hyperCore-=log2;
 
-     }
-
-   // if(lengthP>interSection/sqrt2)p*=8.;//removes coreless clovers
 
 }
 
@@ -3704,10 +3694,10 @@ else{
                           if(blitz) {                     
                             
                             
-                            hyperCore-=log2*6.;
+                            hyperCore-=log2*9.;
 
                     }
-                    else   hyperCore+=.5;
+                    else   hyperCore-=1.;
 
                    // hyperCore+=lengthP;
                     
