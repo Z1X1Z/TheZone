@@ -3435,7 +3435,7 @@ else if(dstnce>.5) reduction = .5/(.5*sqrt2+.5);
 return reduction;
 }
 
-float jjBigness = 13.5;
+float jjBigness = 27.;
 
 
 vec4 tol(vec2 p, vec2 t){
@@ -3530,23 +3530,24 @@ vec2 pABSOLUTE = p;
 
 //if(abs(p.x)<0.||abs(p.y)<0.)
 if(//cornerstones
-    (abs(p.x)<0.||abs(p.y)<0.)&&
-    lengthP>sqrt(24.)
+ //   (abs(p.x)>2.||abs(p.y)>2.)&&
+  lengthP>SEVEYEStartAdj*8.&&
     
-    &&
+  //  &&
     (
-abs(p.y)<jjBigness/logStabilizationConstant&&
-abs(p.x)<jjBigness&&
-abs(p.y/2.)<jjBigness/logStabilizationConstant&&
-abs(p.x/2.)<jjBigness)
+abs(p.y)<jjBigness*2./logStabilizationConstant&&
+abs(p.x)<jjBigness*2.&&
+abs(p.y)<jjBigness*2./logStabilizationConstant&&
+abs(p.x)<jjBigness*2.)
 
     )
 {
+    
         p/=2.5;
 
    // p*=0.;
   //  p*=sqrt(24.)/2.;
-    p=1./(1./vec2(p.x,p.y)-1.);
+    p=1.-1./(1./abs(vec2((p.x),p.y)));
 }
 
 
