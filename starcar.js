@@ -6707,9 +6707,25 @@ tolerance=Math.sign(tolerance)*Math.pow(Math.abs(tolerance),-(tolerance));
           //   console.log(tolerance)
 
 tolerance=(Math.sqrt(Math.abs(tolerance)))
+
+
 //tolerance=(-l3+((-tolerance+2.)))
 tolerance=(-tolerance+(-l3+2.))
+
 tolerance=(2.*tolerance)/.5//if 12 is true, 24 is truth(ful?)!
+
+//console.log(tolerance)
+if(tolerance>.48){
+    tolerance=.51
+    console.log("tolerance greater than .48")
+}
+else if(tolerance<-.24)
+    {
+        tolerance=.26
+            console.log("tolerance less than .24")
+
+    }
+
 //console.log(tolerance)
 
 
