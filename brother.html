@@ -3435,6 +3435,7 @@ else if(dstnce>.5) reduction = .5/(.5*sqrt2+.5);
 return reduction;
 }
 
+float jjBigness = 13.5;
 
 
 vec4 tol(vec2 p, vec2 t){
@@ -3451,7 +3452,6 @@ for (float oo = 0.; oo<eframe; oo++)
     float hyperCore=0.;
 
 float lfc = length(constellationCoord);
-
 
 //p=abs(abs(p)-zoom);could be a mode 4 sure
 
@@ -3473,10 +3473,6 @@ float lfcAdj = lfc;
 sevMargin*=SEVEYEStart/2.;
 sevMargin/=8./SEVEYEPush;
 float lengthP = length(p);
-
-      float outer_tinsel_limit = -abs(2.*((sqrt((zoom))-zoom*zoom+pow(zoom,zoom)+zoom))*lfc)*(sqrt2);//*(lfc+1./zoom);
-       float tinsel_limit=abs((sqrt((zoom))-abs(zoom*zoom))*lfc)/((wingsOfRighteousness));//the final coefficient on the tinsel_limits is uncertain
-     
 
 
        
@@ -3502,6 +3498,59 @@ vec2 pABSOLUTE = p;
    float interSection = pow(2.,8.);
 
 
+
+
+
+
+
+
+
+
+
+
+
+      float outer_tinsel_limit = -abs(2.*((sqrt((zoom))-zoom*zoom+pow(zoom,zoom)+zoom))*lfc)*(sqrt2);//*(lfc+1./zoom);
+       float tinsel_limit=abs((sqrt((zoom))-abs(zoom*zoom))*lfc)/((wingsOfRighteousness));//the final coefficient on the tinsel_limits is uncertain
+     
+    if(lengthP>interSection*interSection/4.)
+    {
+        tinsel_limit=0.;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+//if(abs(p.x)<0.||abs(p.y)<0.)
+if(//cornerstones
+    (abs(p.x)<0.||abs(p.y)<0.)&&
+    lengthP>sqrt(24.)
+    
+    &&
+    (
+abs(p.y)<jjBigness/logStabilizationConstant&&
+abs(p.x)<jjBigness&&
+abs(p.y/2.)<jjBigness/logStabilizationConstant&&
+abs(p.x/2.)<jjBigness)
+
+    )
+{
+        p/=2.5;
+
+   // p*=0.;
+  //  p*=sqrt(24.)/2.;
+    p=1./(1./vec2(p.x,p.y)-1.);
+}
+
+
+
 if(!(lengthB<1./3.&&lengthB>1./3.-SEVEYEStartAdj))//Identifies 7thEye
 if(lengthB<SEVEYEStartAdj/eConstant)
 {
@@ -3512,32 +3561,32 @@ if(lengthB<SEVEYEStartAdj/eConstant)
 }
 bool inJesusJets = false;
 if(
-abs(pABSOLUTE.y)>=27./logStabilizationConstant&&
-abs(pABSOLUTE.x)>=27.&&
-abs(pABSOLUTE.y/2.)>=27./logStabilizationConstant&&
-abs(pABSOLUTE.x/2.)>=27.
-&&abs(constellationCoord.y)>=27./logStabilizationConstant
-&&abs(constellationCoord.x)>=27.
+abs(pABSOLUTE.y)>=jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x)>=jjBigness&&
+abs(pABSOLUTE.y/2.)>=jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x/2.)>=jjBigness
+&&abs(constellationCoord.y)>=jjBigness/logStabilizationConstant
+&&abs(constellationCoord.x)>=jjBigness
 &&lengthB<interSection
 )inJesusJets=true;
 
 
+        float boostShrink = 3.*2.*l3;
 
  if(lengthP>interSection/1.5);
-  else  if(abs(p.y)>27./logStabilizationConstant&&!(abs(p.x)>27.&&abs(p.x)>27.))
+  else  if(abs(p.y)>jjBigness/logStabilizationConstant&&!(abs(p.x)>jjBigness&&abs(p.x)>jjBigness))
     {
-        
-        p.y*=3.;
-        p.x*=3.;
-        coordsB.y*=3.;
-        coordsB.x*=3.;
-        zoomB*=3.;
+        p.y*=boostShrink;
+        p.x*=boostShrink;
+        coordsB.y*=boostShrink;
+        coordsB.x*=boostShrink;
+        zoomB*=boostShrink;
     }
 
 
-   else if(abs(p.x)>27.)
+   else if(abs(p.x)>jjBigness)
     {
-        float collapsment = 3.*1.5;//sqrt(3.)
+        float collapsment = boostShrink*1.5;//sqrt(3.)
         
         p.x*=collapsment;
         p.y*=collapsment;
@@ -3608,7 +3657,7 @@ p*=interSection*2.;
                                    //     if(morph!=0.)      hyperCore+=1.*LogHalfReciprocal;
 float thisCoreIS = 1.;
 
-if(lengthB<interSection*interSection)//flying flower
+if(lengthB<interSection*interSection/4.)//flying flower
 {
 p/=lengthB*lengthB;
 
@@ -3728,18 +3777,18 @@ float daisifier = 0.;
 //angle=mod(abs(angle)+2.*PI,PI/4.);
 if(((blitz&&zoom<tinsel_limit&&
 SEVEYEStartAdj/2.<=lengthP*2.&&SEVEYEStartAdj<=lfc&&//changes if x<y or y>x
-abs(pABSOLUTE.y/2.)<=27./logStabilizationConstant&&
-abs(pABSOLUTE.x/2.)<=27.
+abs(pABSOLUTE.y/2.)<=jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x/2.)<=jjBigness
 )
 
 ||
 (!blitz&&
 lengthP>SEVEYEStartAdj/.5&&SEVEYEStartAdj<lfc&&//changes if x<y or y>x
-abs(pABSOLUTE.y)<=27./logStabilizationConstant&&
-abs(pABSOLUTE.x)<=27.
+abs(pABSOLUTE.y)<=jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x)<=jjBigness
 
-&&abs(constellationCoord.y)<=27./logStabilizationConstant
-&&abs(constellationCoord.x)<=27.
+&&abs(constellationCoord.y)<=jjBigness/logStabilizationConstant
+&&abs(constellationCoord.x)<=jjBigness
 
 ))
 ||(interSection*interSection*interSection*interSection<length(p))
@@ -3975,7 +4024,7 @@ c = length(s);
   // if(lengthP<81.)
  // if(inJesusJets)  hyperCore -= (3.*3.)/(3.*3.*3.*l3-lengthP)*log2*4.;//should probably be lengthB
    //else 
-  if(!inJesusJets) hyperCore+=log2*((27.-lengthP)/27.)/3.;
+  if(!inJesusJets) hyperCore+=log2*((jjBigness-lengthP)/jjBigness)/3.;
   
 // if(inJesusJets) hyperCore-=log2*4.;
 
@@ -4085,13 +4134,13 @@ float ZoomOverLFC= zoom/lfc;
 float truncNonLeaf=1.;
 
 float truncator=1.;
-if(zoomB!=0.&&lfc!=0.&&//lengthABSOLUTE<27.
+if(zoomB!=0.&&lfc!=0.&&//lengthABSOLUTE<jjBigness
 /*
-abs(pABSOLUTE.y)<27./logStabilizationConstant&&
-abs(pABSOLUTE.x)<27.
-&&abs(constellationCoord.y)<27./logStabilizationConstant
+abs(pABSOLUTE.y)<jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x)<jjBigness
+&&abs(constellationCoord.y)<jjBigness/logStabilizationConstant
 
-&&abs(constellationCoord.x)<27.&&
+&&abs(constellationCoord.x)<jjBigness&&
 */
 lfc>zoom
 
@@ -4106,11 +4155,11 @@ lfc<SEVEYEStartAdj)
 
  else if
 (
-abs(pABSOLUTE.y)<27./logStabilizationConstant&&
-abs(pABSOLUTE.x)<27.
-&&abs(constellationCoord.y)<27./logStabilizationConstant
+abs(pABSOLUTE.y)<jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x)<jjBigness
+&&abs(constellationCoord.y)<jjBigness/logStabilizationConstant
 
-&&abs(constellationCoord.x)<27.
+&&abs(constellationCoord.x)<jjBigness
 &&zoom<sqrt(lfc)
 
 )*/
@@ -4148,8 +4197,8 @@ if(zoomCored<.125)
 
     if (SEVEYEStartAdj>lengthP) hyperCore+=((((((1./((((((gr*truncator)/truncator)*6.-((leaf*3.*truncator)/truncator)))*truncator)/truncator))*truncator)/truncator)))*truncator)/truncator;//added after superseal//is the truncator operations reversed?
     else if(
-abs(pABSOLUTE.y)<27./logStabilizationConstant&&
-abs(pABSOLUTE.x)<27.)hyperCore+=.25;
+abs(pABSOLUTE.y)<jjBigness/logStabilizationConstant&&
+abs(pABSOLUTE.x)<jjBigness)hyperCore+=.25;
   if(seventhEYEthree&&lengthP<twoThirds&&zoomB<.5
    )
    {
@@ -4438,6 +4487,7 @@ bubble=dstnce;
    
 float spokeRevealer=((abs(mod(atan(s.y,s.x)/PI2+1.//+.5/petalNumber
 ,1./6.)-.5/6.))*petalNumber*6.*2.);
+if(lengthB>interSection&&lengthB<interSection*interSection/4.)spokeRevealer=1.;
 float spokeRevealerbuffer = spokeRevealer;
 
 //if(lengthP+SEVEYEStartAdj>(1./3.-SEVEYEStartAdj))s*=0.;
@@ -4485,6 +4535,7 @@ else//ascension of irrationals
 
 if(dstnce>.5&&dstnce<3.&&
 dstnce<reduction
+
 )//&&lengthB<SEVEYEStartAdj)
 //spokeRevealer*=dstnce/(reduction);
 spokeRevealer/=(reduction*reduction)/dstnce;

@@ -4639,6 +4639,10 @@ if(clvrVariant4!=0.&&seventhOUTside)
       float outer_tinsel_limit = -abs(2.*((sqrt((zoom))-zoom*zoom+pow(zoom,zoom)+zoom))*lfc)*(sqrt2);//*(lfc+1./zoom);
        float tinsel_limit=abs((sqrt((zoom))-abs(zoom*zoom))*lfc)/((wingsOfRighteousness));//the final coefficient on the tinsel_limits is uncertain
      
+    if(lengthP>interSection)
+    {
+        tinsel_limit=0.;
+    }
 
 
 sevMargin*=SEVEYEStart/2.;

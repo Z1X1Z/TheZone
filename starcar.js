@@ -1071,8 +1071,8 @@ letterIndex=letterIndex%wordPile.length
     }
     }
 
-    const bx = coordX + d_xS * MR * zoomee * wrapMovementBoost;
-    const by = coordY + d_yS * MR * zoomee * wrapMovementBoost;
+    const bx = coordX + d_xS * MR * zoom * wrapMovementBoost;
+    const by = coordY + d_yS * MR * zoom * wrapMovementBoost;
 
     preFromCenter = Math.sqrt(bx * bx + by * by);
 
@@ -2402,8 +2402,8 @@ if(unreDilate)ZR=ZR**(zoom**((magnifier-1.)**(magnifier-1))/magnifier)
 
     zoomee = zoom;
   
-if(unreDilate)  zoomee=Math.pow(.5,(Math.log(zoomee)/Math.log(2.))**(magnifier));
-uniforms.zoomie.value=zoomee;
+if(unreDilate)  zoomee=Math.pow(.5,(Math.log(zoom)/Math.log(2.))**(magnifier));
+uniforms.zoomie.value=zoom;
 
 
 }
@@ -2784,13 +2784,13 @@ function executeTouchRegime() {
 
     }
     if ( !zoomAtl41) {
-        lastZoom = zoomee;
+        lastZoom = zoom;
           if(TaS||!window.touchAndSing)  zoomRoutine();
         if (((((coordX ** 2 + coordY ** 2) ** .5 / zoom ** .5< uniforms.SEVEYEStart.value || fromCenter == 0.) && uniforms.seventhOUTside.value ) || !uniforms.seventhOUTside.value|| uniforms.colorCombo.value > 0))
             infinicore();
 
     }
-    else lastZoom = zoomee;
+    else lastZoom = zoom;
 ;
 
     //if(pointerZoom)
@@ -2800,8 +2800,8 @@ function executeTouchRegime() {
         //uniforms.d.value.y = 0.;
         let touchMovement = [0, 0];
         let speedy = zoom;
-        if (zoomRate != 0 && !zoomAtl41) touchMovement = [-Math.abs(zoomee - lastZoom) * xTouch, Math.abs(zoomee - lastZoom) * yTouch];
-        else touchMovement = [-xTouch / zoomFrames * zoomee * interpolation, yTouch / zoomFrames * zoomee * interpolation]
+        if (zoomRate != 0 && !zoomAtl41) touchMovement = [-Math.abs(zoom - lastZoom) * xTouch, Math.abs(zoom - lastZoom) * yTouch];
+        else touchMovement = [-xTouch / zoomFrames * zoom * interpolation, yTouch / zoomFrames * zoom * interpolation]
         if (!window.shouldShowStar || window.touchOnlyMode||TaS) {
             uniforms["volume"].value = 1.;
             uniforms["zoomOutRatchetThreshold"].value = 0.;
