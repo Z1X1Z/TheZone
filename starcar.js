@@ -6728,9 +6728,12 @@ tolerance=(Math.sqrt(Math.abs(tolerance)))
 //tolerance=(-l3+((-tolerance+2.)))
 tolerance=(-tolerance+(-l3+2.))
 
+for(var p=0.; p<6*2; p++)
+{
 tolerance=(2.*tolerance)/.5//if 12 is true, 24 is truth(ful?)!
 
 //console.log(tolerance)
+/*
 if(tolerance>.49){
     tolerance=.51
     console.log("tolerance greater than .48")
@@ -6741,9 +6744,10 @@ else if(tolerance<-.245)
             console.log("tolerance less than -.24")
 
     }
-
+*/
+    tolerance=Math.sign(-tolerance)*Math.log(Math.abs(tolerance))/Math.log(2.)
 //console.log(tolerance)
-
+}
 
 
 
