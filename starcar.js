@@ -1535,8 +1535,13 @@ function init() {
     setVectors();
     setRenderTargetSize(window.innerWidth, window.innerHeight)
 
-    renderer = new THREE.WebGLRenderer({// antialias: true
+    renderer = new THREE.WebGLRenderer({// antialias: true,
+        powerPreference: 'high-performance'//,outputBufferType:'HalfFloatType'
          });
+
+        // renderer.getContext().powerPreference='high-performance';
+     //    renderer.getContext().outputBufferType='HalfFloatType'
+
         //    renderer.antialias=true
 
 
@@ -1852,6 +1857,7 @@ for(let rf = 0.; rf<watershed.length; rf++)
     onWindowResize();
     adjustThreeJSWindow();
     container.appendChild(renderer.domElement);//engage THREEJS visual out
+    //if(renderer.hasFeatureAsync())
     //renderer.compile(scene).then(() => {
     // Code to execute after shaders are compiled
     //});
@@ -2302,7 +2308,16 @@ if(zoom>2**64)
             }
                 
     var metaDepth = (!dupered) ? zoomCap32 : zoomCap32 ** 2;//due to pixelization limits
-     if(fromCenter>upperJesusJets&&("brother" in window))metaDepth=metaDepth*2**(1./fromCenter);
+    
+     if(fromCenter>upperJesusJets&&("brother" in window))
+        {
+            metaDepth=metaDepth*2**(1./fromCenter);
+        }
+             else if(fromCenter>skyInterSection&&fromCenter<skyInterSection*skyInterSection/2.&&("brother" in window))
+                {
+                    metaDepth=metaDepth*2**(1./fromCenter+10.);
+                }
+
      else if(fromCenter>skyInterSection)metaDepth=metaDepth*2**(3.+1./fromCenter);
     else if (seventhOUTside && (fromCenter - zoom) * (1. - zoom) > uniforms.SEVEYEStart.value) {
         metaDepth = metaDepth * 2 ** (uniforms.SEVEYEpow.value / (coordX ** 2 + coordY ** 2) ** .5 + 3 - uniforms.squeezeN.value + 1-jesusJetsBoost)
@@ -5160,6 +5175,7 @@ uniforms.coords.value= new THREE.Vector2  ( uniforms.coords.value.y, uniforms.co
 
         if (window.starClover) {
             renderer.setRenderTarget(renderTarget)
+            
             //renderer.antialias=false
             renderer.render(scene, camera);
            // renderer.antialias=true
@@ -6722,7 +6738,7 @@ if(tolerance>.48){
 else if(tolerance<-.24)
     {
         tolerance=.26
-            console.log("tolerance less than .24")
+            console.log("tolerance less than -.24")
 
     }
 
