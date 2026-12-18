@@ -199,7 +199,7 @@ function route(){
 
 if(window.isTouch){
     
-        document.getElementById( "load message").innerHTML = "Will open when loaded (:";
+        document.getElementById( "load message").innerHTML = "Will open when loaded (-:::";
         console.log("Touch only mode!")
         window.touchOnlyMode=true;
        // window.micOn=true;
