@@ -6731,13 +6731,13 @@ tolerance=(-tolerance+(-l3+2.))
 tolerance=(2.*tolerance)/.5//if 12 is true, 24 is truth(ful?)!
 
 //console.log(tolerance)
-if(tolerance>.48){
+if(tolerance>.49){
     tolerance=.51
     console.log("tolerance greater than .48")
 }
-else if(tolerance<-.24)
+else if(tolerance<-.245)
     {
-        tolerance=.26
+        tolerance=.255
             console.log("tolerance less than -.24")
 
     }
