@@ -56,6 +56,8 @@ function shutdown(){
     micOn = false;
    window.touchOnlyMode = false;
      renderer.setAnimationLoop(null)
+      container.removeChild(renderer.domElement);
+      renderer=null;
     window.notbooted=true;
 }
 var usingWadContext = false;
