@@ -6750,6 +6750,7 @@ else if((tolerance)<-3.)
     }
 
 
+//tolerance*=1./3.
 
 console.log(tolerance)
 
@@ -6818,7 +6819,6 @@ tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
 
 
 
-
            // tolerance=(tolerance/trunc)*trunc
            // tolerance*=totalAMP
             // tolerance=(tolerance/trunc)*trunc
@@ -6846,6 +6846,103 @@ tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
      };
      */
     // console.log(tolerance)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    let period;
+    let delta = 0, runningSum = 0;
+    yinData[0] = 1.;
+    //if (tolerance>.01)
+                     startTime = performance.now();
+
+    for (let tau = 0; tau < fractionOfFrame; tau++) {
+
+
+                                if(takingToLong(100))
+                                    
+                                    {   "Yin Method didn't finish"
+                                        break;
+                                    }
+        yinData[tau] = 0;
+        for (let j = 0; j < fractionOfFrame; j++) {
+            delta = -inputData[j + tau]+inputData[j];//inputData[j]-inputData[j + tau];//originally the code was inputData[j]-inputData[j + tau]
+            if (isFinite(delta)) yinData[tau] += Math.pow(Math.abs(delta),2);//+= (delta * delta);//originally the code was delta * delta
+        }
+        runningSum = runningSum+yinData[tau];
+        if (runningSum != 0) {
+            yinData[tau] = tau*(yinData[tau]/runningSum);//was yinData[tau] *= tau / runningSum;
+      //      yinData[tau] /= runningSum/tau;//was yinData[tau] *= tau / runningSum;
+
+        }
+        else {
+            yinData[tau] = 1.;
+        }
+        period = - 3. + tau ;     //was   period = tau - 3;
+
+
+
+        if (tau > 4 && (yinData[period] < tolerance) &&
+            (yinData[period] < yinData[period + 1])) {
+            return quadraticPeakPosition(yinData, period);
+        }
+    }
+    return quadraticPeakPosition(yinData, minElement(yinData));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
 
     let period;
     let delta = 0.0, runningSum = 0.0;
@@ -6882,6 +6979,38 @@ tolerance=-Math.sign(tolerance)*Math.pow(Math.abs(tolerance),(tolerance));
         }
     }
     return quadraticPeakPosition(yinData, minElement(yinData));
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 
