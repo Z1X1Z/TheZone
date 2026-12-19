@@ -365,10 +365,10 @@ function spiral_compress() {
             }
                 */
         //   freq = 440; //check for concert A
-        var note24 = 24 * Math.log(freq / window.ConcertKey) / Math.log(2.) + 49 * 2;
+        var note24 = 24 * Math.log(freq / window.ConcertKey) / Math.log(2) + 49 * 2;
         if (unitTest) {
             freq = audioX.sampleRate * n / numberOfBins //ensures uses n not n adj for test
-            note24 = 24 * Math.log(freq / window.ConcertKey) / Math.log(2.) + 49 * 2;
+            note24 = 24 * Math.log(freq / window.ConcertKey) / Math.log(2) + 49 * 2;
 
             var noteToTest = (window.TIMESTAMP / 1000. + 20) % 120.
             // noteToTest =60.;
@@ -633,7 +633,7 @@ function fiveAndSeven() {
          
 
 
-const LogTwoPowerOfTwelfth = Math.log(2. ** (1. / 12.))
+const LogTwoPowerOfTwelfth = Math.log(2 ** (1. / 12.))
 var AbsolutePositionX=0;
 var AbsolutePositionY=0;
 var trailComponents = {
@@ -827,7 +827,7 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
 
 
     lastNote = note;
-    note = 12 * Math.log(pitch / window.ConcertKey) / Math.log(2.) + 49;//https://en.wikipedia.org/wiki/Piano_key_frequencies
+    note = 12 * Math.log(pitch / window.ConcertKey) / Math.log(2) + 49;//https://en.wikipedia.org/wiki/Piano_key_frequencies
     if (!isFinite(note)) note = 0.;
     uniforms.note.value = note;
     if (Math.abs(window.noteWhenDirectionSet - note) > .5 && on) {
@@ -2406,7 +2406,7 @@ if(unreDilate)ZR=ZR**(zoom**((magnifier-1.)**(magnifier-1))/magnifier)
         if (refactorCores != 1.) precores = -.0;
         var equilibriator = 1.;
 
-        uniforms["centralCores"].value = Math.log(zoom) / -Math.log(2.) + precores;
+        uniforms["centralCores"].value = Math.log(zoom) / -Math.log(2) + precores;
         // if(uniforms[ "morph" ].value!=0.)uniforms[ "centralCores" ].value*=3./2.;//stabilize morph dance collaboration
 
         uniforms["externalCores"].value = uniforms["centralCores"].value / 1.5 + Math.log(fromCenter) * logStabilizationConstant;
@@ -2417,7 +2417,7 @@ if(unreDilate)ZR=ZR**(zoom**((magnifier-1.)**(magnifier-1))/magnifier)
 
     zoomee = zoom;
   
-if(unreDilate)  zoomee=Math.pow(.5,(Math.log(zoom)/Math.log(2.))**(magnifier));
+if(unreDilate)  zoomee=Math.pow(.5,(Math.log(zoom)/Math.log(2))**(magnifier));
 uniforms.zoomie.value=zoom;
 
 
@@ -5922,13 +5922,13 @@ tolerance=(tolerance*trunc)/trunc
   for(var l=0.; l<26.; l+=1.)//totalAMPmodified)
     {
 
-    tAScaled*=(Math.log(3.)*logStabilizationConstant)*freshPI
+    tAScaled*=(Math.log(3)*logStabilizationConstant)*freshPI
     tAScaled-=(wingsOfRighteousness-4.25)/10
     
 
         tAScaled-=(grPermanent-leafPermanent+root2-4.25)
             tAScaled +=24./Number.MAX_VALUE;
-    tAScaled*=(Math.log(3.)*logStabilizationConstant)*freshPI
+    tAScaled*=(Math.log(3)*logStabilizationConstant)*freshPI
                 tAScaled*=1.-(((1./(leafPermanent))/trunc)*trunc)
       
 //tAScaled=(tAScaled*tAScaled)/tAScaled
@@ -6727,16 +6727,51 @@ tolerance=(Math.sqrt(Math.abs(tolerance)))
 
 //tolerance=(-l3+((-tolerance+2.)))
 tolerance=(-tolerance+(-l3+2.))
+
     tolerance=(2.*tolerance)/.5//if 12 is true, 24 is truth(ful?)!
+
+
+
+
+
+
+
+
+
+
+if((tolerance)>.49)
+    {
+        tolerance=.51
+        console.log(tolerance+" too big")
+    }
+else if((tolerance)<-.49)
+    {
+
+        tolerance=-.51
+        console.log(tolerance + " too small")
+    }
+
+
+
+
+
+
+
+
+
+
+
 let logloops = 6*2;
 for(var p=0.; p<logloops; p++)
 {
 
-    tolerance=-Math.log(Math.abs(tolerance))/Math.log(2.)
+    tolerance=-Math.log(Math.abs(tolerance))/Math.log(2)
     if(p!=logloops-1)    tolerance=.5*(tolerance/2.)//if 12 is true, 24 is truth(ful?)!
 
 
 }
+
+
 
 if((tolerance)>3.)
     {
@@ -6752,7 +6787,6 @@ else if((tolerance)<-3.)
 
 //tolerance*=1./3.
 
-console.log(tolerance)
 
 
 
