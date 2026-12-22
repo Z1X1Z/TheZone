@@ -6753,17 +6753,19 @@ else if((tolerance)<-.49)
     }
 
 
-// let ts=Math.sign(tolerance)
+let ts=Math.sign(tolerance)
 
 
 for(var p=0.; p<logloops; p++)
 {
 
     tolerance=Math.log(Math.abs(tolerance))/Math.log(2)
-    if(p!=logloops-1)    tolerance=.5*(tolerance/2.)//if 12 is true, 24 is truth(ful?)!
+   // if(p!=logloops-1)    
+        tolerance=.5*(tolerance/2.)//if 12 is true, 24 is truth(ful?)!
 
 
 }
+tolerance*=ts;
 console.log(tolerance)
 
 if((tolerance)>3.)
