@@ -6755,7 +6755,6 @@ else if((tolerance)<-.49)
 
 let ts=Math.sign(tolerance)
 
-
 for(var p=0.; p<logloops; p++)
 {
 
@@ -6765,7 +6764,7 @@ for(var p=0.; p<logloops; p++)
 
 
 }
-tolerance*=ts;
+tolerance*=-ts;
 console.log(tolerance)
 
 if((tolerance)>3.)
