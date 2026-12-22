@@ -2313,7 +2313,7 @@ if(zoom>2**64)
         {
             metaDepth=metaDepth*2**(1./fromCenter);
         }
-             else if(fromCenter>skyInterSection&&fromCenter<skyInterSection*skyInterSection/4.&&("brother" in window))
+             else if(fromCenter>skyInterSection/2.&&fromCenter<skyInterSection*skyInterSection/4.&&("brother" in window))
                 {
                     metaDepth=metaDepth*2**(1./fromCenter+10.);
                 }
@@ -6742,13 +6742,13 @@ tolerance=(-tolerance+(-l3+2.))
 if((tolerance)>.49)
     {
         tolerance=.51
-        console.log(tolerance+" too big")
+        console.log(tolerance+">,49 too big")
     }
 else if((tolerance)<-.49)
     {
+        console.log(tolerance + "<-.49 too negative")
 
         tolerance=-.51
-        console.log(tolerance + " too small")
     }
 
 
