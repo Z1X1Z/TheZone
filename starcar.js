@@ -2313,7 +2313,7 @@ if(zoom>2**64)
         {
             metaDepth=metaDepth*2**(1./fromCenter);
         }
-             else if(fromCenter>skyInterSection&&fromCenter<skyInterSection*skyInterSection/2.&&("brother" in window))
+             else if(fromCenter>skyInterSection&&fromCenter<skyInterSection*skyInterSection/4.&&("brother" in window))
                 {
                     metaDepth=metaDepth*2**(1./fromCenter+10.);
                 }

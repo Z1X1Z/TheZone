@@ -39,7 +39,7 @@ window.pixelShaderSize = 7;
 const pixelShaderToStarshipRATIO = pixelShaderSize/4.;//don't change from 7./4. or some factor of 7 seems right;
 const starshipSize = Math.E**leaf/Math.sqrt(2.);//divided by Math.sqrt(2.) to set trail to equilateral,other coefficients are scale (size)
 const  INcreaseBoost = 1./3.;//1./3.;
-const netspeedChanger = 2./3.;
+const netspeedChanger =1.;
 
 var zoomFrames = 60//(60*Math.log(3.)**3)//as in 60 seconds
 *(INcreaseBoost*netspeedChanger+1);//frames to double zoom
