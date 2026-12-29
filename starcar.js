@@ -6870,6 +6870,7 @@ else if((tolerance)<-3.)
         tolerance=-3.
         console.log("too small")
     }
+    else if(!(isFinite(tolerance)))tolerance=.5;
 
 //tolerance*=1./3.
 
