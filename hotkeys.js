@@ -452,6 +452,7 @@ for(var nameOfUniform in uniformsInitial)
     }
 
     
+    window.jerseyMarathon =2;
     window.touchAndSing = false;
 window.superseal=true;
 window.fibgetti = false;
@@ -1494,6 +1495,17 @@ else window.reframe =1./Math.sqrt(2.);//root2;
     else if( uniforms.twelveGatesMeta.value==2.)uniforms.twelveGatesMeta.value=0
         else  uniforms.twelveGatesMeta.value=2;
         
+    }
+
+    else if (event.altKey&&(key=="L"))
+    {if(number!="no number")
+        jerseyMarathon=number;
+    else jerseyMarathon=2;
+        if(window.INITIALIZED)
+        {
+console.log(jerseyMarathon)
+    setTrailSize()
+        }
     }
 
 

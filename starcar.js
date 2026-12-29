@@ -352,9 +352,10 @@ function spiral_compress() {
         let d = 1.;
         if (n != 0) d = (z[n + 1] - z[n - 1]) / (z[n - 1] + z[n + 1]);
         else d = z[n + 1] / z[n];
-        const nAdj = n + d * 6.;//seems like it should be times 4 for rationality, but 5 works better with continuous star, 6 seems effectively correct
+        var nAdj = n + d * 6.;//seems like it should be times 4 for rationality, but 5 works better with continuous star, 6 seems effectively correct
         // if (Math.abs(d)<2&&isFinite(d))
-        freq = (((audioX.sampleRate) * (nAdj)) / numberOfBins);
+      if(!isFinite(nAdj)) nAdj=n;
+         freq = (((audioX.sampleRate) * (nAdj)) / numberOfBins);
 
         //  freqUnInterpolated = audioX.sampleRate*n/numberOfBins
         //let freqRation = freq/freqUnInterpolated;
@@ -431,7 +432,21 @@ function spiral_compress() {
         //    for(var b = 0; b<12; b++)if(testar[b]!=0.) stack12Array[b]=(1.-1./stack12Array[b]**(1./Math.E))**(Math.E)
     }
 
+
+
+    const numbers = Array.from(frequencies);
+const order = z;  
+
+ sorted = numbers//thanks AnI!
+  .map((value, i) => ({ value, key: order[i] }))
+  .sort((a, b) => a.key - b.key)
+  .map(item => item.value);
+
+  
+
+
 };
+var sorted = [];
 var exFactor = 2. / 3.;
 var innerFrets = new Float64Array((EldersLeg > 0) ? EldersLeg : 0.);//could be refactored
 
@@ -637,7 +652,8 @@ const LogTwoPowerOfTwelfth = Math.log(2 ** (1. / 12.))
 var AbsolutePositionX=0;
 var AbsolutePositionY=0;
 var trailComponents = {
-
+    AbsolutePositionX:0,
+ AbsolutePositionY:0,
  cx : new Float64Array(0).fill(0),//c is the center of the frame moved from the origin
  cy : new Float64Array(0).fill(0),
  xPerp : new Float64Array(0).fill(0),//perp is the perpendicular from c
@@ -650,7 +666,7 @@ var trailComponents = {
  trail:new Float32Array(0 * 3 * 6 * 2),
  trailColor : new Float32Array(0 * 4 * 6 * 2),
  f:0,
-
+angle:0.,
 
 
  trailDepth : 0,
@@ -668,9 +684,10 @@ var trailComponents = {
 
 
 }
-var watershed = Array(2);
-watershed[0]={}
-watershed[1]={}
+var watershed=Array(jerseyMarathon);
+         for(var w=0.; w<jerseyMarathon; w++)
+   watershed[w]={}
+
 
 
 var cx = new Float64Array(0).fill(0);//c is the center of the frame moved from the origin
@@ -687,9 +704,12 @@ var trailColor = new Float32Array(0 * 4 * 6 * 2);
 
 
 function setTrailSize() {
+// watershed = Array(jerseyMarathon);
 
-    for(var w=0.; w<watershed.length; w++)
+    for(var w=0.; w<jerseyMarathon; w++)
     {
+      watershed[w]={}
+
        let ww = watershed[w]
     trailLength = Math.ceil(zoomFrames * trailSecondsLong);
     ww.starShipDepthInSet = (trailSecondsLong) / ((trailSecondsLong > 0) ? trailSecondsLong : 1);//base Z value
@@ -706,8 +726,17 @@ function setTrailSize() {
     
     if (window.INITIALIZED) {
         
+         if(typeof ww.geomeTrail !== "undefined"){
         scene.remove(ww.meshTrail)
-        ww.geomeTrail.dispose();
+      ww.geomeTrail.dispose();
+    }
+
+    ww.materialTrail = new THREE.MeshBasicMaterial({
+        opacity: 1.,
+        transparent: true,
+        vertexColors: true,
+        // side: THREE.DoubleSide
+    });
         ww.geomeTrail = new THREE.BufferGeometry();
         ww.geomeTrail.setAttribute('position', new THREE.Float32BufferAttribute(ww.trail, 3));
         ww.geomeTrail.setAttribute('color', new THREE.Float32BufferAttribute(ww.trailColor, 4));
@@ -727,9 +756,18 @@ function setTrailSize() {
         for (var v = 0; v < 6 * ww.trailDepth; v++)
             ww.geomeTrail.getAttribute('position').setXYZ(v, 0, 0, 0);
 
+for(let watt = 0.; watt<jerseyMarathon; watt++)
+{
+    watershed[watt].trailPositionAttribute =  watershed[watt].geomeTrail.getAttribute('position');
+    watershed[watt].trailColorAttribute =  watershed[watt].geomeTrail.getAttribute('color');
+}
+
     }
     ww.trailDepth = 0.;
     ww.f = 0;
+
+    ww.AbsolutePositionX=0;
+ ww.AbsolutePositionY=0;
 }
 
 }
@@ -827,22 +865,23 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
 
 
     lastNote = note;
+
+
+
+          let   radius = interpolation * MR * 4. / window.pixelShaderSize;
+
+ let reversableColor =null
+
+
+function frequency2direction(pitch, riverNum){
+
     note = 12 * Math.log(pitch / window.ConcertKey) / Math.log(2) + 49;//https://en.wikipedia.org/wiki/Piano_key_frequencies
-    if (!isFinite(note)) note = 0.;
-    uniforms.note.value = note;
-    if (Math.abs(window.noteWhenDirectionSet - note) > .5 && on) {
-        uniforms.upOrDown.value = Math.sign(note - window.noteWhenDirectionSet);
-        window.noteWhenDirectionSet = note;
-    }
     const t = (note + twist / 2) * flip;
     if (isFinite(t)) angle = -(t * radialWarp);
-    let reversableColor = ((uniforms.brelued.value * angle / 12. / ((radialWarp > 0) ? radialWarp : 1)) * flip + twist / 24. * uniforms.brelued.value + 1. / 3.) % 1.;
-    //if(uniforms.brelued.value==-1)reversableColor=.25-reversableColor;
-
-
-
-    const colortone = note / lightingScaleTrail;
-    colorSound.setHSL(reversableColor, 1., (colortone <= .875) ? ((colortone > .125) ? colortone : .25) : .875);//lighting {note/x} should be 120 but it's out of the vocal range
+   
+   
+   
+   
     //angle-=1/radialWarp;
     let speedy = 0.;
     if (window.frenzy) {
@@ -866,39 +905,22 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
     }
     // console.log(window.buildUp)
     if (!isFinite(window.buildUp) || window.buildUp <= 0.) window.buildUp = 1.
-    if (on) {
-        uniforms.noteFrozen.value = note;
-        colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
 
-        for(let rc = 0.; rc<watershed.length; rc++)
-        {watershed[rc].pitchCol[watershed[rc].f] = colorSoundPURE.clone();
+     reversableColor = ((uniforms.brelued.value * angle / 12. / ((radialWarp > 0) ? radialWarp : 1)) * flip + twist / 24. * uniforms.brelued.value + 1. / 3.) % 1.;
+    //if(uniforms.brelued.value==-1)reversableColor=.25-reversableColor;
+    const colortone = note / lightingScaleTrail;
+    colorSound.setHSL(reversableColor, 1., (colortone <= .875) ? ((colortone > .125) ? colortone : .25) : .875);//lighting {note/x} should be 120 but it's out of the vocal range
+ 
+watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
+        
+   if (on) 
+        {
+            
+         colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
+
+ if (riverNum == 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
+
         }
-
-        const nt = Math.round(note) % 12;
-        if (nt == 7 || nt == 5 || nt == 2 || nt == 0 || nt == 10) BlackOrWhiteNOTE = 0.;
-        else BlackOrWhiteNOTE = 1.;
-
-
-        let bwPRIMER = .125;
-        starMajorMinor = (BlackOrWhiteNOTE + bwPRIMER) / (1. + bwPRIMER) / 2. + bwPRIMER * 2.;
-
-        bwPRIMER = .5;
-        BlackOrWhiteTrail = (BlackOrWhiteNOTE - bwPRIMER) / (1. - bwPRIMER);
-    }
-    else {
-        starMajorMinor = .5;
-        BlackOrWhiteNOTE = .5
-        BlackOrWhiteTrail = .5;
-    }
-
-    if (!Oreo) {
-        starMajorMinor = .5;
-
-    }
-    if (!window.stylusON) BlackOrWhiteTrail = .5;
-
-    flatline = window.movementRate;
-    //    if(window.movementRate<movementRateORIGINAL) flatline = 1.;
 
 
     angle = ((angle + 6 * radialWarp) / 12.) % 1 * 2 * pi;
@@ -929,10 +951,11 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
     if (!isFinite(d_x)) d_x = 0;
     if (!isFinite(d_y)) d_y = 0;
 
-    for (let d_w = 0.;d_w<watershed.length;d_w++)
+//for (let d_w = 0.;d_w<watershed.length;d_w++)
     {
-        watershed[d_w].d_x=d_x
-        watershed[d_w].d_y=d_y
+        watershed[riverNum].d_x=d_x
+        watershed[riverNum].d_y=d_y
+        watershed[riverNum].angle=angle
        /* if(d_w==0.)
         {
 
@@ -940,13 +963,76 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
         watershed[d_w].d_y*=8.;
         }
         */
+    
+       }
+
+
+if (//riverNum==1&&
+    on && totalAMP > .000001&&isFinite(d_x)&&isFinite(radius)) {
+        /*
+if(riverNum==1)
+{
+    AbsolutePositionX+=d_x*radius;
+    AbsolutePositionY+=d_y*radius;
+}*/
+
+    watershed[riverNum].AbsolutePositionX+=d_x*radius;
+    watershed[riverNum].AbsolutePositionY+=d_y*radius;
+}
+
+}
+
+
+for (let d_w = 2;d_w<jerseyMarathon;d_w++)
+frequency2direction(sorted[sorted.length-d_w],d_w)
+
+frequency2direction(pitch,0)
+frequency2direction(pitch,1)
+
+   
+    if (!isFinite(note)) note = 0.;
+    uniforms.note.value = note;
+    if (Math.abs(window.noteWhenDirectionSet - note) > .5 && on) {
+        uniforms.upOrDown.value = Math.sign(note - window.noteWhenDirectionSet);
+        window.noteWhenDirectionSet = note;
     }
-             let   radius = interpolation * MR * 4. / window.pixelShaderSize;
+
+
+    if (on) {
+        uniforms.noteFrozen.value = note;
+     //   colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
+
+
+        const nt = Math.round(note) % 12;
+        if (nt == 7 || nt == 5 || nt == 2 || nt == 0 || nt == 10) BlackOrWhiteNOTE = 0.;
+        else BlackOrWhiteNOTE = 1.;
+
+
+        let bwPRIMER = .125;
+        starMajorMinor = (BlackOrWhiteNOTE + bwPRIMER) / (1. + bwPRIMER) / 2. + bwPRIMER * 2.;
+
+        bwPRIMER = .5;
+        BlackOrWhiteTrail = (BlackOrWhiteNOTE - bwPRIMER) / (1. - bwPRIMER);
+    }
+    else {
+        starMajorMinor = .5;
+        BlackOrWhiteNOTE = .5
+        BlackOrWhiteTrail = .5;
+    }
+
+    if (!Oreo) {
+        starMajorMinor = .5;
+
+    }
+    if (!window.stylusON) BlackOrWhiteTrail = .5;
+
+    flatline = window.movementRate;
+    //    if(window.movementRate<movementRateORIGINAL) flatline = 1.;
+
+
 
 if (on && totalAMP > .000001) {
 
-    AbsolutePositionX+=d_x*radius;
-    AbsolutePositionY+=d_y*radius;
 
         if (uniforms.spinner.value) {
 
@@ -1103,14 +1189,14 @@ staticX += d_xS;
     }
 
 
-for(let river = 0.; river<watershed.length;
+for(let river = 0.; river<jerseyMarathon;
     river++)
 {
     let wr = watershed[river]
     if (wr.trailDepth <trailLength) wr.trailDepth++;
 
-    wr.xPerp[wr.f] = -Math.sin(-angle + pi / 2) * volume * flatline;
-    wr.yPerp[wr.f] = -Math.cos(-angle + pi / 2) * volume * flatline;
+    wr.xPerp[wr.f] = -Math.sin(-wr.angle + pi / 2) * volume * flatline;
+    wr.yPerp[wr.f] = -Math.cos(-wr.angle + pi / 2) * volume * flatline;
     if (!window.flame) wr.trailWidth[wr.f] = 0;
     else wr.trailWidth[wr.f] = starshipSize;//0.;
     wr.trailTimeOfRecording[wr.f] = uniforms["time"].value-audioX.baseLatency;
@@ -1123,7 +1209,7 @@ for(let river = 0.; river<watershed.length;
             
         wr.xAdjusted = wr.d_x * radius;
         wr.yAdjusted = wr.d_y * radius;
-            if(river==1)
+            if(river>=1)
             {
                 xAdjusted= wr.xAdjusted
                 yAdjusted= wr.yAdjusted
@@ -1148,7 +1234,7 @@ for(let river = 0.; river<watershed.length;
 
         wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
         wr.cy[(wr.trailDepth + wr.f) % wr.trailDepth] = 0;
-                if(river==1)
+                if(river>=1)
 
                 {
         wr.cx[(wr.trailDepth + wr.f) % wr.trailDepth] = cirXstart;
@@ -1493,7 +1579,7 @@ function loadAttributes() {
     harmonicPositionAttribute = harmonicPzyghtheGeometry.getAttribute('position');
     harmonicColorAttribute = harmonicPzyghtheGeometry.getAttribute('color');
 
-for(let watt = 0.; watt<watershed.length; watt++)
+for(let watt = 0.; watt<jerseyMarathon; watt++)
 {
     watershed[watt].trailPositionAttribute =  watershed[watt].geomeTrail.getAttribute('position');
     watershed[watt].trailColorAttribute =  watershed[watt].geomeTrail.getAttribute('color');
@@ -1654,7 +1740,7 @@ fibgetScene= new THREE.Scene();
         // side: THREE.DoubleSide
     });
 
-for(let rf = 0.; rf<watershed.length; rf++)
+for(let rf = 0.; rf<jerseyMarathon; rf++)
 {
     let trailBlazer = watershed[rf];
     
@@ -1739,7 +1825,7 @@ for(let rf = 0.; rf<watershed.length; rf++)
     */
     }
     scene.add(harmonicPzyghtheMesh)
-    for (let mt = 0; mt<watershed.length;mt++)
+    for (let mt = 0; mt<jerseyMarathon;mt++)
        scene.add(watershed[mt].meshTrail)
         
     shaderScene.add(line);
@@ -1835,7 +1921,7 @@ for(let rf = 0.; rf<watershed.length; rf++)
     });
     wipeStarshipMesh = new THREE.Mesh(geometryP, wipeMaterialShader);
     finalSceneRerenderedering.add(wipeStarshipMesh);
-        for (let nn = 0; nn < watershed.length; nn++) 
+        for (let nn = 0; nn < jerseyMarathon; nn++) 
     for (let n = 0; n < trailLength; n++) 
         watershed[nn].pitchCol[n] = new THREE.Color()
     
@@ -2285,7 +2371,7 @@ const skyInterSection = 2**8/3.
 const jesusJetsThresholdX =3*3*3;
 const jesusJetsThresholdY = 3*3*3/logStabilizationConstant;
 const jesusJetsThreshold = 3*3*3*Math.log(3);
-const upperJesusJets = 2**61/3.;
+const upperJesusJets = 2**63/3.;
     var magnifier = 2;
     var unreDilate=false
      if(unreDilate)zoomRate*=magnifier
@@ -4567,7 +4653,7 @@ let fulcrum = .8
 
 
 
-for(let runningwater = 0.; runningwater<watershed.length; runningwater++)//if(runningwater==0||uniforms.starOnDot.value != 0)
+for(let runningwater = 0.; runningwater<jerseyMarathon; runningwater++)//if(runningwater==0||uniforms.starOnDot.value != 0)
 {
 
     let rw = watershed[runningwater];
@@ -4841,7 +4927,7 @@ rw.trailSegmentExpired[r] = true;
         else//clear starship
         {
             for (let u = 0.; u < bufferPortion * 2; u += 1) linePositionAttribute.setXYZ(u, 0, 0, 0);
-            if(EldersLeg>0)for(let rmvr = 0.; rmvr<watershed.length; rmvr++)for (let v = 0; v < 6 * watershed[rmrvr].trailDepth; v++) watershed[rmrvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
+            if(EldersLeg>0)for(let rmvr = 0.; rmvr<jerseyMarathon; rmvr++)for (let v = 0; v < 6 * watershed[rmrvr].trailDepth; v++) watershed[rmrvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
             for (let r = 0.; r < starArms * 3; r++)starPositionAttribute.setXYZ(r, 0, 0, 0);
         
             if(EldersLeg>0)for (let r = 0.; r < EldersLeg * 3 * 2*3; r++)
@@ -5567,11 +5653,18 @@ else return poz2;
 
 
     let wrapMidX = (poz,RW)=>{
-      return  ibiru(poz,AbsolutePositionX,window.innerWidth,RW)
+        if(RW>=1)
+        {
+      return  ibiru(poz,watershed[RW].AbsolutePositionX,window.innerWidth,RW)
+        }
+    else return poz
     }
 
 let wrapMidY = (poz,RW)=>{   
-          return ibiru(poz,AbsolutePositionY,window.innerHeight,RW)
+            if(RW>=1)
+
+          return ibiru(poz,watershed[RW].AbsolutePositionY,window.innerHeight,RW)
+          else return poz
 }
 
 
@@ -6764,7 +6857,7 @@ for(var p=0.; p<logloops; p++)
 
 
 }
-tolerance*=-ts;
+tolerance=(tolerance-1./2.)*ts;
 console.log(tolerance)
 
 if((tolerance)>3.)
