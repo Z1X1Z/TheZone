@@ -911,17 +911,17 @@ function frequency2direction(pitch, riverNum){
     const colortone = note / lightingScaleTrail;
     colorSound.setHSL(reversableColor, 1., (colortone <= .875) ? ((colortone > .125) ? colortone : .25) : .875);//lighting {note/x} should be 120 but it's out of the vocal range
  
-watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
         
    if (on) 
         {
             
          colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
+ if (riverNum == 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
+else watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
 
 
         }
 
- if (riverNum == 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
 
     angle = ((angle + 6 * radialWarp) / 12.) % 1 * 2 * pi;
     if (!window.frenzy) {
