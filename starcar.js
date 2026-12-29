@@ -6857,7 +6857,7 @@ for(var p=0.; p<logloops; p++)
 
 
 }
-tolerance=(tolerance-2./3.)*ts;
+tolerance=(-2./3.+tolerance)*ts;
 console.log(tolerance)
 
 if((tolerance)>3.)
