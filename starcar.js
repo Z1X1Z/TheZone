@@ -918,10 +918,10 @@ watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
             
          colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
 
- if (riverNum == 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
 
         }
 
+ if (riverNum == 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
 
     angle = ((angle + 6 * radialWarp) / 12.) % 1 * 2 * pi;
     if (!window.frenzy) {
@@ -6857,7 +6857,13 @@ for(var p=0.; p<logloops; p++)
 
 
 }
-tolerance=(-2./3.+tolerance)*ts;
+tolerance=(-2./3.+tolerance);
+if(ts<0)tolerance/=-1;
+
+//tolerance*=(tolerance/ts)*Math.sqrt(Math.abs(tolerance))
+//tolerance/=ts;
+
+
 console.log(tolerance)
 
 if((tolerance)>3.)
