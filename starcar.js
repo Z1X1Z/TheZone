@@ -916,7 +916,7 @@ function frequency2direction(pitch, riverNum){
         {
             
          colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
- if (riverNum == 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
+ if (riverNum <= 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
 else watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
 
 
