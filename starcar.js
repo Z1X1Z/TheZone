@@ -5824,13 +5824,13 @@ window.newStartTime = performance.now();
                                 if(takingToLong())break;
                 totalAMPmodified=(totalAMPmodified**
         (1+totalAMPmodified**
-                        (1-totalAMPmodified**
+                        (1.-totalAMPmodified**
                             (
-                                ((1-totalAMPmodified**
-                                    (1+totalAMPmodified**totalAMPmodified)
+                                ((1.-totalAMPmodified**
+                                    (1.+totalAMPmodified**totalAMPmodified)
                                     **(totalAMPmodified**totalAMPmodified)))
                                   
-                                    **((1+totalAMPmodified
+                                    **((1.+totalAMPmodified
                                         // **(1-totalAMPmodified**totalAMPmodified)//decimals?
                                       **(totalAMPmodified**totalAMPmodified))
                                 )**totalAMPmodified**totalAMPmodified
@@ -6317,7 +6317,7 @@ if(takingToLong())break;
 
                 //            let toleranceNudge =(((-leafPermanent+grPermanent+root2-4.25))*totalAMP)/fractionOfFrame// maybe frameRation, maybe fractionOfFrame(1024)//this line is uncertain, particularly coefficients///tolerance +=((-leafPermanent+grPermanent+root2)-(totalAMP/2.+totalAMPmodified))/fractionOfFrame
                 //  toleranceNudge*=(2.)/(grPermanent-leafPermanent+1);
-                let toleranceNudge = 2. / frameRationFull * (((-leafPermanent + grPermanent + root2 - wingsOfRighteousness))) * totalAMP / (grPermanent - leafPermanent + 1)//decimals?// maybe frameRation, maybe fractionOfFrame(1024)//this line is uncertain, particularly coefficients///tolerance +=((-leafPermanent+grPermanent+root2)-(totalAMP/2.+totalAMPmodified))/fractionOfFrame
+                let toleranceNudge = 2. / frameRationFull * (((-leafPermanent + grPermanent + root2 - wingsOfRighteousness))) * totalAMP / (grPermanent - leafPermanent + 1.)//decimals?// maybe frameRation, maybe fractionOfFrame(1024)//this line is uncertain, particularly coefficients///tolerance +=((-leafPermanent+grPermanent+root2)-(totalAMP/2.+totalAMPmodified))/fractionOfFrame
                 // console.log(toleranceNudge/toleranceNudge2)
                 //console.log(toleranceNudge)
                 //toleranceNudge=(toleranceNudge/trunc)*trunc
