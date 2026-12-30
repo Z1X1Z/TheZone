@@ -5823,15 +5823,15 @@ window.newStartTime = performance.now();
                 
                                 if(takingToLong())break;
                 totalAMPmodified=(totalAMPmodified**
-        (1.+totalAMPmodified**
-                        (1.-totalAMPmodified**
+        (1+totalAMPmodified**
+                        (1-totalAMPmodified**
                             (
-                                ((1.-totalAMPmodified**
-                                    (1.+totalAMPmodified**totalAMPmodified)
+                                ((1-totalAMPmodified**
+                                    (1+totalAMPmodified**totalAMPmodified)
                                     **(totalAMPmodified**totalAMPmodified)))
                                   
-                                    **((1.+totalAMPmodified
-                                        **(1.-totalAMPmodified**totalAMPmodified)
+                                    **((1+totalAMPmodified
+                                        // **(1-totalAMPmodified**totalAMPmodified)//decimals?
                                       **(totalAMPmodified**totalAMPmodified))
                                 )**totalAMPmodified**totalAMPmodified
                         
@@ -5901,7 +5901,7 @@ window.newStartTime = performance.now();
             if(takingToLong())break;
             tAScaled=tAScaled**tAScaled**tAScaled
            // tAScaled=Math.abs(-(tAScaled**.5)+tAScaled*tAScaled-(tAScaled-tAScaled**tAScaled))
-            tAScaled=Math.abs(Math.sqrt(tAScaled)-tAScaled**2.+(Math.pow(tAScaled,tAScaled)-tAScaled))
+            tAScaled=Math.abs(Math.sqrt(tAScaled)-tAScaled**2+(Math.pow(tAScaled,tAScaled)-tAScaled))//decimal?
            // tAScaled=Math.abs(-(tAScaled**.5)+tAScaled*tAScaled-(tAScaled-tAScaled**tAScaled))
             //tAScaled=((tAScaled**.5)-tAScaled*tAScaled+(tAScaled-tAScaled**tAScaled))
             tAScaled=tAScaled**tAScaled**tAScaled
@@ -5918,7 +5918,7 @@ window.newStartTime = performance.now();
 
                  // for (var reps = 0.; reps < totalAMP ** (7 - totalAMPmodified);//these may be totalAMP or totalAMPmodified
                 //    reps += tAScaledPermanent ** (3. - totalAMP))//reps+=tAScaledPermanent**(3.-tAScaledPermanent))
-                for (var reps = 0.; reps < taTRUNC ** (7 + totalAMPtrunc );//these may be totalAMP or totalAMPmodified
+                for (var reps = 0.; reps < taTRUNC ** (7. + totalAMPtrunc );//these may be totalAMP or totalAMPmodified
                     reps += taTRUNC ** (3. - totalAMPtrunc))//reps+=tAScaledPermanent**(3.-tAScaledPermanent))
                 //   for(var reps=0; reps<2.;reps+=1)
                 //                 for(reps=0;reps<5.;reps+=1.+1./(1.-totalAMPmodified))
@@ -5926,8 +5926,8 @@ window.newStartTime = performance.now();
                 {
                                             if(takingToLong())break;
 
-                    tAScaled = ((tAScaled ** (1. - tAScaled) + tAScaled ** (1. + tAScaledPermanent)) / (2. - tAScaledPermanent))
-                    let taEX1 = ((1. - tAScaled) * (1. + tAScaledPermanent));
+                    tAScaled = ((tAScaled ** (1 - tAScaled) + tAScaled ** (1 + tAScaledPermanent)) / (2 - tAScaledPermanent))
+                    let taEX1 = ((1 - tAScaled) * (1 + tAScaledPermanent));
                     tAScaled = tAScaled ** (Math.sign(taEX1) * (Math.abs(taEX1)) ** (
 
                         .75
@@ -5945,7 +5945,7 @@ window.newStartTime = performance.now();
 
                 let answ=(.125+Math.pow(tAScaled,2.))*.25
                 tAScaled = answ*answ
-                tAScaled=(Math.pow(tAScaled,(1.-tAScaled*tAScaled)))**.5//helps hear quieter song
+                tAScaled=(Math.pow(tAScaled,(1-tAScaled*tAScaled)))**.5//helps hear quieter song
 
 
                                         //                   totalAMPmodified=(totalAMPmodified*totalAMPmodified)/totalAMPmodified
@@ -5965,7 +5965,7 @@ for(var t=0; t <1.; t+=taf**.5)
 
 
 
-var mcdf=(((1.-leaf)/trunc)*trunc)/gr
+var mcdf=(((1-leaf)/trunc)*trunc)/gr
 //  console.log(tAScaled + "tAScaledStart")
 
 tolerance = Math.sqrt(2)//Number.MIN_VALUE;//(1024-26)/10000
@@ -5980,7 +5980,7 @@ var toleranceTOL = tolerance;
 
   // for(var l=0.; l<3.; l+=1.)
 {
-    tolerance=tolerance*(((((1.-1./-leaf)/trunc)*trunc)*tolerance)*tolerance);
+    tolerance=tolerance*(((((1-1/-leaf)/trunc)*trunc)*tolerance)*tolerance);
    // tolerance=(((1.-1./-leaf)/trunc)*trunc)
 
        tolerance=Math.log(tolerance)/Math.log(uniforms.baseN.value)
@@ -6151,7 +6151,7 @@ plusOrMinusPowerSeries=(plusOrMinusPowerSeries*trunc)/trunc
           tolerance = (tolerance / trunc) * trunc
             var tolStuck = (tolerance);
 if(isFinite(tolStuck)&&isFinite(taTRUNC)&&isFinite(tolStuck)&&tolStuck>0)
-for(var metaloops = 0.;metaloops<2.+totalAMPmodified+totalAMPtrunc+taTRUNC+tolStuck;metaloops+=(tolStuck/trunc)*trunc)if(metas<20)
+for(var metaloops = 0.;metaloops<2+totalAMPmodified+totalAMPtrunc+taTRUNC+tolStuck;metaloops+=(tolStuck/trunc)*trunc)if(metas<20)
 {
 if(takingToLong())break;
 
@@ -6240,7 +6240,7 @@ if(takingToLong())break;
 
                 
                 
-            tolerance = (tolerance) ** ((((((-leafPermanent + 1) * (grPermanent + 1)) / trunc) * trunc) * ((totalAMPmodified ** .5 + totalAMPtrunc ** .5) / 2.) ** 2. + (((totalAMPmodified ** 2 + totalAMPtrunc ** 2) / 2.)) ** .5)) // this greatly improves trueness
+            tolerance = (tolerance) ** ((((((-leafPermanent + 1) * (grPermanent + 1)) / trunc) * trunc) * ((totalAMPmodified ** .5 + totalAMPtrunc ** .5) / 2) ** 2 + (((totalAMPmodified ** 2 + totalAMPtrunc ** 2) / 2)) ** .5)) // this greatly improves trueness
 
             tolerance = ((tolerance) / trunc) * trunc
             //         tolerance=((tolerance)/trunc)*trunc
@@ -6313,11 +6313,11 @@ if(takingToLong())break;
                 // for (var na = 0; na<3; na+=1)nudgeAdjust=totalAMP**nudgeAdjust
                 //odd conditionals
 
-                if (!iOS) tolerance += (totalAMP) ** (totalAMP / ((-leaf + (gr) + root2 + 1) ** (.75) * 2 + 1.)) * totalAMP + (totalAMP) ** ((totalAMP) * ((root2) * 3 * 4))//iOS may only have a problem with one of these terms//-totalAMPmodified/fractionOfFrame/2//tolerance+=(totalAMP)**(totalAMP/4)*totalAMP+totalAMP**((totalAMP)*(6*2*(root2)))
+                if (!iOS) tolerance += (totalAMP) ** (totalAMP / ((-leaf + (gr) + root2 + 1) ** (.75) * 2 + 1)) * totalAMP + (totalAMP) ** ((totalAMP) * ((root2) * 3 * 4))//iOS may only have a problem with one of these terms//-totalAMPmodified/fractionOfFrame/2//tolerance+=(totalAMP)**(totalAMP/4)*totalAMP+totalAMP**((totalAMP)*(6*2*(root2)))
 
                 //            let toleranceNudge =(((-leafPermanent+grPermanent+root2-4.25))*totalAMP)/fractionOfFrame// maybe frameRation, maybe fractionOfFrame(1024)//this line is uncertain, particularly coefficients///tolerance +=((-leafPermanent+grPermanent+root2)-(totalAMP/2.+totalAMPmodified))/fractionOfFrame
                 //  toleranceNudge*=(2.)/(grPermanent-leafPermanent+1);
-                let toleranceNudge = 2. / frameRationFull * (((-leafPermanent + grPermanent + root2 - wingsOfRighteousness))) * totalAMP / (grPermanent - leafPermanent + 1)// maybe frameRation, maybe fractionOfFrame(1024)//this line is uncertain, particularly coefficients///tolerance +=((-leafPermanent+grPermanent+root2)-(totalAMP/2.+totalAMPmodified))/fractionOfFrame
+                let toleranceNudge = 2. / frameRationFull * (((-leafPermanent + grPermanent + root2 - wingsOfRighteousness))) * totalAMP / (grPermanent - leafPermanent + 1)//decimals?// maybe frameRation, maybe fractionOfFrame(1024)//this line is uncertain, particularly coefficients///tolerance +=((-leafPermanent+grPermanent+root2)-(totalAMP/2.+totalAMPmodified))/fractionOfFrame
                 // console.log(toleranceNudge/toleranceNudge2)
                 //console.log(toleranceNudge)
                 //toleranceNudge=(toleranceNudge/trunc)*trunc
@@ -6360,7 +6360,7 @@ if(takingToLong())break;
                 if (tolerance != 0. && totalAMP != 0.) {
                 if(takingToLong())break;
 
-                    var powerUP = ((1. + totalAMP) ** totalAMP - tolerance) ** ((1 - tolerance) ** tolerance + totalAMP);
+                    var powerUP = ((1 + totalAMP) ** totalAMP - tolerance) ** ((1. - tolerance) ** tolerance + totalAMP);
 
                     var adjuster = (totalAMP) ** tolerance;///trunc)*trunc;//not exhaustively optimized, but intuitive and effective
                     var c = 0;
@@ -6368,7 +6368,7 @@ if(takingToLong())break;
                     //   var totTol =totalAMP/tolerance*3;//coefficient effective but not exhaustive
                     if (isFinite(tolerance) && tolerance < 1 && tolerance > 0.)
 
-                        for (var d = 0; d < 7 - totalAMP; d += tolerance)
+                        for (var d = 0; d < 7. - totalAMP; d += tolerance)
                         // for(var d = 0; d<tolTot; d+=totTol)
                         {
 if(takingToLong())break;
@@ -6420,7 +6420,7 @@ if(isFinite(tolerance)&&tolerance>0.)
 
                               adjuster = (adjuster ** (totalAMP ** (tolerance * adjuster))) ** powerUP
                               
-                              let adjustment = (((adjuster**(adjuster**adjuster)**adjuster)))**3**powerUP
+                              let adjustment = (((adjuster**(adjuster**adjuster)**adjuster)))**3.**powerUP
 
                                  tolerance *=(adjustment**adjustment)
                                  if (!isFinite(tolerance)||tolerance<0.)
