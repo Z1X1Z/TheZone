@@ -6858,7 +6858,7 @@ for(var p=0.; p<logloops; p++)
 
 }
 tolerance=(-2./3.+tolerance);
-if(ts<0)tolerance/=-1;
+if(ts<0)tolerance/=-1.;
 
 //tolerance*=(tolerance/ts)*Math.sqrt(Math.abs(tolerance))
 //tolerance/=ts;
