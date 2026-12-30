@@ -5901,7 +5901,7 @@ window.newStartTime = performance.now();
             if(takingToLong())break;
             tAScaled=tAScaled**tAScaled**tAScaled
            // tAScaled=Math.abs(-(tAScaled**.5)+tAScaled*tAScaled-(tAScaled-tAScaled**tAScaled))
-            tAScaled=Math.abs(Math.sqrt(tAScaled)-tAScaled**2+(Math.pow(tAScaled,tAScaled)-tAScaled))//decimal?
+            tAScaled=Math.abs(Math.sqrt(tAScaled)-tAScaled**2.+(Math.pow(tAScaled,tAScaled)-tAScaled))//decimal?
            // tAScaled=Math.abs(-(tAScaled**.5)+tAScaled*tAScaled-(tAScaled-tAScaled**tAScaled))
             //tAScaled=((tAScaled**.5)-tAScaled*tAScaled+(tAScaled-tAScaled**tAScaled))
             tAScaled=tAScaled**tAScaled**tAScaled
