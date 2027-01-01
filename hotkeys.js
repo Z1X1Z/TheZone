@@ -1053,18 +1053,27 @@ watershed[rmvr].trailColorAttribute.setXYZ(v, 0, 0, 0,0);
 
 
                              riverTally= 0;
+                           
+                           if (window.coRiver1)riverTally++;              
+
+                           if (window.coRiver2){riverTally++;            }
+
+                           if (window.coRiver3){riverTally++;            }
+
+                           if (window.coRiver4){riverTally++;          }
+                       
                              if(!window.INITIALIZED)
                              {
-                           if (window.coRiver1){riverTally++;              
+                           if (window.coRiver1){           
                               document.getElementById("criver1").checked=window.coRiver1;}
 
-                           if (window.coRiver2){riverTally++;            
+                           if (window.coRiver2){r       
                                 document.getElementById("criver2").checked=window.coRiver2;}
 
-                           if (window.coRiver3){riverTally++;            
+                           if (window.coRiver3){       
                                 document.getElementById("criver3").checked=window.coRiver3;}
 
-                           if (window.coRiver4){riverTally++;          
+                           if (window.coRiver4){     
                                   document.getElementById("criver4").checked=window.coRiver4;}
                            }
                     jerseyMarathon=baseJersey+riverTally
