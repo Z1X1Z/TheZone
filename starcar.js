@@ -967,12 +967,12 @@ else watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
 
 if (//riverNum==1&&
     on && totalAMP > .000001&&isFinite(d_x)&&isFinite(radius)) {
-        /*
-if(riverNum==1)
+        
+if(riverNum==0)
 {
     AbsolutePositionX+=d_x*radius;
     AbsolutePositionY+=d_y*radius;
-}*/
+}
 
     watershed[riverNum].AbsolutePositionX+=d_x*radius;
     watershed[riverNum].AbsolutePositionY+=d_y*radius;
@@ -5685,6 +5685,8 @@ else return poz2;
         {
       return  ibiru(poz,watershed[RW].AbsolutePositionX,window.innerWidth,RW)
         }
+        else if(RW==-1)      return  ibiru(poz,AbsolutePositionX,window.innerWidth,RW)
+
     else return poz
     }
 
@@ -5692,6 +5694,8 @@ let wrapMidY = (poz,RW)=>{
             if(RW>=1)
 
           return ibiru(poz,watershed[RW].AbsolutePositionY,window.innerHeight,RW)
+                  else if(RW==-1)      return  ibiru(poz,AbsolutePositionY,window.innerWidth,RW)
+
           else return poz
 }
 
