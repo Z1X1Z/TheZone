@@ -756,11 +756,9 @@ function setTrailSize() {
         for (var v = 0; v < 6 * ww.trailDepth; v++)
             ww.geomeTrail.getAttribute('position').setXYZ(v, 0, 0, 0);
 
-for(let watt = 0.; watt<jerseyMarathon; watt++)
-{
-    watershed[watt].trailPositionAttribute =  watershed[watt].geomeTrail.getAttribute('position');
-    watershed[watt].trailColorAttribute =  watershed[watt].geomeTrail.getAttribute('color');
-}
+    ww.trailPositionAttribute =  ww.geomeTrail.getAttribute('position');
+    ww.trailColorAttribute =  ww.geomeTrail.getAttribute('color');
+
 
     }
     ww.trailDepth = 0.;
@@ -873,10 +871,10 @@ feedbackPitchsound[v].gan.gain.setValueAtTime(  1. / feedBackReduction / (4 - v)
  let reversableColor =null
 
 
-function frequency2direction(pitch, riverNum){
+function frequency2direction(pitch, riverNum,reTwist, reFlip){
 
     note = 12 * Math.log(pitch / window.ConcertKey) / Math.log(2) + 49;//https://en.wikipedia.org/wiki/Piano_key_frequencies
-    const t = (note + twist / 2) * flip;
+    const t = (note + twist +reTwist / 2) * flip*reFlip;
     if (isFinite(t)) angle = -(t * radialWarp);
    
    
@@ -906,7 +904,7 @@ function frequency2direction(pitch, riverNum){
     // console.log(window.buildUp)
     if (!isFinite(window.buildUp) || window.buildUp <= 0.) window.buildUp = 1.
 
-     reversableColor = ((uniforms.brelued.value * angle / 12. / ((radialWarp > 0) ? radialWarp : 1)) * flip + twist / 24. * uniforms.brelued.value + 1. / 3.) % 1.;
+     reversableColor = ((uniforms.brelued.value * angle / 12. / ((radialWarp > 0) ? radialWarp : 1)) * flip *reFlip+( twist+reTwist) / 24. * uniforms.brelued.value + 1. / 3.) % 1.;
     //if(uniforms.brelued.value==-1)reversableColor=.25-reversableColor;
     const colortone = note / lightingScaleTrail;
     colorSound.setHSL(reversableColor, 1., (colortone <= .875) ? ((colortone > .125) ? colortone : .25) : .875);//lighting {note/x} should be 120 but it's out of the vocal range
@@ -916,7 +914,7 @@ function frequency2direction(pitch, riverNum){
         {
             
          colorSoundPURE = new THREE.Color().setHSL(reversableColor, 1., .5);
- if (riverNum <= 1)watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
+ if (riverNum <= 4  )watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSoundPURE.clone();
 else watershed[riverNum].pitchCol[watershed[riverNum].f] = colorSound.clone();
 
 
@@ -983,13 +981,37 @@ if(riverNum==1)
 }
 
 
-for (let d_w = 2;d_w<jerseyMarathon;d_w++)
-frequency2direction(sorted[sorted.length-d_w],d_w)
+for (let d_w = window.riverTally+1;d_w<jerseyMarathon;d_w++)
+frequency2direction(sorted[sorted.length-d_w],d_w,0.,1.)
 
-frequency2direction(pitch,0)
-frequency2direction(pitch,1)
+
+let tributaries = 1.;
+
+if(window.coRiver1)
+    {
+        frequency2direction(pitch,tributaries,0.,1.)
+        tributaries++
+    }
+
+if(window.coRiver2){
+    frequency2direction(pitch,tributaries,12.,1.)
+    tributaries++
+}
+if(window.coRiver3){
+    console.log(tributaries)
+    frequency2direction(pitch,tributaries,0,-1.)
+    tributaries++
+}
+
+if(window.coRiver4){
+    frequency2direction(pitch,tributaries,12,-1.)
+
+    tributaries++
+}
 
    
+    frequency2direction(pitch,0,0.,1.)
+
     if (!isFinite(note)) note = 0.;
     uniforms.note.value = note;
     if (Math.abs(window.noteWhenDirectionSet - note) > .5 && on) {
@@ -1209,12 +1231,12 @@ for(let river = 0.; river<jerseyMarathon;
             
         wr.xAdjusted = wr.d_x * radius;
         wr.yAdjusted = wr.d_y * radius;
-            if(river>=1)
+          /*  if(river>=1)
             {
                 xAdjusted= wr.xAdjusted
                 yAdjusted= wr.yAdjusted
             }
-
+*/
         let decrement;
         if (!window.flame) decrement = radius * starshipSize;
         else decrement = -starshipSize / ((trailSecondsLong > 0) ? trailSecondsLong : 1) * interpolation * MR;
@@ -4739,7 +4761,7 @@ for(let runningwater = 0.; runningwater<jerseyMarathon; runningwater++)//if(runn
                     transparencyOfTrail = (1. - seg*2);
 
 
-                                                if( runningwater==1)
+                                                if( runningwater>=1&&runningwater<=riverTally)
                                                 {   let miniscus = .875;
 
                                                                         z = (-miniscus + seg * (1.-miniscus));
@@ -4761,7 +4783,8 @@ for(let runningwater = 0.; runningwater<jerseyMarathon; runningwater++)//if(runn
                         else
                         {transparencyOfTrail=254./255.;
                              z =-1.;}
-                           if( runningwater==1)z=-1.;
+                                                if( runningwater>=1&&runningwater<=riverTally)
+z=-1.;
                     }
                                         else transparencyOfTrail =transparencyOfTrail**((1-transparencyOfTrail**2)**.5)
 

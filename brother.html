@@ -570,6 +570,28 @@ radialWarp=b;
                    key  = 'n';
                    callKey(new KeyboardEvent('keydown', {'key': key,'ctrlKey':true, 'keyCode':key.charCodeAt(0)}));">
                    Harmonic Spiralloons Exponential![,n]</a><br>
+
+               <input type="radio" id="1 Rivers" name="eden" onclick="uniforms.eden.value = 0">
+               <label for="1 Rivers">1 Rivers[{]</label><br>
+               
+               <input type="radio" id="5 Rivers in Clover" name="eden" onclick="uniforms.eden .value= 1">
+               <label for="5 Rivers in Clover">5 Rivers in Clover[{]</label><br>
+               
+               <input type="radio" id="5 Rivers" name="eden" onclick="uniforms.eden.value = 2">
+               <label for="5 Rivers">5 Rivers Up Top[{]</label><br>
+               <a id="Stegosaurus" name="t"  onclick= "
+                   key  = '}';
+                   callKey(new KeyboardEvent('keydown', {'key': key, 'keyCode':key.charCodeAt(0)}));">
+                   Stegasaurus![}]</a><br>
+              
+       <a id="starOnDot" name="t"  onclick= "
+
+       key  = 'd';
+        callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'keyCode':key.charCodeAt(0)}));">
+    StarOnDot![,d]</a><br>
+               
+
+
                <a id="Star Stream" name="t"  onclick= "
 
                    key  = 'V';
@@ -679,7 +701,58 @@ radialWarp=b;
                    callKey(new KeyboardEvent('keydown', {'key': key, 'keyCode':key.charCodeAt(0)}));">
                    Star Spin![Q]</a><br>
                
-               
+
+
+
+
+
+
+                <div style="text-align: center">
+CoRivers[,.Y]
+
+              <input type="checkbox" id="criver1" name=""  onclick= "
+              number=1;
+              key='Y'
+                                         callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'altKey':true,'keyCode':key.charCodeAt(0)}));">
+            
+
+
+              <input type="checkbox" id="criver2" name=""  onclick= "
+              number=2;
+              key='Y'
+                                         callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'altKey':true,'keyCode':key.charCodeAt(0)}));">
+            
+
+<br>
+              <input type="checkbox" id="criver3" name=""  onclick= "
+              number=3;
+              key='Y'
+                                         callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'altKey':true,'keyCode':key.charCodeAt(0)}));">
+            
+
+
+
+              <input type="checkbox" id="criver4" name=""  onclick= "
+              number=4;
+              key='Y'
+                                         callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'altKey':true,'keyCode':key.charCodeAt(0)}));">
+            
+
+
+                     <script>
+                document.getElementById("criver1").checked=false;
+                document.getElementById("criver2").checked=false;
+                document.getElementById("criver3").checked=false;
+                document.getElementById("criver4").checked=false;
+              </script>
+                              <br>
+</div>
+
+
+
+
+
+
                    
                <input type="checkbox" id="manualStar" name="t"  onclick= "
                    key  = 'g';
@@ -823,25 +896,6 @@ radialWarp=b;
                                }
                                                        ">
                            <br>
-               <input type="radio" id="1 Rivers" name="eden" onclick="uniforms.eden.value = 0">
-               <label for="1 Rivers">1 Rivers[{]</label><br>
-               
-               <input type="radio" id="5 Rivers in Clover" name="eden" onclick="uniforms.eden .value= 1">
-               <label for="5 Rivers in Clover">5 Rivers in Clover[{]</label><br>
-               
-               <input type="radio" id="5 Rivers" name="eden" onclick="uniforms.eden.value = 2">
-               <label for="5 Rivers">5 Rivers Up Top[{]</label><br>
-               <a id="Stegosaurus" name="t"  onclick= "
-                   key  = '}';
-                   callKey(new KeyboardEvent('keydown', {'key': key, 'keyCode':key.charCodeAt(0)}));">
-                   Stegasaurus![}]</a><br>
-              
-       <a id="starOnDot" name="t"  onclick= "
-
-       key  = 'd';
-        callKey(new KeyboardEvent('keydown', {'key': key, 'ctrlKey':true,'keyCode':key.charCodeAt(0)}));">
-    StarOnDot![,d]</a><br>
-               
        <input type="checkbox"  id="pointers" name="t"  onclick= "
            key  = 'j';
            callKey(new KeyboardEvent('keydown', {'key': key, 'altKey':true,'keyCode':key.charCodeAt(0)}));">
@@ -3596,7 +3650,7 @@ abs(pABSOLUTE.x/2.)>=jjBigness
 
 
 
-if(lengthP<interSection*6.&&lengthP>interSection/(4.*sqrt2))//removes coreless clovers
+if(lengthP<interSection*6.&&lengthP>interSection/(4.*sqrt2))//removes static coreless clovers
 {
         p*=PI2;
 

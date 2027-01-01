@@ -439,6 +439,16 @@ function resetAll(){
     if(!("instrument2" in window))
     window.instrument2="triangle"
     window.reframe=1.
+
+
+                               window.riverTally= 0;
+
+
+    window.coRiver1=false
+    window.coRiver2=false
+    window.coRiver3=false
+    window.coRiver4=false
+
     window.pebbles=true;
 window.staff=true;
 
@@ -452,7 +462,8 @@ for(var nameOfUniform in uniformsInitial)
     }
 
     
-    window.jerseyMarathon =2;
+    window.jerseyMarathon =1.+riverTally;
+    window.baseJersey =jerseyMarathon;
     window.touchAndSing = false;
 window.superseal=true;
 window.fibgetti = false;
@@ -1021,6 +1032,28 @@ source.connect(analyser);
                                           else  if(key == "J" && event.altKey&&event.ctrlKey)uniforms.sevenSquared.value=!uniforms.sevenSquared.value;
    else  if(key == "D" && event.altKey&&event.ctrlKey)uniforms.distributor.value = !uniforms.distributor.value;//hotkey seems to already be in use for bible chapter
                                           else  if(key == "G" && event.altKey&&event.ctrlKey)uniforms.gigaLeap.value=!uniforms.gigaLeap.value;
+   else  if(key == "Y" && event.altKey&&event.ctrlKey)
+                                            {
+                           if(stringofnumber[0].includes("1")) window.coRiver1 = !window.coRiver1
+                           if(stringofnumber[0].includes("2")) window.coRiver2 = !window.coRiver2
+                           if(stringofnumber[0].includes("3")) window.coRiver3 = !window.coRiver3
+                           if(stringofnumber[0].includes("4")) window.coRiver4 = !window.coRiver4
+
+
+                             riverTally= 0;
+                           if (window.coRiver1)riverTally++
+                           if (window.coRiver2)riverTally++
+                           if (window.coRiver3)riverTally++
+                           if (window.coRiver4)riverTally++
+                    jerseyMarathon=baseJersey+riverTally
+                    console.log(jerseyMarathon)
+                      if(window.INITIALIZED)
+        {
+    setTrailSize()
+        }
+                         }
+
+                                            
 
                                           else  if(key == "Q" && event.altKey&&event.ctrlKey)
                                           
@@ -1499,11 +1532,14 @@ else window.reframe =1./Math.sqrt(2.);//root2;
 
     else if (event.altKey&&(key=="L"))
     {if(number!="no number")
-        jerseyMarathon=number;
-    else jerseyMarathon=2;
+
+                {
+                    baseJersey = number;
+                    jerseyMarathon=number+riverTally+1
+                }
+    else jerseyMarathon=1;
         if(window.INITIALIZED)
         {
-console.log(jerseyMarathon)
     setTrailSize()
         }
     }
