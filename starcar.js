@@ -980,7 +980,7 @@ if(riverNum==1)
 
 }
 
-
+if(jerseyMarathon>0.)
 for (let d_w = window.riverTally+1;d_w<jerseyMarathon;d_w++)
 frequency2direction(sorted[sorted.length-d_w],d_w,0.,1.)
 
@@ -998,14 +998,12 @@ if(window.coRiver2){
     tributaries++
 }
 if(window.coRiver3){
-    console.log(tributaries)
     frequency2direction(pitch,tributaries,0,-1.)
     tributaries++
 }
 
 if(window.coRiver4){
     frequency2direction(pitch,tributaries,12,-1.)
-
     tributaries++
 }
 
@@ -4950,8 +4948,15 @@ rw.trailSegmentExpired[r] = true;
         else//clear starship
         {
             for (let u = 0.; u < bufferPortion * 2; u += 1) linePositionAttribute.setXYZ(u, 0, 0, 0);
-            if(EldersLeg>0)for(let rmvr = 0.; rmvr<jerseyMarathon; rmvr++)for (let v = 0; v < 6 * watershed[rmrvr].trailDepth; v++) watershed[rmrvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
-            for (let r = 0.; r < starArms * 3; r++)starPositionAttribute.setXYZ(r, 0, 0, 0);
+
+            if(EldersLeg>0)for(let rmvr = 0.; rmvr<jerseyMarathon; rmvr++)for (let v = 0; v < 6 * watershed[rmvr].trailDepth; v++)
+                {
+ watershed[rmvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
+watershed[rmvr].trailColorAttribute.setXYZ(v, 0, 0, 0,0);
+           watershed[rmvr].trailPositionAttribute.needsUpdate = true;
+
+                }
+                            for (let r = 0.; r < starArms * 3; r++)starPositionAttribute.setXYZ(r, 0, 0, 0);
         
             if(EldersLeg>0)for (let r = 0.; r < EldersLeg * 3 * 2*3; r++)
                 {crownBarPositionAttribute.setXYZ(r, 0, 0, 0);

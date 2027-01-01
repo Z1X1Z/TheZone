@@ -462,7 +462,7 @@ for(var nameOfUniform in uniformsInitial)
     }
 
     
-    window.jerseyMarathon =1.+riverTally;
+    window.jerseyMarathon =1;
     window.baseJersey =jerseyMarathon;
     window.touchAndSing = false;
 window.superseal=true;
@@ -1034,9 +1034,21 @@ source.connect(analyser);
                                           else  if(key == "G" && event.altKey&&event.ctrlKey)uniforms.gigaLeap.value=!uniforms.gigaLeap.value;
    else  if(key == "Y" && event.altKey&&event.ctrlKey)
                                             {
+
+                                                 if(window.INITIALIZED)
+        
+            if(EldersLeg>0)for(let rmvr = 0.; rmvr<jerseyMarathon; rmvr++)for (let v = 0; v < 6 * watershed[rmvr].trailDepth; v++)
+                {
+ watershed[rmvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
+watershed[rmvr].trailColorAttribute.setXYZ(v, 0, 0, 0,0);
+         watershed[rmvr].trailPositionAttribute.needsUpdate = true;
+
+                }
+            
+
                            if(stringofnumber[0].includes("1")) window.coRiver1 = !window.coRiver1
-                           if(stringofnumber[0].includes("2")) window.coRiver2 = !window.coRiver2
-                           if(stringofnumber[0].includes("3")) window.coRiver3 = !window.coRiver3
+                           if(stringofnumber[0].includes("3")) window.coRiver2 = !window.coRiver2
+                           if(stringofnumber[0].includes("2")) window.coRiver3 = !window.coRiver3
                            if(stringofnumber[0].includes("4")) window.coRiver4 = !window.coRiver4
 
 
@@ -1049,6 +1061,7 @@ source.connect(analyser);
                     console.log(jerseyMarathon)
                       if(window.INITIALIZED)
         {
+
     setTrailSize()
         }
                          }
@@ -1531,7 +1544,22 @@ else window.reframe =1./Math.sqrt(2.);//root2;
     }
 
     else if (event.altKey&&(key=="L"))
-    {if(number!="no number")
+    {
+        
+
+
+                                                 if(window.INITIALIZED)
+        
+            if(EldersLeg>0)for(let rmvr = 0.; rmvr<jerseyMarathon; rmvr++)for (let v = 0; v < 6 * watershed[rmvr].trailDepth; v++)
+                {
+ watershed[rmvr].trailPositionAttribute.setXYZ(v, 0, 0, 0);
+watershed[rmvr].trailColorAttribute.setXYZ(v, 0, 0, 0,0);
+         watershed[rmvr].trailPositionAttribute.needsUpdate = true;
+
+                }
+
+                
+        if(number!="no number"&&number<fftSize/2)//numberOfBins
 
                 {
                     baseJersey = number;
