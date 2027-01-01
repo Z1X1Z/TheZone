@@ -1053,6 +1053,8 @@ watershed[rmvr].trailColorAttribute.setXYZ(v, 0, 0, 0,0);
 
 
                              riverTally= 0;
+                             if(!window.INITIALIZED)
+                             {
                            if (window.coRiver1){riverTally++;              
                               document.getElementById("criver1").checked=window.coRiver1;}
 
@@ -1064,7 +1066,7 @@ watershed[rmvr].trailColorAttribute.setXYZ(v, 0, 0, 0,0);
 
                            if (window.coRiver4){riverTally++;          
                                   document.getElementById("criver4").checked=window.coRiver4;}
-
+                           }
                     jerseyMarathon=baseJersey+riverTally
                     console.log(jerseyMarathon)
                       if(window.INITIALIZED)
