@@ -1880,7 +1880,7 @@ let lastEldersLeg = EldersLeg;
         zoomRate=number*1.;
     }
 
-    else if (key=="/"){if(number!="no number"){trailSecondsLong=number*1.;
+    else if (key=="/"){if(number!="no number"&&number>0){trailSecondsLong=number*1.;
         if(window.INITIALIZED) setTrailSize()}}
     
     else if (x==0)
